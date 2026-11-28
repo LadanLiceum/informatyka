@@ -18512,7 +18512,22 @@ var CSS=".im8 .imSc{position:relative;border:4px solid "+K+";box-shadow:6px 6px 
 +".im8 .imRv div{border:3px solid "+K+";background:#fff;padding:8px 10px;margin-top:8px;font:700 13px/1.35 Nunito,system-ui,sans-serif;color:"+K+"}.im8 .imRv b{color:#1f8a5c}"
 +"@keyframes imEj{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(560px,-140px) rotate(720deg)}}.im8 .imEj{animation:imEj 2.2s ease-in forwards}"
 +"@keyframes imBl{0%,100%{opacity:1}50%{opacity:.25}}.im8 .imBl{animation:imBl .5s 4}"
-+"@keyframes imTk{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}.im8 .imTk{transform-box:fill-box;transform-origin:center;animation:imTk .45s ease-out}";
++"@keyframes imTk{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}.im8 .imTk{transform-box:fill-box;transform-origin:center;animation:imTk .45s ease-out}"+".im8.imDark{position:relative;padding:12px;background:radial-gradient(circle at 20% 10%,rgba(122,44,255,.45),transparent 45%),radial-gradient(circle at 85% 70%,rgba(255,63,142,.3),transparent 40%),#0b0926;border:4px solid "+K+";box-shadow:6px 6px 0 "+K+"}"
++".im8.imDark::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(#fff 1px,transparent 1.4px);background-size:57px 61px,83px 79px;background-position:0 0,30px 40px;opacity:.35;pointer-events:none}"
++".im8.imDark>*{position:relative}"
++".imDark .imBar span{background:#1b1450;color:#c9c0ff;border-color:#000;box-shadow:3px 3px 0 #ff3f8e}.imDark .imBar b{color:#ffd23f}"
++".imDark .imSc{border-color:#000;box-shadow:0 0 0 3px #7a2cff,6px 6px 0 #000}"
++".imDark .imR{background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#17123f;border:3px solid var(--bc);box-shadow:4px 4px 0 #000;color:#fff}"
++".imDark .imR .nm{color:var(--bc)}.imDark .imR .tx{color:#f1edff}.imDark .imR .tx i{background:#ffd23f;color:"+K+";border-color:#000}"
++".imDark .imR.sel{background:#3a0d2e;border-color:#ff3f5a;box-shadow:0 0 0 3px #ff3f5a,0 0 26px rgba(255,63,90,.7),4px 4px 0 #000}"
++".imDark .imR .bt button{background:#2a1d6e!important;color:#fff!important;border-color:#000!important;box-shadow:2px 2px 0 #000!important}.imDark .imR .bt button[data-v]{background:#ff3f5a!important}"
++".imDark .imR .ev{border-color:#000}"
++".imDark .imQ{background:#241a5e;border-color:#000;box-shadow:0 0 0 3px #ffd23f,6px 6px 0 #000}.imDark .imQ small{color:#ffd23f}.imDark .imQ b{color:#fff}"
++".imDark .imMsg{border-color:#000;box-shadow:0 0 18px rgba(255,210,63,.35),4px 4px 0 #000}.imDark .imMsg.no{box-shadow:0 0 18px rgba(255,63,90,.45),4px 4px 0 #000}"
++".imDark p{color:#c9c0ff!important}.imDark .zbGo{box-shadow:0 0 18px rgba(255,210,63,.45),5px 5px 0 #000!important;border-color:#000!important}"
++".im8 .imEjT{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:rgba(11,9,38,.86);text-align:center;font:900 italic 21px/1.15 Nunito,system-ui,sans-serif;color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #ff3f8e;padding:0 12px;animation:imTx .6s ease-out}.im8 .imEjT small{display:block;font:900 13px Nunito,system-ui,sans-serif;color:#ffd23f;-webkit-text-stroke:0;text-shadow:none;margin-top:6px}"
++"@keyframes imTx{from{opacity:0;letter-spacing:.3em}}"
++".im8 .imAl{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,30,60,.0),rgba(255,30,60,.45));animation:imBl .5s 4;pointer-events:none}";
 var injd=false;function css(){if(injd)return;injd=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
 function botSvg(c,sus,dead){return "<svg viewBox='-22 -26 44 44'><path d='M-17 12 V-4 A17 17 0 0 1 17 -4 V12 L11 7 L6 12 L0 7 L-6 12 L-11 7Z' fill='"+c+"' stroke='"+K+"' stroke-width='3'/>"+(dead?"<path d='M-10 -9 l6 6 m0 -6 l-6 6 M4 -9 l6 6 m0 -6 l-6 6' stroke='"+K+"' stroke-width='2.5'/>":"<rect x='-10' y='-11' width='8' height='8' fill='#fff'/><rect x='2' y='-11' width='8' height='8' fill='#fff'/><rect x='"+(sus?-9:-7)+"' y='-8' width='4' height='4' fill='"+K+"'/><rect x='"+(sus?3:5)+"' y='-8' width='4' height='4' fill='"+K+"'/>")+"</svg>"}
 
@@ -18522,7 +18537,7 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
  function shell(){fr9(g.title,"","<div class='zb im8' id='imR'></div>");try{[].forEach.call($i("imR").parentNode.parentNode.querySelectorAll(":scope>h2,:scope>.gbn"),function(x){if(x.tagName=="H2")x.style.display="none";else x.classList.add("x7cmp")})}catch(e){}}
  function hud(){gs9("Матч "+Math.min(mi+1,MATCH)+"/"+MATCH+" · ✅ "+ok)}
  /* ---- старт ---- */
- function intro(){shell();gs9("Складна гра");
+ function intro(){shell();$i("imR").className="zb im8";gs9("Складна гра");
   $i("imR").innerHTML="<div class='zbIn'><h3>Серед нас хаос-бот</h3><p>На орбітальній станції Кодограду працюють 5 ботів-ремонтників. Але сигнал тривоги каже: один із них – <b>хаос-бот під прикриттям</b>. Він бреше в кожному звіті, щоб зламати станцію зсередини. Ти – детектив. Знайди його.</p>"
    +"<div class='zbRu'><i>1</i><span><b>🗣️ Нарада.</b> Кожен бот робить заяву з теми уроку. Чесні кажуть правду, імпостер – <b>завжди бреше</b>.</span></div>"
    +"<div class='zbRu'><i>2</i><span><b>🔍 Перевірка.</b> "+CHK+" рази за нараду можна перевірити заяву: ти сам відповідаєш на те саме питання й бачиш, чи збігається. Помилишся – докази підведуть!</span></div>"
@@ -18545,14 +18560,14 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
    +"<text x='14' y='182' font-size='9' font-weight='900' fill='#ffd23f'>НАРАДА №"+meet+" · В ЕКІПАЖІ: "+alive+"</text>";
   bots.forEach(function(b,i){var p=pts[i];if(b.out&&i!==ej)return;var cls=i===ej?" class='imEj'":"";s+="<g"+cls+"><g transform='translate("+p[0]+" "+p[1]+") scale(1.3)'>"+botSvg(b.c,i===sel).replace(/^<svg[^>]*>|<\/svg>$/g,"")+"</g>"+(i===sel&&i!==ej?"<text x='"+p[0]+"' y='"+(p[1]-28)+"' text-anchor='middle' font-size='16' font-weight='900' fill='#ff3f5a'>?</text>":"")+"</g>"});
   return s+"</svg>"}
- function render(flash){var h="<div class='imBar'><span>Матч<br><b>"+(mi+1)+"/"+MATCH+"</b></span><span>Перевірок<br><b>"+checks+"</b></span><span>Впіймано<br><b>"+wins+"</b></span></div><div class='imSc' id='imSc'>"+scene(flash)+"</div>";
+ function render(flash){var h="<div class='imBar'><span>Матч<br><b>"+(mi+1)+"/"+MATCH+"</b></span><span>Перевірок<br><b>"+checks+"</b></span><span>Впіймано<br><b>"+wins+"</b></span></div><div class='imSc' id='imSc'>"+scene(flash)+(flash?"<div class='imAl'></div>":"")+"</div>";
   if(meet==1&&flash)h+="<div class='imMsg cy'>🚨 Тривога! Усі на нараду. Слухай заяви – одна з них брехня.</div>";
-  h+="<div class='imL'>";bots.forEach(function(b,i){var s=stm[i];h+="<div class='imR"+(b.out?" out":"")+(i===sel?" sel":"")+"' data-i='"+i+"'>"+botSvg(b.c,i===sel,b.out)+"<div><div class='nm'>"+esc(b.n)+(b.out?" · викинутий":"")+"</div>";
+  h+="<div class='imL'>";bots.forEach(function(b,i){var s=stm[i];h+="<div class='imR"+(b.out?" out":"")+(i===sel?" sel":"")+"' style='--bc:"+b.c+"' data-i='"+i+"'>"+botSvg(b.c,i===sel,b.out)+"<div><div class='nm'>"+esc(b.n)+(b.out?" · викинутий":"")+"</div>";
    if(s){h+="<div class='tx'>«"+esc(s.r.q)+"» – <i>"+esc(s.r.o[s.cl])+"</i></div>";if(s.ev)h+="<span class='ev "+(s.ev=="y"?"y":"n")+"'>"+(s.ev=="y"?"✔ збігається з твоєю відповіддю":"✘ не збігається з твоєю відповіддю")+"</span>";
     h+="<div class='bt'><button data-c='"+i+"'"+(checks<=0||s.ev?" disabled":"")+">🔍 Перевірити</button><button data-v='"+i+"'>🗳️ Підозрюю</button></div>"}
    h+="</div></div>"});
   h+="</div><div id='imN'>"+(sel>=0?"<button class='zbGo' id='imVote'>🚀 Викинути "+esc(bots[sel].n)+"</button>":"<p style='text-align:center;font:900 12px Nunito,system-ui,sans-serif;color:"+K+";margin:10px 0 0'>Обери підозрюваного кнопкою 🗳️</p>")+"</div>";
-  $i("imR").innerHTML=h;
+  $i("imR").className="zb im8 imDark";$i("imR").innerHTML=h;
   [].forEach.call(document.querySelectorAll(".im8 [data-c]"),function(b){b.onclick=function(e){e.stopPropagation();check(+b.dataset.c)}});
   [].forEach.call(document.querySelectorAll(".im8 [data-v]"),function(b){b.onclick=function(e){e.stopPropagation();sel=+b.dataset.v;SND.sus();render()}});
   var v=$i("imVote");if(v)v.onclick=vote}
@@ -18565,7 +18580,7 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
    s.ev=(k===s.cl)?"y":"n";busy=false;hud();render()}})}
  /* ---- голосування ---- */
  function vote(){if(sel<0||busy)return;busy=true;var i=sel,hit=i===imp;tot++;if(hit)ok++;SND.vote();
-  $i("imSc").innerHTML=scene(false,i);setTimeout(SND.eject,300);bots[i].out=true;
+  $i("imSc").innerHTML=scene(false,i);setTimeout(SND.eject,300);setTimeout(function(){var sc=$i("imSc");if(sc)sc.insertAdjacentHTML("beforeend","<div class='imEjT'>"+esc(bots[i].n).toUpperCase()+(hit?" БУВ ІМПОСТЕРОМ":" НЕ БУВ ІМПОСТЕРОМ")+"<small>"+(hit?"🎉 хаос-бот викритий":(meet>=2?"імпостер утік…":"імпостер досі на борту…"))+"</small></div>")},1100);bots[i].out=true;
   var tail=hit?"<div class='imMsg'>🎉 <b>"+esc(bots[i].n)+"</b> був імпостером! Його заява – брехня: «"+esc(stm[i].r.q)+"» – правильно: <b>"+esc(stm[i].r.o[stm[i].r.a])+"</b>.</div>"
    :"<div class='imMsg no'>😱 <b>"+esc(bots[i].n)+"</b> не був імпостером. Його заява була правдою. "+(meet>=2?"Імпостер утік!":"Хаос-бот досі серед вас…")+"</div>";
   setTimeout(function(){if(!$i("imN"))return;var last=hit||meet>=2;if(hit){wins++;SND.win()}else if(meet>=2){SND.lose();var L0=stm[imp];tail+="<div class='imMsg cy'>Імпостером був <b>"+esc(bots[imp].n)+"</b>: «"+esc(L0.r.q)+"» – він казав <i>"+esc(L0.r.o[L0.cl])+"</i>, а правильно – <b>"+esc(L0.r.o[L0.r.a])+"</b>.</div>"}else SND.bad();
@@ -18574,7 +18589,7 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
    try{$i("imN").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
    $i("imNx").onclick=function(){busy=false;sel=-1;if(!last)return meeting();mi++;if(mi>=MATCH)return end();match()}},1900)}
  /* ---- фінал ---- */
- function end(){var win=wins>=2;(win?SND.win:SND.lose)();hud();
+ function end(){$i("imR").className="zb im8";var win=wins>=2;(win?SND.win:SND.lose)();hud();
   var rv="";if(log.length)rv+="<div class='imRv'><div style='background:#ffd23f'><b style='color:"+K+"'>Де ти помилився в перевірках</b></div>"+log.map(function(r){return "<div>"+esc(r.q)+"<br>✅ <b>"+esc(r.o[r.a])+"</b>"+(r.w?"<br><span style='opacity:.8'>"+esc(String(r.w).replace(/<[^>]*>/g,""))+"</span>":"")+"</div>"}).join("")+"</div>";
   if(lies.length)rv+="<div class='imRv'><div style='background:#ffb3c4'><b style='color:"+K+"'>Брехня імпостерів – запам'ятай правильно</b></div>"+lies.map(function(L0){var r=L0.r;return "<div>"+esc(r.q)+"<br>❌ <s>"+esc(r.o[L0.cl])+"</s><br>✅ <b>"+esc(r.o[r.a])+"</b></div>"}).join("")+"</div>";
   $i("imR").innerHTML="<div class='zbRes "+(win?"w":"l")+"'><h3>"+(win?"🕵️ Станція врятована!":"👾 Хаос перехитрив")+"</h3><p>Впіймано імпостерів: <b>"+wins+" з "+MATCH+"</b> · правильних відповідей: "+ok+" з "+tot+"</p></div>"+rv
