@@ -19075,6 +19075,56 @@ GM.wow8=function(g){css();try{X.inj()}catch(e){}var vv=(g.v||0)%3,BN=BOTN[vv];
 try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.wow8=["🔤","Словохакер"]})}catch(e){}
 })();
 
+/* ===== 8 клас · комікс-шапки для нових складних ігор (сцена теми + герой гри + назва) ===== */
+(function(){if(!window.GM)return;
+var K="#0d0d14";
+var NEW={ball8:"Бій водяними кульками",bub8:"Бульбашкова гармата",imp8:"Імпостер серед ботів",av8:"Ти — антивірус",geo8:"Геометрі-ритм",beat8:"Біт-майстер",wow8:"Словохакер",tama8:"Тамагочі-бот",tet8:"Тетріс знань"};
+/* палітра і фонові «реквізити» для кожної теми */
+var TH=[["#7a2cff","#ff3f8e","cod"],["#ff9a2a","#ff3f8e","arc"],["#18c0ff","#7a2cff","hw"],["#2fd27a","#18c0ff","alg"],["#ff3f8e","#ffb000","web"],["#2fd27a","#7a2cff","tab"],["#7a2cff","#2fe0ff","ai"],["#ff3f5a","#ffd23f","prj"]];
+function st(){return " stroke='"+K+"' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'"}
+function tx(x,y,t,s,f,r){return "<text x='"+x+"' y='"+y+"' font-family='Nunito,system-ui,sans-serif' font-weight='900' font-style='italic' font-size='"+s+"' fill='"+(f||"#fff")+"'"+(r?" transform='rotate("+r+" "+x+" "+y+")'":"")+" text-anchor='middle'>"+t+"</text>"}
+function props(k){var s="";
+ if(k=="cod"){s+=tx(40,34,"0101",18,"rgba(255,255,255,.35)",-8)+tx(120,96,"1101",16,"rgba(255,255,255,.3)",6)+"<g transform='translate(196 26)'><rect x='-12' y='0' width='24' height='18' rx='3' fill='#ffd23f'"+st()+"/><path d='M-7 0 v-6 a7 7 0 0 1 14 0 v6' fill='none'"+st()+"/></g>"}
+ else if(k=="arc"){[[24,70],[54,82],[190,22]].forEach(function(p,i){s+="<g transform='translate("+p[0]+" "+p[1]+") rotate("+(i*9-6)+")'><rect x='-13' y='-11' width='26' height='22' fill='#c97a2a'"+st()+"/><path d='M-13 -3 h26' "+st()+"/>"+tx(0,8,"ZIP",8,K)+"</g>"})}
+ else if(k=="hw"){s+="<g transform='translate(36 66)'><rect x='-16' y='-16' width='32' height='32' fill='#2a1460'"+st()+"/><rect x='-8' y='-8' width='16' height='16' fill='#ffd23f'"+st()+"/>";for(var i=-12;i<=12;i+=8)s+="<path d='M"+i+" -16 v-6 M"+i+" 16 v6 M-16 "+i+" h-6 M16 "+i+" h6' stroke='"+K+"' stroke-width='2.5'/>";s+="</g><g transform='translate(198 22)'><path d='M-14 0 h28' stroke='#ffd23f' stroke-width='5'/><path d='M-14 0 h28' stroke='"+K+"' stroke-width='1.5'/></g>"}
+ else if(k=="alg"){s+=tx(34,46,"{ }",30,"rgba(255,255,255,.4)",-6)+"<g transform='translate(196 30)'><rect x='-14' y='-10' width='28' height='14' rx='7' fill='#fff'"+st()+"/><path d='M0 4 v10' "+st()+"/><path d='M0 14 l-12 10 h24z' fill='#ffd23f'"+st()+"/></g>"}
+ else if(k=="web"){s+="<g transform='translate(38 60) rotate(-6)'><rect x='-24' y='-18' width='48' height='36' fill='#fff'"+st()+"/><path d='M-24 -9 h48' "+st()+"/><circle cx='-18' cy='-13' r='2' fill='#ff3f5a'/><circle cx='-12' cy='-13' r='2' fill='#ffd23f'/>"+tx(0,10,"&lt;/&gt;",13,K)+"</g>"+tx(198,34,"www",14,"rgba(255,255,255,.45)",8)}
+ else if(k=="tab"){s+="<g transform='translate(18 40) rotate(-5)'>";for(var r=0;r<3;r++)for(var c=0;c<3;c++)s+="<rect x='"+c*16+"' y='"+r*12+"' width='16' height='12' fill='"+(r==0?"#ffd23f":(r+c)%2?"#fff":"#a8ffb8")+"' stroke='"+K+"' stroke-width='2'/>";s+="</g>"+tx(196,34,"=SUM",13,"rgba(255,255,255,.5)",6)}
+ else if(k=="ai"){var N=[[22,40],[46,24],[46,58],[70,40],[186,20],[208,36]];[[0,1],[0,2],[1,3],[2,3],[4,5]].forEach(function(e){s+="<path d='M"+N[e[0]]+" L"+N[e[1]]+"' stroke='#fff' stroke-width='2.5' opacity='.7'/>"});N.forEach(function(n,i){s+="<circle cx='"+n[0]+"' cy='"+n[1]+"' r='6' fill='"+(i%2?"#ffd23f":"#2fe0ff")+"'"+st()+"/>"})}
+ else{s+="<g transform='translate(36 60) rotate(30)'><path d='M0 -22 c10 8 10 26 0 34 c-10 -8 -10 -26 0 -34z' fill='#fff'"+st()+"/><circle cx='0' cy='-4' r='4' fill='#2fe0ff'"+st()+"/><path d='M-6 12 l-5 9 M6 12 l5 9' "+st()+"/></g><g transform='translate(198 26)'><circle r='10' fill='#ffd23f'"+st()+"/><circle r='3.5' fill='"+K+"'/></g>"}
+ return s}
+/* герой гри справа */
+function hero(t){var s="<g transform='translate(300 58)'>";
+ if(t=="ball8")s+="<path d='M0 -34 c22 0 30 20 22 34 c-6 10 -16 14 -22 14 c-6 0 -16 -4 -22 -14 c-8 -14 0 -34 22 -34z' fill='#2fe0ff'"+st()+"/><path d='M-4 14 l4 6 l4 -6z' fill='#2fe0ff'"+st()+"/><path d='M-10 -22 c4 -4 8 -5 12 -5' stroke='#fff' stroke-width='4' fill='none' stroke-linecap='round'/><circle cx='-38' cy='18' r='6' fill='#2fe0ff'"+st()+"/><circle cx='36' cy='-28' r='4' fill='#2fe0ff'"+st()+"/>";
+ else if(t=="bub8")s+="<path d='M-30 30 l26 -40 l14 9 l-26 40z' fill='#7a2cff'"+st()+"/><circle cx='-24' cy='34' r='10' fill='#ffd23f'"+st()+"/>"+[[14,-26,"#ff3f8e"],[34,-6,"#2fe0ff"],[30,-36,"#ffd23f"],[46,-24,"#2fd27a"]].map(function(b){return "<circle cx='"+b[0]+"' cy='"+b[1]+"' r='11' fill='"+b[2]+"'"+st()+"/><circle cx='"+(b[0]-4)+"' cy='"+(b[1]-4)+"' r='3' fill='#fff'/>"}).join("");
+ else if(t=="imp8")s+=[[-34,"#ff8fb5",0],[0,"#ff3f8e",1],[34,"#7a2cff",0]].map(function(b){return "<g transform='translate("+b[0]+" 30)'><path d='M-15 0 V-20 A15 15 0 0 1 15 -20 V0 L10 -4 L5 0 L0 -4 L-5 0 L-10 -4Z' fill='"+b[1]+"'"+st()+"/><rect x='-9' y='-26' width='7' height='7' fill='#fff'/><rect x='2' y='-26' width='7' height='7' fill='#fff'/>"+(b[2]?tx(0,-42,"?",26,"#ffd23f"):"")+"</g>"}).join("");
+ else if(t=="av8")s+="<path d='M0 -40 l30 10 v18 c0 24 -14 38 -30 46 c-16 -8 -30 -22 -30 -46 v-18z' fill='#2fd27a'"+st()+"/><path d='M-12 0 l9 10 l17 -20' fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><path d='M-12 0 l9 10 l17 -20' fill='none' stroke='"+K+"' stroke-width='2'/>";
+ else if(t=="geo8")s+="<path d='M-8 34 l14 -26 l14 26z' fill='#ff3f5a'"+st()+"/><g transform='translate(-26 -14) rotate(20)'><rect x='-15' y='-15' width='30' height='30' fill='#ffd23f'"+st()+"/><rect x='-8' y='-6' width='5' height='6' fill='"+K+"'/><rect x='3' y='-6' width='5' height='6' fill='"+K+"'/></g><path d='M-60 -2 h16 M-62 8 h14' stroke='#fff' stroke-width='3' stroke-linecap='round'/><path d='M-40 34 h80' "+st()+"/>";
+ else if(t=="beat8")s+="<rect x='-24' y='-36' width='40' height='70' fill='#fff'"+st()+"/><circle cx='-4' cy='-16' r='9' fill='#ffd23f'"+st()+"/><circle cx='-4' cy='14' r='14' fill='#ff3f8e'"+st()+"/><circle cx='-4' cy='14' r='5' fill='"+K+"'/>"+tx(34,-14,"♪",30,"#ffd23f")+tx(40,22,"♫",24,"#fff");
+ else if(t=="wow8")s+="<circle r='36' fill='#ffd23f'"+st()+"/><path d='M0 -22 L20 10 L-20 10' fill='none' stroke='#ff3f8e' stroke-width='5' stroke-linejoin='round'/>"+[[0,-22,"К"],[20,10,"О"],[-20,10,"Д"]].map(function(l){return "<circle cx='"+l[0]+"' cy='"+l[1]+"' r='11' fill='#ff3f8e'"+st()+"/>"+"<text x='"+l[0]+"' y='"+(l[1]+5)+"' font-family='Nunito,system-ui' font-weight='900' font-size='13' fill='#fff' text-anchor='middle'>"+l[2]+"</text>"}).join("");
+ else if(t=="tama8")s+="<path d='M0 -38 c22 0 30 22 30 38 c0 20 -14 32 -30 32 c-16 0 -30 -12 -30 -32 c0 -16 8 -38 30 -38z' fill='#ff8fb5'"+st()+"/><rect x='-15' y='-16' width='30' height='26' fill='#9bbc0f'"+st()+"/><rect x='-6' y='-8' width='4' height='4' fill='#0f380f'/><rect x='3' y='-8' width='4' height='4' fill='#0f380f'/><path d='M-6 2 h12' stroke='#0f380f' stroke-width='3'/><circle cx='-10' cy='20' r='4' fill='#ffd23f'"+st()+"/><circle cx='10' cy='20' r='4' fill='#ffd23f'"+st()+"/><path d='M-6 -38 l-6 -10 M6 -38 l6 -10' "+st()+"/>";
+ else if(t=="tet8")s+=[[-30,-10,"#ff3f8e"],[-14,-10,"#ff3f8e"],[2,-10,"#ff3f8e"],[-14,6,"#ff3f8e"],[18,6,"#2fe0ff"],[18,22,"#2fe0ff"],[34,22,"#2fe0ff"],[2,22,"#ffd23f"],[-14,22,"#ffd23f"],[-30,22,"#ffd23f"]].map(function(b){return "<rect x='"+b[0]+"' y='"+b[1]+"' width='16' height='16' fill='"+b[2]+"'"+st()+"/>"}).join("");
+ return s+"</g>"}
+function topic(){var n=(window.CUR9||800)-800,k=0;try{k=tp8(n)}catch(e){}var T=(window.TP8&&TP8[k])||{nm:"",i:"01"};return {k:k,nm:T.nm,i:T.i,c:TH[k%TH.length]}}
+function html(t){var T=topic(),c=T.c,sv="<svg viewBox='0 0 360 116' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><defs><linearGradient id='b8g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='"+c[0]+"'/><stop offset='1' stop-color='"+c[1]+"'/></linearGradient><pattern id='b8h' width='8' height='8' patternUnits='userSpaceOnUse'><circle cx='4' cy='4' r='1.3' fill='"+K+"' opacity='.22'/></pattern></defs><rect width='360' height='116' fill='url(#b8g)'/><g opacity='.2'>";
+ for(var i=0;i<14;i++){var a=i/14*Math.PI*2,b=a+.12;sv+="<path d='M300 58 L"+(300+500*Math.cos(a)).toFixed(0)+" "+(58+500*Math.sin(a)).toFixed(0)+" L"+(300+500*Math.cos(b)).toFixed(0)+" "+(58+500*Math.sin(b)).toFixed(0)+"Z' fill='#fff'/>"}
+ sv+="</g><rect width='360' height='116' fill='url(#b8h)'/><g opacity='.45' transform='translate(150 30) scale(.75)'>"+props(c[2])+"</g>"+hero(t)+"</svg>";
+ return "<div class='b8n'>"+sv+"<span class='b8c'>МІСІЯ "+T.i+" · "+String(SH[T.nm]||T.nm).toUpperCase()+"</span><b class='b8t'"+(NEW[t].length>14?" style='font-size:21px'":"")+">"+NEW[t]+"</b></div>"}
+var CSS="html body #app .card .b8n{position:relative;height:116px;margin:0 0 12px;border:4px solid "+K+";box-shadow:6px 6px 0 "+K+";overflow:hidden;background:"+K+"}"
++"html body #app .card .b8n>svg{position:absolute;inset:0;width:100%;height:100%}"
++"html body #app .card .b8n .b8c{position:absolute;left:10px;top:10px;max-width:62%;background:#ffd23f;border:3px solid "+K+";box-shadow:3px 3px 0 "+K+";padding:2px 8px;font:900 10px/1.2 Nunito,system-ui,sans-serif;color:"+K+";transform:skew(-8deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
++"html body.g8 #app .card .b8n~#gb .zbHd{display:none!important}html body #app .card .b8n .b8t{position:absolute;left:12px;bottom:10px;max-width:64%;font:900 italic 25px/1 Nunito,system-ui,sans-serif;color:#fff;-webkit-text-stroke:6px "+K+";paint-order:stroke fill;text-transform:uppercase;letter-spacing:.01em;text-shadow:3px 3px 0 "+K+"}";
+var inj=0;function css(){if(inj)return;inj=1;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
+var CURT="",SH={"Апаратне забезпечення":"Залізо ПК","Алгоритми та програми":"Алгоритми","Смарт-технології і ШІ":"Смарт і ШІ","Електронні таблиці":"Таблиці","Архіви даних":"Архіви"};
+function wrap(){Object.keys(NEW).forEach(function(t){var f=GM[t];if(!f||f._b8)return;var w=function(g){CURT=t;return f(g)};w._b8=1;GM[t]=w})}
+wrap();setTimeout(wrap,0);
+var _f=fr9;fr9=function(a,b,c){_f(a,b,c);try{if(!CURT||!NEW[CURT]||!(window.CUR9>800&&CUR9<900)||!document.body.classList.contains("g8"))return;css();
+ var gb=document.querySelector("#gb"),card=gb&&gb.parentNode;if(!card)return;var o=card.querySelector(".gbn");if(o)o.parentNode.removeChild(o);var p=card.querySelector(".b8n");if(p)p.parentNode.removeChild(p);
+ var d=document.createElement("div");d.innerHTML=html(CURT);card.insertBefore(d.firstChild,card.firstChild)}catch(e){}};
+/* інші ігри скидають CURT */
+var _p=window.playG;if(_p)window.playG=function(k,i){CURT="";return _p.apply(this,arguments)};
+})();
+
 /* ===== 8 клас · складна гра «Геометрі-ритм» =====
    Ритм-платформер у стилі Geometry Dash: кубик-хакер мчить під біт, тап/утримання – стрибок.
    Шипи й блоки стоять на долях такту. Портал-стіна з двома проходами: ВГОРІ «ТАК», ВНИЗУ «НІ» – про твердження з уроку.
