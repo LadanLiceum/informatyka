@@ -18490,7 +18490,7 @@ try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.bub8=["🫧","�
 var X=X7,esc=X.esc,shf=X.shf,K="#0d0d14";
 function $i(x){return document.getElementById(x)}
 var BOTS=[["Жовтик","#ffd23f"],["Синько","#18c0ff"],["Зелик","#2fd27a"],["Рожик","#ff8fb5"],["Рудик","#ff8a2a"]];
-var ROOM=[["#2a1d6e","#4a3aa0"],["#0f3a4a","#14708a"],["#3a1458","#7a2c8a"]];
+var ROOM=[["#18c0ff","#7a2cff"],["#ff8fb5","#ff3f8e"],["#2fd27a","#18c0ff"]],PB=["#18c0ff","#ff3f8e","#2fd27a"];
 var MATCH=3,CHK=2;
 /* звук */
 var A=null,M=null,MUTE=false;try{MUTE=localStorage.getItem("inf7mus")=="0"}catch(e){}
@@ -18512,21 +18512,23 @@ var CSS=".im8 .imSc{position:relative;border:4px solid "+K+";box-shadow:6px 6px 
 +".im8 .imRv div{border:3px solid "+K+";background:#fff;padding:8px 10px;margin-top:8px;font:700 13px/1.35 Nunito,system-ui,sans-serif;color:"+K+"}.im8 .imRv b{color:#1f8a5c}"
 +"@keyframes imEj{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(560px,-140px) rotate(720deg)}}.im8 .imEj{animation:imEj 2.2s ease-in forwards}"
 +"@keyframes imBl{0%,100%{opacity:1}50%{opacity:.25}}.im8 .imBl{animation:imBl .5s 4}"
-+"@keyframes imTk{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}.im8 .imTk{transform-box:fill-box;transform-origin:center;animation:imTk .45s ease-out}"+".im8.imDark{position:relative;padding:12px;background:radial-gradient(circle at 20% 10%,rgba(122,44,255,.45),transparent 45%),radial-gradient(circle at 85% 70%,rgba(255,63,142,.3),transparent 40%),#0b0926;border:4px solid "+K+";box-shadow:6px 6px 0 "+K+"}"
-+".im8.imDark::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(#fff 1px,transparent 1.4px);background-size:57px 61px,83px 79px;background-position:0 0,30px 40px;opacity:.35;pointer-events:none}"
-+".im8.imDark>*{position:relative}"
-+".imDark .imBar span{background:#1b1450;color:#c9c0ff;border-color:#000;box-shadow:3px 3px 0 #ff3f8e}.imDark .imBar b{color:#ffd23f}"
-+".imDark .imSc{border-color:#000;box-shadow:0 0 0 3px #7a2cff,6px 6px 0 #000}"
-+".imDark .imR{background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#17123f;border:3px solid var(--bc);box-shadow:4px 4px 0 #000;color:#fff}"
-+".imDark .imR .nm{color:var(--bc)}.imDark .imR .tx{color:#f1edff}.imDark .imR .tx i{background:#ffd23f;color:"+K+";border-color:#000}"
-+".imDark .imR.sel{background:#3a0d2e;border-color:#ff3f5a;box-shadow:0 0 0 3px #ff3f5a,0 0 26px rgba(255,63,90,.7),4px 4px 0 #000}"
-+".imDark .imR .bt button{background:#2a1d6e!important;color:#fff!important;border-color:#000!important;box-shadow:2px 2px 0 #000!important}.imDark .imR .bt button[data-v]{background:#ff3f5a!important}"
-+".imDark .imR .ev{border-color:#000}"
-+".imDark .imQ{background:#241a5e;border-color:#000;box-shadow:0 0 0 3px #ffd23f,6px 6px 0 #000}.imDark .imQ small{color:#ffd23f}.imDark .imQ b{color:#fff}"
-+".imDark .imMsg{border-color:#000;box-shadow:0 0 18px rgba(255,210,63,.35),4px 4px 0 #000}.imDark .imMsg.no{box-shadow:0 0 18px rgba(255,63,90,.45),4px 4px 0 #000}"
-+".imDark p{color:#c9c0ff!important}.imDark .zbGo{box-shadow:0 0 18px rgba(255,210,63,.45),5px 5px 0 #000!important;border-color:#000!important}"
-+".im8 .imEjT{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:rgba(11,9,38,.86);text-align:center;font:900 italic 21px/1.15 Nunito,system-ui,sans-serif;color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #ff3f8e;padding:0 12px;animation:imTx .6s ease-out}.im8 .imEjT small{display:block;font:900 13px Nunito,system-ui,sans-serif;color:#ffd23f;-webkit-text-stroke:0;text-shadow:none;margin-top:6px}"
-+"@keyframes imTx{from{opacity:0;letter-spacing:.3em}}"
++"@keyframes imTk{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}.im8 .imTk{transform-box:fill-box;transform-origin:center;animation:imTk .45s ease-out}"+".im8.imDark{position:relative;padding:12px;background:radial-gradient(rgba(13,13,20,.2) 1.3px,transparent 1.7px) 0 0/9px 9px,repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,255,255,.16) 0 6deg,transparent 6deg 14deg),var(--pb);border:4px solid "+K+";box-shadow:6px 6px 0 "+K+"}"
++".imDark .imBar span{background:#ffd23f;color:"+K+";border-color:"+K+";box-shadow:3px 3px 0 "+K+";transform:skew(-4deg)}.imDark .imBar b{color:"+K+"}"
++".imDark .imSc{border-color:"+K+";box-shadow:6px 6px 0 "+K+"}"
++".imDark .imR{position:relative;grid-template-columns:52px 1fr;background:transparent;border:0;box-shadow:none;padding:0}"
++".imDark .imR>svg{width:52px;height:52px;background:var(--bc);border:3px solid "+K+";border-radius:50%;box-shadow:3px 3px 0 "+K+";padding:4px;box-sizing:border-box}"
++".imDark .imR>div{position:relative;background:#fff;border:3px solid "+K+";border-radius:16px;box-shadow:4px 4px 0 "+K+";padding:8px 10px}"
++".imDark .imR>div::before{content:'';position:absolute;left:-12px;top:16px;border:6px solid transparent;border-right-color:"+K+"}"
++".imDark .imR .nm{display:inline-block;background:#ffd23f;border:2.5px solid "+K+";padding:0 6px;color:"+K+";transform:skew(-6deg)}"
++".imDark .imR .tx{color:"+K+"}.imDark .imR .tx i{background:var(--bc);color:"+K+";border:2px solid "+K+";border-radius:6px}"
++".imDark .imR.sel>div{background:#ffe1ea;border-color:#ff3f5a;box-shadow:4px 4px 0 #ff3f5a}"
++".imDark .imR.sel::after{content:'SUS!';position:absolute;right:-6px;top:-12px;background:#ff3f5a;color:#fff;border:3px solid "+K+";padding:2px 8px;font:900 italic 14px Nunito,system-ui,sans-serif;transform:rotate(8deg);box-shadow:3px 3px 0 "+K+"}"
++".imDark .imR .bt button{border-radius:20px!important;background:#ffd23f!important;border:3px solid "+K+"!important;box-shadow:3px 3px 0 "+K+"!important;color:"+K+"!important}.imDark .imR .bt button[data-v]{background:#ff3f8e!important;color:#fff!important}"
++".imDark .imQ{border-radius:16px;border-color:"+K+";box-shadow:6px 6px 0 "+K+"}.imDark .imQ small{color:#7a2cff}"
++".imDark .imO button{border-radius:24px!important;background:#ffd23f!important;padding-left:30px!important;position:relative}.imDark .imO button::before{content:'▶';position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px}"
++".imDark .imMsg{transform:rotate(-.6deg)}.imDark p{color:"+K+"!important;font-weight:900!important}"
++".im8 .imEjT{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(rgba(13,13,20,.25) 1.3px,transparent 1.7px) 0 0/8px 8px,var(--ej,#ffd23f);text-align:center;font:900 italic 22px/1.1 Nunito,system-ui,sans-serif;color:#fff;-webkit-text-stroke:1.5px "+K+";text-shadow:3px 3px 0 "+K+";padding:0 14px;animation:imTx .5s ease-out}.im8 .imEjT small{display:inline-block;margin-top:8px;font:900 13px Nunito,system-ui,sans-serif;color:"+K+";-webkit-text-stroke:0;text-shadow:none;background:#fff;border:3px solid "+K+";padding:3px 10px;box-shadow:3px 3px 0 "+K+"}"
++"@keyframes imTx{from{transform:scale(.6);opacity:0}}"
 +".im8 .imAl{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,30,60,.0),rgba(255,30,60,.45));animation:imBl .5s 4;pointer-events:none}";
 var injd=false;function css(){if(injd)return;injd=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
 function botSvg(c,sus,dead){return "<svg viewBox='-22 -26 44 44'><path d='M-17 12 V-4 A17 17 0 0 1 17 -4 V12 L11 7 L6 12 L0 7 L-6 12 L-11 7Z' fill='"+c+"' stroke='"+K+"' stroke-width='3'/>"+(dead?"<path d='M-10 -9 l6 6 m0 -6 l-6 6 M4 -9 l6 6 m0 -6 l-6 6' stroke='"+K+"' stroke-width='2.5'/>":"<rect x='-10' y='-11' width='8' height='8' fill='#fff'/><rect x='2' y='-11' width='8' height='8' fill='#fff'/><rect x='"+(sus?-9:-7)+"' y='-8' width='4' height='4' fill='"+K+"'/><rect x='"+(sus?3:5)+"' y='-8' width='4' height='4' fill='"+K+"'/>")+"</svg>"}
@@ -18567,7 +18569,7 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
     h+="<div class='bt'><button data-c='"+i+"'"+(checks<=0||s.ev?" disabled":"")+">🔍 Перевірити</button><button data-v='"+i+"'>🗳️ Підозрюю</button></div>"}
    h+="</div></div>"});
   h+="</div><div id='imN'>"+(sel>=0?"<button class='zbGo' id='imVote'>🚀 Викинути "+esc(bots[sel].n)+"</button>":"<p style='text-align:center;font:900 12px Nunito,system-ui,sans-serif;color:"+K+";margin:10px 0 0'>Обери підозрюваного кнопкою 🗳️</p>")+"</div>";
-  $i("imR").className="zb im8 imDark";$i("imR").innerHTML=h;
+  $i("imR").className="zb im8 imDark";$i("imR").style.setProperty("--pb",PB[(g.v||0)%3]);$i("imR").innerHTML=h;
   [].forEach.call(document.querySelectorAll(".im8 [data-c]"),function(b){b.onclick=function(e){e.stopPropagation();check(+b.dataset.c)}});
   [].forEach.call(document.querySelectorAll(".im8 [data-v]"),function(b){b.onclick=function(e){e.stopPropagation();sel=+b.dataset.v;SND.sus();render()}});
   var v=$i("imVote");if(v)v.onclick=vote}
@@ -18580,7 +18582,7 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
    s.ev=(k===s.cl)?"y":"n";busy=false;hud();render()}})}
  /* ---- голосування ---- */
  function vote(){if(sel<0||busy)return;busy=true;var i=sel,hit=i===imp;tot++;if(hit)ok++;SND.vote();
-  $i("imSc").innerHTML=scene(false,i);setTimeout(SND.eject,300);setTimeout(function(){var sc=$i("imSc");if(sc)sc.insertAdjacentHTML("beforeend","<div class='imEjT'>"+esc(bots[i].n).toUpperCase()+(hit?" БУВ ІМПОСТЕРОМ":" НЕ БУВ ІМПОСТЕРОМ")+"<small>"+(hit?"🎉 хаос-бот викритий":(meet>=2?"імпостер утік…":"імпостер досі на борту…"))+"</small></div>")},1100);bots[i].out=true;
+  $i("imSc").innerHTML=scene(false,i);setTimeout(SND.eject,300);setTimeout(function(){var sc=$i("imSc");if(sc)sc.insertAdjacentHTML("beforeend","<div class='imEjT' style='--ej:"+(hit?"#ffd23f":"#ff3f5a")+"'>"+esc(bots[i].n).toUpperCase()+(hit?" БУВ ІМПОСТЕРОМ":" НЕ БУВ ІМПОСТЕРОМ")+"<small>"+(hit?"🎉 хаос-бот викритий":(meet>=2?"імпостер утік…":"імпостер досі на борту…"))+"</small></div>")},1100);bots[i].out=true;
   var tail=hit?"<div class='imMsg'>🎉 <b>"+esc(bots[i].n)+"</b> був імпостером! Його заява – брехня: «"+esc(stm[i].r.q)+"» – правильно: <b>"+esc(stm[i].r.o[stm[i].r.a])+"</b>.</div>"
    :"<div class='imMsg no'>😱 <b>"+esc(bots[i].n)+"</b> не був імпостером. Його заява була правдою. "+(meet>=2?"Імпостер утік!":"Хаос-бот досі серед вас…")+"</div>";
   setTimeout(function(){if(!$i("imN"))return;var last=hit||meet>=2;if(hit){wins++;SND.win()}else if(meet>=2){SND.lose();var L0=stm[imp];tail+="<div class='imMsg cy'>Імпостером був <b>"+esc(bots[imp].n)+"</b>: «"+esc(L0.r.q)+"» – він казав <i>"+esc(L0.r.o[L0.cl])+"</i>, а правильно – <b>"+esc(L0.r.o[L0.r.a])+"</b>.</div>"}else SND.bad();
