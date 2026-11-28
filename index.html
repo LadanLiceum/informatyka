@@ -18735,11 +18735,12 @@ GM.geo8=function(g){css();try{X.inj()}catch(e){}var T=TR[(g.v||0)%3],SPD=T.bpm/6
  function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
  /* ---- рівень ---- */
  function build(){seed=777+(g.v||0)*131;obs=[];ports=[];cps=[];var R=shf((g.rounds||[]).slice()).slice(0,NP),b=6;
-  var PAT=[[["s",2],["s",5]],[["s",3],["s",3.27]],[["b",2,3,1],["s",6]],[["s",1],["s",3],["s",5],["s",7]],[["s",3],["s",3.27],["s",3.54]],[["b",1,2,1],["b",2,2,2],["s",6]],[["s",2],["b",4,3,1],["s",5.1,1]]];
+  var PAT=[[["s",2],["s",5]],[["s",3],["s",3.27]],[["b",2,3,1],["s",6]],[["s",1.5],["s",3.5],["s",5.5]],[["s",3],["s",3.27],["s",3.54]],[["b",1,2,1],["b",2,2,2],["s",6]],[["s",2],["b",4,3,1],["s",5.1,1]]];
   cps.push(0);
   R.forEach(function(r,pi){var ns=pi<2?2:3;for(var s=0;s<ns;s++){var pt=PAT[Math.floor(rnd()*(pi<2?4:PAT.length))];pt.forEach(function(o){if(o[0]=="s")obs.push({t:"s",x:(b+o[1])*PXB,h:o[2]?40:0});else obs.push({t:"b",x:(b+o[1])*PXB,w:o[2]*PXB*.5,h:40*o[3]})});b+=8}
    var tru=Math.random()<.5,wr=r.o.map(function(_,k){return k}).filter(function(k){return k!==r.a}),opt=tru?r.a:wr[Math.floor(Math.random()*wr.length)];
    cps.push(b*PXB-30);ports.push({x:(b+5)*PXB,r:r,opt:opt,tru:tru,done:false,ans:null});b+=8});
+  obs=obs.filter(function(o){var e=o.x+(o.w||30);for(var i=1;i<cps.length;i++){if(e>cps[i]-PXB*1.6&&o.x<cps[i]+PXB*2)return false}return true});
   FIN=(b+4)*PXB}
  function reset(){P={x:cps[cpi],h:0,vy:0,g:true,rot:0};cam=P.x-80;parts=[];hit=null;buf=0}
  /* ---- старт ---- */
@@ -18781,9 +18782,12 @@ GM.geo8=function(g){css();try{X.inj()}catch(e){}var T=TR[(g.v||0)%3],SPD=T.bpm/6
   for(var j=0;j<ports.length;j++){var p=ports[j];if(p.done)continue;
    if(P.x+CS>p.x&&P.x<p.x+WALLW){var lo=P.h+CS<=LOWG,hi=P.h>=UPA&&P.h+CS<=UPB;if(!lo&&!hi)return crash();p.ans=hi?"up":"lo"}
    if(P.x>p.x+WALLW&&p.ans){p.done=true;return portal(p)}
-   if(!stmt&&p.x-P.x<SPD*3.2&&p.x>P.x)stmt=p}
+   if(!stmt&&p.x-P.x<SPD*3.2&&p.x>P.x){stmt=p;readPause(p);return}}
   for(var c=cps.length-1;c>cpi;c--)if(P.x>=cps[c]){cpi=c;break}
   if(P.x>=FIN)return finish()}
+ function readPause(p){if(p.read){return}p.read=true;paused=true;hold=false;stmtUI();var r=p.r;
+  $i("gdN").innerHTML="<button class='zbGo' id='gdRd'>Прочитав – поїхали ▶</button>";
+  $i("gdRd").onclick=function(){$i("gdN").innerHTML="<button class='gdTap' id='gdTap'>⬆ Стрибок</button>";input();paused=false;lastT=0;if(A)nextBeat=A.currentTime+.05}}
  function crash(){SND.crash();shake=.35;flash=.25;for(var k=0;k<14;k++){var a=Math.random()*6.28,s=80+Math.random()*220;parts.push({x:P.x+CS/2,y:P.h+CS/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.6,c:k%2?T.cube:"#fff"})}
   att++;paused=true;setTimeout(function(){if(!$i("gdCv"))return;ports.forEach(function(p){if(!p.done)p.ans=null});stmt=null;reset();paused=false;lastT=0},650)}
  function portal(p){var good=(p.ans=="up")===p.tru;tot++;try{if(window.GX&&GX.snd)GX.snd(good?"ok":"bad")}catch(e){}stmt=null;
