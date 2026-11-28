@@ -18767,9 +18767,11 @@ GM.geo8=function(g){css();try{X.inj()}catch(e){}var T=TR[(g.v||0)%3],SPD=T.bpm/6
   window.addEventListener("keydown",kd);window.addEventListener("keyup",ku)}
  /* ---- музика ---- */
  function startMusic(){if(!A)return;beat0=A.currentTime+.05;nextBeat=beat0;bi=0}
- function music(){if(!A||!run||paused)return;var spb=60/T.bpm;while(nextBeat<A.currentTime+.15){var t=nextBeat,k=bi%8;
-   tone(150,45,.14,"sine",.22,t);if(k%2==1)tone(220,140,.06,"triangle",.05,t);hat(t+spb/2);
-   var n=T.key[[0,0,2,1,0,3,2,1][k]],f=T.root*Math.pow(2,n/12);tone(f,f,.18,"sawtooth",.04,t);if(k==0||k==4){var f2=f*4;tone(f2,f2,.12,"square",.02,t+spb/2)}
+ function music(){if(!A||!run)return;var spb=60/T.bpm;if(nextBeat<A.currentTime-.2)nextBeat=A.currentTime+.05;while(nextBeat<A.currentTime+.15){var t=nextBeat,k=bi%8;
+   if(paused){/* спокійна версія: без бочки, м'які арпеджіо на 8-х і тягнучий бас */
+    var m=T.key[[0,2,3,1,2,3,1,2][k]],fm=T.root*2*Math.pow(2,m/12);tone(fm,fm,.28,"sine",.05,t);tone(fm*1.5,fm*1.5,.22,"triangle",.025,t+spb/2);if(k%4==0){var fb=T.root/2*Math.pow(2,T.key[k%3]/12);tone(fb,fb,spb*3.6,"triangle",.06,t)}if(k%2==1)hat(t+spb/2)}
+   else{tone(150,45,.14,"sine",.22,t);if(k%2==1)tone(220,140,.06,"triangle",.05,t);hat(t+spb/2);
+   var n=T.key[[0,0,2,1,0,3,2,1][k]],f=T.root*Math.pow(2,n/12);tone(f,f,.18,"sawtooth",.04,t);if(k==0||k==4){var f2=f*4;tone(f2,f2,.12,"square",.02,t+spb/2)}}
    nextBeat+=spb;bi++}}
  /* ---- фізика ---- */
  function floorAt(x0,x1,hp){var fl=0;for(var i=0;i<obs.length;i++){var o=obs[i];if(o.t!="b"||o.x>x1||o.x+o.w<x0)continue;if(hp>=o.h-8){if(o.h>fl)fl=o.h}else return -1}return fl}
@@ -18787,14 +18789,14 @@ GM.geo8=function(g){css();try{X.inj()}catch(e){}var T=TR[(g.v||0)%3],SPD=T.bpm/6
   if(P.x>=FIN)return finish()}
  function readPause(p){if(p.read){return}p.read=true;paused=true;hold=false;stmtUI();var r=p.r;
   $i("gdN").innerHTML="<button class='zbGo' id='gdRd'>Прочитав – поїхали ▶</button>";
-  $i("gdRd").onclick=function(){$i("gdN").innerHTML="<button class='gdTap' id='gdTap'>⬆ Стрибок</button>";input();paused=false;lastT=0;if(A)nextBeat=A.currentTime+.05}}
+  $i("gdRd").onclick=function(){$i("gdN").innerHTML="<button class='gdTap' id='gdTap'>⬆ Стрибок</button>";input();paused=false;lastT=0}}
  function crash(){SND.crash();shake=.35;flash=.25;for(var k=0;k<14;k++){var a=Math.random()*6.28,s=80+Math.random()*220;parts.push({x:P.x+CS/2,y:P.h+CS/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.6,c:k%2?T.cube:"#fff"})}
   att++;paused=true;setTimeout(function(){if(!$i("gdCv"))return;ports.forEach(function(p){if(!p.done)p.ans=null});stmt=null;reset();paused=false;lastT=0},650)}
  function portal(p){var good=(p.ans=="up")===p.tru;tot++;try{if(window.GX&&GX.snd)GX.snd(good?"ok":"bad")}catch(e){}stmt=null;
   if(good){ok++;SND.ok();pulse=1;hud();return}
   SND.bad();log.push(p.r);paused=true;hold=false;var r=p.r;
   $i("gdN").innerHTML="<div class='gdMsg no'><small>Хибний портал</small>«"+esc(r.q)+"» – «"+esc(r.o[p.opt])+"» – це <b>"+(p.tru?"ПРАВДА":"НЕПРАВДА")+"</b>. Правильна відповідь: <b>"+esc(r.o[r.a])+"</b>."+(r.w?"<br><span style='opacity:.85'>"+esc(String(r.w).replace(/<[^>]*>/g,""))+"</span>":"")+"</div><button class='zbGo' id='gdGoOn'>Продовжити ▶</button>";
-  $i("gdGoOn").onclick=function(){$i("gdN").innerHTML="<button class='gdTap' id='gdTap'>⬆ Стрибок</button>";input();hud();paused=false;lastT=0;if(A){nextBeat=A.currentTime+.05}}}
+  $i("gdGoOn").onclick=function(){$i("gdN").innerHTML="<button class='gdTap' id='gdTap'>⬆ Стрибок</button>";input();hud();paused=false;lastT=0}}
  /* ---- малювання ---- */
  var HT=null;function halftone(){if(HT)return HT;var c=document.createElement("canvas");c.width=c.height=9;var t=c.getContext("2d");t.fillStyle="rgba(255,255,255,.1)";t.beginPath();t.arc(4.5,4.5,1.2,0,7);t.fill();HT=cx.createPattern(c,"repeat");return HT}
  function sx(x){return x-cam}function sy(h){return GY-h}
