@@ -18312,7 +18312,7 @@ var X=X7,esc=X.esc,shf=X.shf,K="#0d0d14";
 function $i(x){return document.getElementById(x)}
 var COL=["#ff3f8e","#18c0ff","#ffd23f","#2fd27a","#9b4dff"],NCOL=COL.length;
 var VAR=[{n:"Бульборг",bg:["#fff3d6","#ffd9a0"],bot:"#ff3f8e",rows:6},{n:"Пінобот",bg:["#e8f9ff","#bfe8ff"],bot:"#ff8a2a",rows:6},{n:"Мильнобот",bg:["#ffe3f0","#ffc2dd"],bot:"#7a2cff",rows:7}];
-var COLS=9,QEVERY=4,DROPEVERY=7;
+var COLS=9,QEVERY=4,DROPEVERY=7,MAXDROP=3,MAXSHOT=40;
 /* ---------- звук ---------- */
 var A=null,M=null,MUTE=false;try{MUTE=localStorage.getItem("inf7mus")=="0"}catch(e){}
 function ac(){if(A)return A;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;A=new C();M=A.createGain();M.gain.value=MUTE?0:.42;M.connect(A.destination);return A}
@@ -18334,7 +18334,7 @@ var CSS=".bb8 .bbSt{position:relative;border:4px solid "+K+";box-shadow:6px 6px 
 var injd=false;function css(){if(injd)return;injd=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
 
 GM.bub8=function(g){css();try{X.inj()}catch(e){}var V=VAR[(g.v||0)%3],NM=V.n;
- var cv,cx,DPR,W,H,R,RH,TOP,SX,SY,DANGER,grid,par,cur,nxt,aimA,aiming,ball,parts,falls,stick,shots,qShots,dShots,POOL,qi,ok,tot,log,run,raf,lastT,shake,paused,score,popped,state,seed;
+ var made,drops,cv,cx,DPR,W,H,R,RH,TOP,SX,SY,DANGER,grid,par,cur,nxt,aimA,aiming,ball,parts,falls,stick,shots,qShots,dShots,POOL,qi,ok,tot,log,run,raf,lastT,shake,paused,score,popped,state,seed;
  function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
  /* ---- сітка ---- */
  function off(r){return ((r+par)&1)==1}
@@ -18348,7 +18348,7 @@ GM.bub8=function(g){css();try{X.inj()}catch(e){}var V=VAR[(g.v||0)%3],NM=V.n;
  function pick(){var cl=colorsLeft();return {c:cl[Math.floor(Math.random()*cl.length)],sp:null}}
  function build(){grid=[];par=0;seed=99+((g.v||0)*577);var rows=V.rows,pat=(g.v||0)%3;
   for(var r=0;r<rows;r++)for(var c=0;c<ncol(r);c++){var v;if(pat==0)v=Math.floor(rnd()*NCOL);else if(pat==1)v=(Math.floor(c/2)+r)%NCOL;else v=Math.floor((r+Math.abs(c-4))/1.5)%NCOL;if(rnd()<.22)v=Math.floor(rnd()*NCOL);set(r,c,v)}}
- function addRow(){par^=1;grid.unshift([]);for(var c=0;c<ncol(0);c++)grid[0][c]=Math.floor(Math.random()*NCOL);shake=.35;SND.rumble()}
+ function addRow(){made+=COLS;par^=1;grid.unshift([]);for(var c=0;c<ncol(0);c++)grid[0][c]=Math.floor(Math.random()*NCOL);shake=.35;SND.rumble()}
  function lowest(){for(var r=grid.length-1;r>=0;r--)if(grid[r].some(function(v){return v!=null}))return r;return -1}
  /* ---- геометрія ---- */
  function size(){var st=$i("bbSt");W=st.clientWidth||340;R=W/(2*COLS+1);RH=R*Math.sqrt(3);H=Math.round(Math.min(560,Math.max(430,W*1.36)));TOP=34;SX=W/2;SY=H-46;DANGER=SY-R*2.6;
@@ -18360,12 +18360,12 @@ GM.bub8=function(g){css();try{X.inj()}catch(e){}var V=VAR[(g.v||0)%3],NM=V.n;
    +"<div class='zbRu'><i>1</i><span><b>🎯 Прицілься й стріляй.</b> Тягни палець по полю – з'явиться лінія прицілу. Відпусти – постріл. Від стін кулька відскакує.</span></div>"
    +"<div class='zbRu'><i>2</i><span><b>🫧 Три й більше – ПОП!</b> Кулька лопає групу свого кольору з 3+ штук. Грона, що відірвались від стелі, падають – це найвигідніше.</span></div>"
    +"<div class='zbRu'><i>3</i><span><b>❓ Кожні "+QEVERY+" постріли – питання.</b> Правильно – супер-кулька: 🌈 веселка (підходить до будь-якого кольору) або 💣 бомба. Помилка – хаос насувається на ряд.</span></div>"
-   +"<div class='zbRu'><i>4</i><span><b>⏬ Стеля опускається</b> кожні "+DROPEVERY+" пострілів. Якщо бульбашки дійдуть до червоної лінії – програш. Вичисти все – перемога!</span></div>"
+   +"<div class='zbRu'><i>4</i><span><b>⏬ Стеля опускається</b> кожні "+DROPEVERY+" пострілів (тричі за гру). Дійдуть до червоної лінії – програш. У тебе "+MAXSHOT+" пострілів: вичисти все або хоча б 70% – перемога!</span></div>"
    +"<button class='zbGo' id='bbGo'>Зарядити гармату ▶</button></div>";
   $i("bbGo").onclick=function(){ac();try{A.resume()}catch(e){}begin()}}
- function begin(){POOL=shf((g.rounds||[]).slice()).slice(0,8);qi=0;ok=0;tot=0;log=[];shots=0;qShots=0;dShots=0;score=0;popped=0;parts=[];falls=[];ball=null;aimA=-Math.PI/2;aiming=false;paused=false;shake=0;state="play";
+ function begin(){POOL=shf((g.rounds||[]).slice()).slice(0,8);qi=0;ok=0;tot=0;log=[];shots=0;qShots=0;dShots=0;drops=0;score=0;popped=0;parts=[];falls=[];ball=null;aimA=-Math.PI/2;aiming=false;paused=false;shake=0;state="play";
   $i("bbR").innerHTML="<div class='bbSt' id='bbSt'><canvas id='bbCv'></canvas><button class='bbMu' id='bbMu'>"+(MUTE?"🔇":"🔊")+"</button></div><div id='bbN'><p class='bbTip'>👆 Тягни по полю – цілься, відпусти – стріляй · тапни кульку «ДАЛІ», щоб поміняти</p></div>";
-  cv=$i("bbCv");cx=cv.getContext("2d");size();build();cur=pick();nxt=pick();input();
+  cv=$i("bbCv");cx=cv.getContext("2d");size();build();made=count();cur=pick();nxt=pick();input();
   $i("bbMu").onclick=function(){MUTE=!MUTE;try{localStorage.setItem("inf7mus",MUTE?"0":"1")}catch(e){}if(M)M.gain.value=MUTE?0:.42;this.textContent=MUTE?"🔇":"🔊"};
   run=true;lastT=0;raf=requestAnimationFrame(loop);hud()}
  function stop(){run=false;cancelAnimationFrame(raf)}
@@ -18399,7 +18399,8 @@ GM.bub8=function(g){css();try{X.inj()}catch(e){}var V=VAR[(g.v||0)%3],NM=V.n;
   else if(b.sp=="rain"){}
   while(grid.length&&!grid[grid.length-1].some(function(v){return v!=null}))grid.pop();
   if(!count()){return setTimeout(function(){end(true)},700)}
-  if(dShots>=DROPEVERY){dShots=0;addRow()}
+  if(dShots>=DROPEVERY&&drops<MAXDROP){dShots=0;drops++;addRow()}
+  if(shots>=MAXSHOT){var cl=1-count()/Math.max(1,made);return setTimeout(function(){end(cl>=.7,cl)},600)}
   if(lowestY()>DANGER){return setTimeout(function(){end(false)},500)}
   if(qShots>=QEVERY&&qi<POOL.length){qShots=0;paused=true;setTimeout(ask,350)}}
  function lowestY(){var r=lowest();return r<0?0:pos(r,0).y+R}
@@ -18441,7 +18442,8 @@ GM.bub8=function(g){css();try{X.inj()}catch(e){}var V=VAR[(g.v||0)%3],NM=V.n;
   /* наступна */
   c.fillStyle=K;c.font="900 10px Nunito,system-ui,sans-serif";c.textAlign="center";c.fillText("ДАЛІ ⇄",SX-62,SY-18);bubble(c,SX-62,SY+8,nxt.c,nxt.sp,R*.75);
   /* лічильник стелі */
-  var left=DROPEVERY-dShots;c.textAlign="left";c.fillStyle=K;c.font="900 10px Nunito,system-ui,sans-serif";c.fillText("СТЕЛЯ:",8,H-12);for(var d=0;d<DROPEVERY;d++){c.fillStyle=d<left?"#2fd27a":"#ff3f5a";c.fillRect(52+d*9,H-20,7,9);c.strokeStyle=K;c.lineWidth=1.5;c.strokeRect(52+d*9,H-20,7,9)}
+  var left=DROPEVERY-dShots;c.textAlign="left";c.fillStyle=K;c.font="900 10px Nunito,system-ui,sans-serif";if(drops<MAXDROP){c.fillText("СТЕЛЯ:",8,H-12);for(var d=0;d<DROPEVERY;d++){c.fillStyle=d<left?"#2fd27a":"#ff3f5a";c.fillRect(52+d*9,H-20,7,9);c.strokeStyle=K;c.lineWidth=1.5;c.strokeRect(52+d*9,H-20,7,9)}}else c.fillText("СТЕЛЯ ЗУПИНИЛАСЬ ✓",8,H-12);
+  c.textAlign="right";c.fillStyle=K;c.fillText("ПОСТРІЛІВ: "+Math.max(0,MAXSHOT-shots),W-8,H-12);
   /* постріл */
   if(ball)bubble(c,ball.x,ball.y,ball.c,ball.sp);
   /* падаючі й бризки */
@@ -18470,7 +18472,7 @@ GM.bub8=function(g){css();try{X.inj()}catch(e){}var V=VAR[(g.v||0)%3],NM=V.n;
  function resume(){paused=false;$i("bbN").innerHTML="<p class='bbTip'>"+(cur.sp?"⚡ Заряджено: "+(cur.sp=="rain"?"🌈 веселка":"💣 бомба")+" – стріляй!":"👆 Тягни по полю – цілься, відпусти – стріляй")+"</p>";try{$i("bbSt").scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}
   if(lowestY()>DANGER)setTimeout(function(){end(false)},400)}
  /* ---- фінал ---- */
- function end(win){if(state!="play")return;state="end";setTimeout(function(){stop();(win?SND.win:SND.lose)();
+ function end(win,cl){if(state!="play")return;state="end";setTimeout(function(){stop();(win?SND.win:SND.lose)();
   var rv=log.length?"<div class='bbRv'><div style='background:#ffd23f'><b style='color:"+K+"'>Розбір помилок</b></div>"+log.map(function(r){return "<div>"+esc(r.q)+"<br>✅ <b>"+esc(r.o[r.a])+"</b>"+(r.w?"<br><span style='opacity:.8'>"+esc(String(r.w).replace(/<[^>]*>/g,""))+"</span>":"")+"</div>"}).join("")+"</div>":"";
   $i("bbR").innerHTML="<div class='zbRes "+(win?"w":"l")+"'><h3>"+(win?"🫧 Вулиця чиста!":"⏬ Хаос дотиснув")+"</h3><p>Правильних: <b>"+ok+" з "+tot+"</b> · лопнуто: "+popped+" · очки: "+score+" · пострілів: "+shots+"</p></div>"+rv
    +"<div class='zbBtns'><button class='zbGo alt' id='bbAg'>↻ Ще раз</button><button class='zbGo' id='bbEnd'>Результат</button></div>";
