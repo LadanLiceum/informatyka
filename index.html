@@ -18705,10 +18705,154 @@ GM.av8=function(g){css();try{X.inj()}catch(e){}var vv=(g.v||0)%3,BN=BOTN[vv];
 try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.av8=["🛡️","Ти — антивірус"]})}catch(e){}
 })();
 
+/* ===== 8 клас · складна гра «Геометрі-ритм» =====
+   Ритм-платформер у стилі Geometry Dash: кубик-хакер мчить під біт, тап/утримання – стрибок.
+   Шипи й блоки стоять на долях такту. Портал-стіна з двома проходами: ВГОРІ «ТАК», ВНИЗУ «НІ» – про твердження з уроку.
+   Пройшов правильним проходом – далі; хибним – пауза з поясненням. Удар об шип – спроба з останнього чекпоінта.
+   Canvas + WebAudio (власна мелодія під кожен варіант). */
+(function(){if(!window.GM||!window.X7)return;
+var X=X7,esc=X.esc,shf=X.shf,K="#0d0d14";
+function $i(x){return document.getElementById(x)}
+var TR=[{n:"Неонова траса",bpm:124,bg:["#2a1d6e","#ff3f8e"],cube:"#ffd23f",key:[0,3,7,10],root:110},{n:"Кібер-хвиля",bpm:132,bg:["#0f3a8a","#18c0ff"],cube:"#ff3f8e",key:[0,4,7,11],root:98},{n:"Кислотний біт",bpm:128,bg:["#14703a","#2fd27a"],cube:"#c77dff",key:[0,3,5,7],root:116}];
+var NP=8,PXB=118,G=2500,JV=780,CS=30,WALLW=22,LOWG=58,UPA=74,UPB=152;
+/* ---------- звук ---------- */
+var A=null,M=null,MUTE=false;try{MUTE=localStorage.getItem("inf7mus")=="0"}catch(e){}
+function ac(){if(A)return A;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;A=new C();M=A.createGain();M.gain.value=MUTE?0:.4;M.connect(A.destination);return A}
+function tone(f1,f2,len,type,v,at){if(!A)return;var t=at||A.currentTime,o=A.createOscillator(),g=A.createGain();o.type=type||"square";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+len);g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(M);o.start(t);o.stop(t+len+.02)}
+function hat(at){if(!A)return;var n=A.createBuffer(1,Math.floor(A.sampleRate*.05),A.sampleRate),d=n.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);var s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();f.type="highpass";f.frequency.value=6000;g.gain.value=.12;s.buffer=n;s.connect(f);f.connect(g);g.connect(M);s.start(at)}
+var SND={jump:function(){tone(520,900,.07,"square",.035)},crash:function(){tone(300,40,.45,"sawtooth",.12);tone(900,100,.3,"square",.05)},ok:function(){tone(660,1320,.15,"square",.07);tone(990,1980,.15,"square",.06,A?A.currentTime+.09:0)},bad:function(){tone(300,120,.3,"sawtooth",.07)},
+ win:function(){if(!A)return;[523,659,784,1046,1318].forEach(function(f,i){tone(f,f,.16,"square",.07,A.currentTime+i*.1)})}};
+/* ---------- стилі ---------- */
+var CSS=".gd8 .gdSt{position:relative;border:4px solid "+K+";box-shadow:6px 6px 0 "+K+";overflow:hidden;background:#14102a;touch-action:none;user-select:none;-webkit-user-select:none}.gd8 canvas{display:block;width:100%}"
++".gd8 .gdMu{position:absolute;right:8px;top:8px;width:34px!important;height:34px!important;min-height:0!important;margin:0!important;padding:0!important;border:3px solid "+K+"!important;border-radius:0!important;background:#fff!important;box-shadow:2px 2px 0 "+K+"!important;font-size:15px!important;z-index:3}"
++"html body .gd8 .gdTap{display:block;width:100%!important;margin:12px 0 0!important;min-height:78px!important;border:4px solid "+K+"!important;border-radius:0!important;background:#ffd23f!important;color:"+K+"!important;font:900 italic 22px Nunito,system-ui,sans-serif!important;box-shadow:6px 6px 0 "+K+"!important;text-transform:uppercase;touch-action:none;user-select:none;-webkit-user-select:none}html body .gd8 .gdTap.on{transform:translate(4px,4px);box-shadow:2px 2px 0 "+K+"!important;background:#ffe36b!important}"
++".gd8 .gdMsg{margin-top:12px;border:4px solid "+K+";background:#fff;border-radius:14px;padding:11px 12px;font:800 14px/1.4 Nunito,system-ui,sans-serif;color:"+K+";box-shadow:6px 6px 0 "+K+"}.gd8 .gdMsg.no{background:#ffd3e0}.gd8 .gdMsg small{display:block;font:900 11px Nunito,system-ui,sans-serif;color:#ff3f8e;text-transform:uppercase;margin-bottom:3px}"
++".gd8 .gdS{margin-top:10px;border:4px solid "+K+";background:#fff;border-radius:14px;padding:8px 11px;box-shadow:5px 5px 0 "+K+";min-height:38px;font:800 13px/1.35 Nunito,system-ui,sans-serif;color:"+K+";opacity:.55}.gd8 .gdS.on{opacity:1;animation:gdIn .3s}.gd8 .gdS small{display:block;font:900 10.5px Nunito,system-ui,sans-serif;color:#ff3f8e;text-transform:uppercase}.gd8 .gdS b{font-weight:800}@keyframes gdIn{from{transform:scale(.9)}}"+".gd8 .gdYN{display:flex;gap:8px;margin-top:6px}.gd8 .gdYN span{flex:1;text-align:center;border:3px solid "+K+";padding:3px 0;font:900 11.5px Nunito,system-ui,sans-serif}.gd8 .gdYN .y{background:#a8ffb8}.gd8 .gdYN .n{background:#ffb3c4}"+".gd8 .gdRv div{border:3px solid "+K+";background:#fff;padding:8px 10px;margin-top:8px;font:700 13px/1.35 Nunito,system-ui,sans-serif;color:"+K+"}.gd8 .gdRv b{color:#1f8a5c}";
+var injd=false;function css(){if(injd)return;injd=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
+
+GM.geo8=function(g){css();try{X.inj()}catch(e){}var T=TR[(g.v||0)%3],SPD=T.bpm/60*PXB;
+ var cv,cx,DPR,W,H,GY,run,raf,lastT,P,cam,hold,buf,obs,ports,cps,cpi,FIN,att,ok,tot,log,paused,parts,shake,beat0,nextBeat,bi,pulse,flash,stmt,seed,state,hit;
+ function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+ /* ---- рівень ---- */
+ function build(){seed=777+(g.v||0)*131;obs=[];ports=[];cps=[];var R=shf((g.rounds||[]).slice()).slice(0,NP),b=6;
+  var PAT=[[["s",2],["s",5]],[["s",3],["s",3.27]],[["b",2,3,1],["s",6]],[["s",1],["s",3],["s",5],["s",7]],[["s",3],["s",3.27],["s",3.54]],[["b",1,2,1],["b",2,2,2],["s",6]],[["s",2],["b",4,3,1],["s",5.1,1]]];
+  cps.push(0);
+  R.forEach(function(r,pi){var ns=pi<2?2:3;for(var s=0;s<ns;s++){var pt=PAT[Math.floor(rnd()*(pi<2?4:PAT.length))];pt.forEach(function(o){if(o[0]=="s")obs.push({t:"s",x:(b+o[1])*PXB,h:o[2]?40:0});else obs.push({t:"b",x:(b+o[1])*PXB,w:o[2]*PXB*.5,h:40*o[3]})});b+=8}
+   var tru=Math.random()<.5,wr=r.o.map(function(_,k){return k}).filter(function(k){return k!==r.a}),opt=tru?r.a:wr[Math.floor(Math.random()*wr.length)];
+   cps.push(b*PXB-30);ports.push({x:(b+5)*PXB,r:r,opt:opt,tru:tru,done:false,ans:null});b+=8});
+  FIN=(b+4)*PXB}
+ function reset(){P={x:cps[cpi],h:0,vy:0,g:true,rot:0};cam=P.x-80;parts=[];hit=null;buf=0}
+ /* ---- старт ---- */
+ function shell(){fr9(g.title,"","<div class='zb gd8' id='gdR'></div>");try{[].forEach.call($i("gdR").parentNode.parentNode.querySelectorAll(":scope>h2,:scope>.gbn"),function(x){if(x.tagName=="H2")x.style.display="none";else x.classList.add("x7cmp")})}catch(e){}}
+ function intro(){shell();gs9("Складна гра");stop();
+  $i("gdR").innerHTML="<div class='zbIn'><h3>"+T.n+"</h3><p>Хаос-боти вимкнули музику в Кодограді. Поверни ритм! Твій кубик-хакер мчить трасою під біт – стрибай через шипи й пролітай крізь портали правди.</p>"
+   +"<div class='zbRu'><i>1</i><span><b>👆 Тап або утримуй.</b> Тисни на велику кнопку (або пробіл) – кубик стрибає. Утримуєш – стрибає щоразу, як торкнеться землі.</span></div>"
+   +"<div class='zbRu'><i>2</i><span><b>🔺 Шипи – це біт.</b> Перешкоди стоять у ритм музики. Вріжешся – нова спроба з останнього чекпоінта.</span></div>"
+   +"<div class='zbRu'><i>3</i><span><b>🚪 Портал правди.</b> Угорі з'являється твердження з уроку. У стіні два проходи: <b>ТАК – угорі</b> (треба стрибнути), <b>НІ – внизу</b> (не стрибай).</span></div>"
+   +"<div class='zbRu'><i>4</i><span><b>🏁 "+NP+" порталів до фінішу.</b> Хибний прохід – пауза й пояснення. Рахуються правильні портали.</span></div>"
+   +"<button class='zbGo' id='gdGo'>Увімкнути біт ▶</button></div>";
+  $i("gdGo").onclick=function(){ac();try{A.resume()}catch(e){}begin()}}
+ function begin(){build();cpi=0;att=1;ok=0;tot=0;log=[];paused=false;shake=0;flash=0;pulse=0;state="play";stmt=null;
+  $i("gdR").innerHTML="<div class='gdSt' id='gdSt'><canvas id='gdCv'></canvas><button class='gdMu' id='gdMu'>"+(MUTE?"🔇":"🔊")+"</button></div><div class='gdS' id='gdS'></div><div id='gdN'><button class='gdTap' id='gdTap'>⬆ Стрибок</button></div>";
+  cv=$i("gdCv");cx=cv.getContext("2d");W=$i("gdSt").clientWidth||340;H=270;GY=H-58;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+"px";
+  $i("gdMu").onclick=function(e){e.stopPropagation();MUTE=!MUTE;try{localStorage.setItem("inf7mus",MUTE?"0":"1")}catch(x){}if(M)M.gain.value=MUTE?0:.4;this.textContent=MUTE?"🔇":"🔊"};
+  input();reset();run=true;lastT=0;startMusic();raf=requestAnimationFrame(loop);hud()}
+ function hud(){gs9("Портал "+Math.min(ports.filter(function(p){return p.done}).length+1,NP)+"/"+NP+" · ✅ "+ok)}
+ function stop(){run=false;cancelAnimationFrame(raf);window.removeEventListener("keydown",kd);window.removeEventListener("keyup",ku)}
+ function press(v){hold=v;if(v)buf=.12}
+ function kd(e){if(e.code=="Space"||e.key==" "||e.key=="ArrowUp"){e.preventDefault();if(!e.repeat)press(true)}}function ku(e){if(e.code=="Space"||e.key==" "||e.key=="ArrowUp")press(false)}
+ function input(){var b=$i("gdTap"),st=$i("gdSt");function dn(e){e.preventDefault();b&&b.classList.add("on");press(true)}function up(){b&&b.classList.remove("on");press(false)}
+  if(b){b.onpointerdown=dn;b.onpointerup=b.onpointercancel=b.onpointerleave=up}st.onpointerdown=dn;st.onpointerup=st.onpointercancel=up;
+  window.addEventListener("keydown",kd);window.addEventListener("keyup",ku)}
+ /* ---- музика ---- */
+ function startMusic(){if(!A)return;beat0=A.currentTime+.05;nextBeat=beat0;bi=0}
+ function music(){if(!A||!run||paused)return;var spb=60/T.bpm;while(nextBeat<A.currentTime+.15){var t=nextBeat,k=bi%8;
+   tone(150,45,.14,"sine",.22,t);if(k%2==1)tone(220,140,.06,"triangle",.05,t);hat(t+spb/2);
+   var n=T.key[[0,0,2,1,0,3,2,1][k]],f=T.root*Math.pow(2,n/12);tone(f,f,.18,"sawtooth",.04,t);if(k==0||k==4){var f2=f*4;tone(f2,f2,.12,"square",.02,t+spb/2)}
+   nextBeat+=spb;bi++}}
+ /* ---- фізика ---- */
+ function floorAt(x0,x1,hp){var fl=0;for(var i=0;i<obs.length;i++){var o=obs[i];if(o.t!="b"||o.x>x1||o.x+o.w<x0)continue;if(hp>=o.h-8){if(o.h>fl)fl=o.h}else return -1}return fl}
+ function step(dt){var vx=SPD;P.x+=vx*dt;buf-=dt;var hp=P.h;P.vy-=G*dt;P.h+=P.vy*dt;
+  var fl=floorAt(P.x+2,P.x+CS-2,hp);if(fl<0)return crash();
+  if(P.h<=fl){P.h=fl;P.vy=0;if(!P.g){P.g=true;P.rot=Math.round(P.rot/(Math.PI/2))*(Math.PI/2)}}else{if(P.g&&P.h>fl+1)P.g=false}
+  if(P.g&&(hold||buf>0)){P.vy=JV;P.g=false;buf=0;SND.jump()}
+  if(!P.g)P.rot+=dt*6.2;
+  for(var i=0;i<obs.length;i++){var o=obs[i];if(o.t!="s"||o.x>P.x+CS||o.x+30<P.x)continue;if(P.x+CS-6>o.x+8&&P.x+6<o.x+22&&P.h<o.h+17)return crash()}
+  for(var j=0;j<ports.length;j++){var p=ports[j];if(p.done)continue;
+   if(P.x+CS>p.x&&P.x<p.x+WALLW){var lo=P.h+CS<=LOWG,hi=P.h>=UPA&&P.h+CS<=UPB;if(!lo&&!hi)return crash();p.ans=hi?"up":"lo"}
+   if(P.x>p.x+WALLW&&p.ans){p.done=true;return portal(p)}
+   if(!stmt&&p.x-P.x<SPD*3.2&&p.x>P.x)stmt=p}
+  for(var c=cps.length-1;c>cpi;c--)if(P.x>=cps[c]){cpi=c;break}
+  if(P.x>=FIN)return finish()}
+ function crash(){SND.crash();shake=.35;flash=.25;for(var k=0;k<14;k++){var a=Math.random()*6.28,s=80+Math.random()*220;parts.push({x:P.x+CS/2,y:P.h+CS/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.6,c:k%2?T.cube:"#fff"})}
+  att++;paused=true;setTimeout(function(){if(!$i("gdCv"))return;ports.forEach(function(p){if(!p.done)p.ans=null});stmt=null;reset();paused=false;lastT=0},650)}
+ function portal(p){var good=(p.ans=="up")===p.tru;tot++;try{if(window.GX&&GX.snd)GX.snd(good?"ok":"bad")}catch(e){}stmt=null;
+  if(good){ok++;SND.ok();pulse=1;hud();return}
+  SND.bad();log.push(p.r);paused=true;hold=false;var r=p.r;
+  $i("gdN").innerHTML="<div class='gdMsg no'><small>Хибний портал</small>«"+esc(r.q)+"» – «"+esc(r.o[p.opt])+"» – це <b>"+(p.tru?"ПРАВДА":"НЕПРАВДА")+"</b>. Правильна відповідь: <b>"+esc(r.o[r.a])+"</b>."+(r.w?"<br><span style='opacity:.85'>"+esc(String(r.w).replace(/<[^>]*>/g,""))+"</span>":"")+"</div><button class='zbGo' id='gdGoOn'>Продовжити ▶</button>";
+  $i("gdGoOn").onclick=function(){$i("gdN").innerHTML="<button class='gdTap' id='gdTap'>⬆ Стрибок</button>";input();hud();paused=false;lastT=0;if(A){nextBeat=A.currentTime+.05}}}
+ /* ---- малювання ---- */
+ var HT=null;function halftone(){if(HT)return HT;var c=document.createElement("canvas");c.width=c.height=9;var t=c.getContext("2d");t.fillStyle="rgba(255,255,255,.1)";t.beginPath();t.arc(4.5,4.5,1.2,0,7);t.fill();HT=cx.createPattern(c,"repeat");return HT}
+ function sx(x){return x-cam}function sy(h){return GY-h}
+ function draw(now){var c=cx;c.setTransform(DPR,0,0,DPR,0,0);var sh=shake>0?(Math.random()-.5)*12*shake:0;c.translate(sh,sh*.5);
+  var bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,T.bg[0]);bg.addColorStop(1,T.bg[1]);c.fillStyle=bg;c.fillRect(-10,-10,W+20,H+20);
+  var bp=A&&run?Math.max(0,1-((A.currentTime-beat0)%(60/T.bpm))/(60/T.bpm)*3):0;
+  c.save();c.globalAlpha=.10+bp*.12;c.strokeStyle="#fff";c.lineWidth=14;for(var i=0;i<12;i++){var a=i/12*Math.PI*2+now*.0002;c.beginPath();c.moveTo(W*.7,-20);c.lineTo(W*.7+Math.cos(a)*900,-20+Math.sin(a)*900);c.stroke()}c.restore();
+  c.fillStyle=halftone();c.fillRect(-10,-10,W+20,H+20);
+  /* місто */
+  var px=cam*.25;for(var b=-1;b<10;b++){var bx=b*70-(px%70),k=(b+Math.floor(px/70))&7,bh=50+(k*29)%70;c.fillStyle="rgba(13,13,20,.35)";c.fillRect(bx,GY-bh,52,bh)}
+  /* земля */
+  c.fillStyle="#0d0d14";c.fillRect(-10,GY,W+20,H-GY+10);c.fillStyle="#2fe0ff";c.globalAlpha=.6+bp*.4;c.fillRect(-10,GY,W+20,3);c.globalAlpha=1;
+  c.strokeStyle="rgba(47,224,255,.25)";c.lineWidth=2;for(var gx=-(cam%PXB);gx<W;gx+=PXB){c.beginPath();c.moveTo(gx,GY+3);c.lineTo(gx-30,H);c.stroke()}
+  /* чекпоінти */
+  cps.forEach(function(x,i){if(i==0)return;var X0=sx(x);if(X0<-20||X0>W+20)return;c.fillStyle=i<=cpi?"#2fd27a":"rgba(255,255,255,.5)";c.fillRect(X0,GY-46,3,46);c.beginPath();c.moveTo(X0+3,GY-46);c.lineTo(X0+18,GY-40);c.lineTo(X0+3,GY-34);c.fill()});
+  /* перешкоди */
+  obs.forEach(function(o){var X0=sx(o.x);if(X0>W+40||X0+(o.w||30)<-40)return;c.lineWidth=3;c.strokeStyle=K;
+   if(o.t=="s"){c.fillStyle="#ff3f5a";c.beginPath();c.moveTo(X0,sy(o.h));c.lineTo(X0+15,sy(o.h+30));c.lineTo(X0+30,sy(o.h));c.closePath();c.fill();c.stroke();c.fillStyle="rgba(255,255,255,.5)";c.beginPath();c.moveTo(X0+9,sy(o.h)-3);c.lineTo(X0+15,sy(o.h+22));c.lineTo(X0+16,sy(o.h)-3);c.fill()}
+   else{c.fillStyle="#14102a";c.fillRect(X0,sy(o.h),o.w,o.h);c.strokeStyle="#2fe0ff";c.strokeRect(X0+1.5,sy(o.h)+1.5,o.w-3,o.h-3);c.strokeStyle=K;c.strokeRect(X0,sy(o.h),o.w,o.h);c.strokeStyle="rgba(47,224,255,.4)";c.beginPath();c.moveTo(X0+6,sy(o.h)+6);c.lineTo(X0+o.w-6,sy(o.h)+o.h-6);c.stroke()}});
+  /* портали */
+  ports.forEach(function(p){var X0=sx(p.x);if(X0>W+60||X0<-60)return;c.lineWidth=3;c.strokeStyle=K;
+   c.fillStyle="#ffd23f";c.fillRect(X0,sy(UPB+200),WALLW,200);c.strokeRect(X0,sy(UPB+200),WALLW,200);
+   c.fillStyle="#ffd23f";c.fillRect(X0,sy(UPA),WALLW,UPA-LOWG);c.strokeRect(X0,sy(UPA),WALLW,UPA-LOWG);
+   var tc=now*.006;c.fillStyle="rgba(47,210,122,"+(.65+.25*Math.sin(tc))+")";c.fillRect(X0-6,sy(UPB),WALLW+12,UPB-UPA);c.strokeRect(X0-6,sy(UPB),WALLW+12,UPB-UPA);c.fillStyle="rgba(255,63,90,"+(.65+.25*Math.sin(tc+1))+")";c.fillRect(X0-6,sy(LOWG),WALLW+12,LOWG);c.strokeRect(X0-6,sy(LOWG),WALLW+12,LOWG);
+   c.font="900 italic 13px Nunito,system-ui,sans-serif";c.textAlign="center";c.lineWidth=4;c.strokeStyle=K;c.fillStyle="#fff";
+   c.strokeText("ТАК",X0+WALLW/2,sy((UPA+UPB)/2)+5);c.fillText("ТАК",X0+WALLW/2,sy((UPA+UPB)/2)+5);c.strokeText("НІ",X0+WALLW/2,sy(LOWG/2)+5);c.fillText("НІ",X0+WALLW/2,sy(LOWG/2)+5);
+   if(p.done){c.font="16px system-ui";c.fillText((p.ans=="up")===p.tru?"✅":"❌",X0+WALLW/2,sy(UPB+20))}});
+  /* фініш */
+  var FX=sx(FIN);if(FX<W+20){for(var r=0;r<10;r++)for(var q=0;q<2;q++){c.fillStyle=(r+q)%2?K:"#fff";c.fillRect(FX+q*10,GY-100+r*10,10,10)}}
+  /* слід */
+  if(!paused){c.fillStyle=T.cube;for(var tr=1;tr<6;tr++){c.globalAlpha=.12*(6-tr)/5;c.fillRect(sx(P.x)-tr*9,sy(P.h)-CS+tr*1.5,CS-tr*2,CS-tr*2)}c.globalAlpha=1}
+  /* кубик */
+  if(!paused||parts.length==0){c.save();c.translate(sx(P.x)+CS/2,sy(P.h)-CS/2);c.rotate(P.rot);c.fillStyle=T.cube;c.lineWidth=3.5;c.strokeStyle=K;c.fillRect(-CS/2,-CS/2,CS,CS);c.strokeRect(-CS/2,-CS/2,CS,CS);
+   c.fillStyle=K;c.fillRect(-9,-7,6,7);c.fillRect(3,-7,6,7);c.fillStyle="#2fe0ff";c.fillRect(-8,-6,3,3);c.fillRect(4,-6,3,3);c.fillStyle=K;c.fillRect(-7,5,14,3);c.restore()}
+  parts.forEach(function(p){c.globalAlpha=Math.max(0,p.t/.6);c.fillStyle=p.c;c.fillRect(sx(p.x)-4,sy(p.y)-4,8,8)});c.globalAlpha=1;
+  c.setTransform(DPR,0,0,DPR,0,0);
+  /* HUD */
+  var prog=Math.min(1,P.x/FIN);c.fillStyle="rgba(13,13,20,.6)";c.fillRect(10,12,W-64,14);c.fillStyle="#2fd27a";c.fillRect(12,14,(W-68)*prog,10);c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(10,12,W-64,14);
+  c.fillStyle="#fff";c.font="900 10px Nunito,system-ui,sans-serif";c.textAlign="left";c.fillText(Math.round(prog*100)+"%  ·  СПРОБА "+att,14,40);
+  if(flash>0){c.fillStyle="rgba(255,63,90,"+flash+")";c.fillRect(0,0,W,H)}
+  if(pulse>0){c.save();c.globalAlpha=pulse;c.translate(W/2,H*.42);c.rotate(-.07);c.font="900 italic 28px Nunito,system-ui,sans-serif";c.textAlign="center";c.lineWidth=6;c.strokeStyle=K;c.strokeText("ПРАВДА!",0,0);c.fillStyle="#ffd23f";c.fillText("ПРАВДА!",0,0);c.restore()}}
+ function wrap(c,t,w){var ws=t.split(" "),L=[],cur="";ws.forEach(function(x){var n=cur?cur+" "+x:x;if(c.measureText(n).width>w&&cur){L.push(cur);cur=x}else cur=n});if(cur)L.push(cur);return L.slice(0,3)}
+ var lastS=null;function stmtUI(){var el=$i("gdS");if(!el)return;var k=stmt?stmt.x:0;if(k===lastS)return;lastS=k;if(!stmt){el.className="gdS";el.innerHTML="<b>🎵 Тримай ритм – портал правди попереду</b>";return}var r=stmt.r;el.className="gdS on";el.innerHTML="<small>🚪 Портал правди · це правда?</small><b>«"+esc(r.q)+"»<br>→ "+esc(r.o[stmt.opt])+"</b><div class='gdYN'><span class='y'>⬆ ТАК – стрибни</span><span class='n'>⬇ НІ – не стрибай</span></div>"}
+ function loop(t){if(!run||!$i("gdCv"))return stop();stmtUI();if(!lastT)lastT=t;var dt=Math.min(.033,(t-lastT)/1000);lastT=t;music();
+  if(!paused){var n=3;for(var i=0;i<n&&!paused;i++)step(dt/n);cam=P.x-80}
+  parts.forEach(function(p){p.vy-=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt});parts=parts.filter(function(p){return p.t>0});
+  if(shake>0)shake-=dt;if(flash>0)flash-=dt;if(pulse>0)pulse-=dt*1.4;draw(t);raf=requestAnimationFrame(loop)}
+ /* ---- фінал ---- */
+ function finish(){paused=true;stop();state="end";SND.win();var win=ok>=Math.ceil(NP*.6);
+  var rv=log.length?"<div class='gdRv'><div style='background:#ffd23f'><b style='color:"+K+"'>Розбір хибних порталів</b></div>"+log.map(function(r){return "<div>"+esc(r.q)+"<br>✅ <b>"+esc(r.o[r.a])+"</b>"+(r.w?"<br><span style='opacity:.8'>"+esc(String(r.w).replace(/<[^>]*>/g,""))+"</span>":"")+"</div>"}).join("")+"</div>":"";
+  $i("gdR").innerHTML="<div class='zbRes "+(win?"w":"l")+"'><h3>"+(win?"🎵 Ритм повернуто!":"🎵 Фініш, але фальшиво")+"</h3><p>Правильних порталів: <b>"+ok+" з "+tot+"</b> · спроб: "+att+"</p></div>"+rv
+   +"<div class='zbBtns'><button class='zbGo alt' id='gdAg'>↻ Ще раз</button><button class='zbGo' id='gdEnd'>Результат</button></div>";
+  var sc=ok,t2=Math.max(tot,1);$i("gdAg").onclick=intro;$i("gdEnd").onclick=function(){fin9(sc,t2)}}
+ window.__GD={s:function(){return {P:P,obs:obs,ports:ports,paused:paused,SPD:SPD}},press:press};
+ intro()};
+try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.geo8=["🟨","Геометрі-ритм"]})}catch(e){}
+})();
+
 /* 8 клас: структура уроку як скрізь — читалка, 3 прості ігри (або 2 прості + тематична), 1 складна, тест; у кінці теми ще великий тест */
 (function(){if(!window.LES||!window.GM)return;
 var TH={"1": ["t8_1", "Шифр-радист"], "2": ["t8_2", "Принтер кодів"], "3": ["t8_3", "Піксель-художник"], "4": ["t8_bin", "Двійкові двері"], "5": ["t8_5", "Контейнерний порт"], "6": ["t8_6", "Лічильник повідомлень"], "7": ["t8_7", "Стискач"], "8": ["t8_8", "Резервна копія"], "9": ["t8_9", "Архіватор-автомат"], "11": ["t8_11", "Тюнінг процесора"], "12": ["t8_12", "Склад пам'яті"], "15": ["t8_15", "Друк-цех"], "17": ["t8_17", "Збірка на бюджет"], "18": ["t8_18", "Лікар ПК"], "19": ["t8_19", "Машина часу"]},CX={"1": ["t8_adv", "Пригоди: Кур'єр коду"], "2": ["t8_pac", "Пакмен: Лабіринт даних"], "3": ["t8_race", "Гонка: Ніч-траса"], "4": ["t8_term", "Термінал: Захист міста"], "5": ["t8_sort", "Сортувальна станція"], "6": ["t8_boss", "Бос: Криптобот"], "7": ["t8_det", "Детектив: Справа №1"], "8": ["t8_adv", "Пригоди: Кур'єр коду"], "9": ["t8_pac", "Пакмен: Лабіринт даних"], "10": ["t8_boss2", "Бос: Мегазіп"], "11": ["t8_race", "Гонка: Ніч-траса"], "12": ["t8_term", "Термінал: Захист міста"], "13": ["t8_sort", "Сортувальна станція"], "14": ["t8_det", "Детектив: Справа №1"], "15": ["t8_adv", "Пригоди: Кур'єр коду"], "16": ["t8_pac", "Пакмен: Лабіринт даних"], "17": ["t8_race", "Гонка: Ніч-траса"], "18": ["t8_term", "Термінал: Захист міста"], "19": ["t8_sort", "Сортувальна станція"], "20": ["t8_boss3", "Бос: Термобот"]};
-var RQ={tama8:"Тамагочі-бот",tet8:"Тетріс знань",ball8:"Бій водяними кульками",bub8:"Бульбашкова гармата",imp8:"Імпостер серед ботів",av8:"Ти — антивірус"};var CXI=0,ri=0,END=[6,10,20,42,47,58,62,68],BOSS=[["t8_boss","Бос: Криптобот"],["t8_boss2","Бос: Мегазіп"],["t8_boss3","Бос: Термобот"],["t8_boss4","Бос: Цикло-бот"],["t8_boss5","Бос: Веб-павук"],["t8_boss6","Бос: Формула-Х"],["t8_boss7","Бос: Нейро-клон"],["t8_boss8","Бос: Король Хаосу"]],ROT=["t8_adv","ball8","t8_pac","bub8","tama8","imp8","av8","t8_race","tet8","t8_term","t8_sort","t8_det"],RT={t8_adv:"Пригоди: Кур'єр коду",t8_pac:"Пакмен: Лабіринт даних",t8_race:"Гонка: Ніч-траса",t8_term:"Термінал: Захист міста",t8_sort:"Сортувальна станція",t8_det:"Детектив: Справа №1"};var CONT={cloze:1,sort:1,seq:1,pairs:1,tf:1,cross:1};
+var RQ={tama8:"Тамагочі-бот",tet8:"Тетріс знань",ball8:"Бій водяними кульками",bub8:"Бульбашкова гармата",imp8:"Імпостер серед ботів",av8:"Ти — антивірус",geo8:"Геометрі-ритм"};var CXI=0,ri=0,END=[6,10,20,42,47,58,62,68],BOSS=[["t8_boss","Бос: Криптобот"],["t8_boss2","Бос: Мегазіп"],["t8_boss3","Бос: Термобот"],["t8_boss4","Бос: Цикло-бот"],["t8_boss5","Бос: Веб-павук"],["t8_boss6","Бос: Формула-Х"],["t8_boss7","Бос: Нейро-клон"],["t8_boss8","Бос: Король Хаосу"]],ROT=["t8_adv","ball8","t8_pac","bub8","tama8","imp8","av8","geo8","t8_race","tet8","t8_term","t8_sort","t8_det"],RT={t8_adv:"Пригоди: Кур'єр коду",t8_pac:"Пакмен: Лабіринт даних",t8_race:"Гонка: Ніч-траса",t8_term:"Термінал: Захист міста",t8_sort:"Сортувальна станція",t8_det:"Детектив: Справа №1"};var CONT={cloze:1,sort:1,seq:1,pairs:1,tf:1,cross:1};
 var POOL=["n_maze","s_flash","n_rocket","s_bridge","n_dive","s_tower","n_navy","n_bomb","n_mil","n_farm","s_elim","s_streak","n_reveal","n_bowl","n_sling","s_hang","s_ghost","s_vault","s_slider","n_melody","n_robot","s_liar","n_stars","n_probe","s_sw","s_audit","n_ttt","s_toggles","s_express","s_duel","n_board"];
 function ttl(t){var g=window.GI8||window.GI||{};return (window.ARENA_TITLES&&ARENA_TITLES[t])||(window.GI&&GI[t]&&GI[t][1])||t}
 for(var n=1;n<=70;n++){var L=LES[800+n];if(!L||!L.g)continue;var g=L.g,simple=[],cont=[],have={};
