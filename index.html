@@ -18584,10 +18584,107 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
 try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.imp8=["🕵️","Імпостер серед ботів"]})}catch(e){}
 })();
 
+/* ===== 8 клас · складна гра «Смартфон зсередини» =====
+   Ти – операційна система телефона. День власника: 08:00 → 22:00, 7 ходів по 2 години.
+   Кожен хід: власник хоче відкрити застосунок (звільни пам'ять, закривши фонові, але не те, що йому зараз потрібне),
+   потім – подія безпеки з питанням уроку (правильно = загрозу заблоковано, помилка = вірус).
+   Батарея, пам'ять, температура, настрій власника. Телефон сів – програш. Усе покроково, кнопками. */
+(function(){if(!window.GM||!window.X7)return;
+var X=X7,esc=X.esc,shf=X.shf,K="#0d0d14";
+function $i(x){return document.getElementById(x)}
+var APPS=[{k:"game",n:"Гра",i:"🎮",ram:1.4,dr:7,ht:9,c:"#ff3f8e"},{k:"video",n:"Відео",i:"🎬",ram:.9,dr:5,ht:5,c:"#ff8a2a"},{k:"cam",n:"Камера",i:"📷",ram:.8,dr:4,ht:4,c:"#18c0ff"},{k:"map",n:"Карти",i:"🗺️",ram:.6,dr:4,ht:3,c:"#2fd27a"},
+ {k:"web",n:"Браузер",i:"🌐",ram:.7,dr:2,ht:2,c:"#4a6aff"},{k:"soc",n:"Соцмережа",i:"💬",ram:.6,dr:3,ht:2,c:"#9b4dff"},{k:"mus",n:"Музика",i:"🎵",ram:.3,dr:1,ht:1,c:"#ffd23f"},{k:"msg",n:"Месенджер",i:"✉️",ram:.3,dr:1,ht:1,c:"#7fd3ff"},{k:"edu",n:"Інфа в кишені",i:"📚",ram:.4,dr:1,ht:1,c:"#c77dff"}];
+var NEED={mus:"🔊 грає музика",map:"🧭 веде маршрут",msg:"💬 чекає відповідь"};
+var OWN=[["Тарас","#ffd3a8"],["Оля","#f0c19a"],["Марк","#e8b98e"]],WP=[["#7a2cff","#ff3f8e"],["#18c0ff","#2fd27a"],["#ff8a2a","#ffd23f"]];
+var RAMT=4,STEPS=7;
+var WANT={game:"Хочу пограти на перерві!",video:"Гляну відосик…",cam:"Треба сфоткати дошку!",map:"Як дійти до кінотеатру?",web:"Загуглю домашку",soc:"Що там у друзів?",mus:"Увімкну музику",msg:"Напишу мамі",edu:"Повторю урок з інформатики"};
+var THREAT=["📩 Спам-бот надіслав «виграшне» посилання","📦 Невідомий застосунок просить доступ до контактів","📶 Підозріла Wi-Fi мережа «FREE_WIFI_100%»","🔔 Сповіщення: «Ваш телефон заражено! Тисни тут»","🧩 Розширення клавіатури хоче читати все, що ти пишеш","📎 Файл «домашка.pdf.apk» у месенджері","🪪 Сайт-копія банку просить пароль"];
+/* звук */
+var A=null,M=null,MUTE=false;try{MUTE=localStorage.getItem("inf7mus")=="0"}catch(e){}
+function ac(){if(A)return A;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;A=new C();M=A.createGain();M.gain.value=MUTE?0:.42;M.connect(A.destination);return A}
+function tone(f1,f2,len,type,v,dl){if(!ac())return;var t=A.currentTime+(dl||0),o=A.createOscillator(),g=A.createGain();o.type=type||"square";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+len);g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(M);o.start(t);o.stop(t+len+.02)}
+var SND={ding:function(){tone(1320,1320,.08,"sine",.08);tone(1760,1760,.12,"sine",.07,.09)},close:function(){tone(700,250,.15,"triangle",.07)},launch:function(){tone(400,900,.18,"triangle",.07)},lag:function(){for(var i=0;i<4;i++)tone(140,120,.08,"sawtooth",.06,i*.11)},
+ virus:function(){for(var i=0;i<3;i++)tone(1000,500,.15,"square",.06,i*.18)},block:function(){tone(500,1000,.12,"square",.06);tone(1000,1500,.12,"square",.05,.1)},charge:function(){[523,659,784].forEach(function(f,i){tone(f,f,.12,"sine",.08,i*.1)})},
+ ok:function(){tone(660,1320,.15);tone(880,1760,.15,"square",.07,.09)},bad:function(){tone(300,120,.3,"sawtooth",.06)},win:function(){[523,659,784,1046].forEach(function(f,i){tone(f,f,.15,"square",.07,i*.11)})},lose:function(){[392,330,262,196].forEach(function(f,i){tone(f,f*.9,.22,"sawtooth",.05,i*.16)})}};
+var CSS=".ph8 .phTop{display:flex;align-items:flex-end;gap:10px;margin-bottom:10px}.ph8 .phOwn{flex:none;width:58px;height:58px;border:3px solid "+K+";background:var(--sk);box-shadow:3px 3px 0 "+K+";display:grid;place-items:center;font-size:30px}"
++".ph8 .phSay{position:relative;flex:1;border:3px solid "+K+";background:#fff;box-shadow:4px 4px 0 "+K+";padding:8px 10px;font:800 13.5px/1.35 Nunito,system-ui,sans-serif;color:"+K+"}.ph8 .phSay small{display:block;font:900 10.5px Nunito,system-ui,sans-serif;color:#ff3f8e;text-transform:uppercase}.ph8 .phSay::before{content:'';position:absolute;left:-12px;bottom:10px;border:6px solid transparent;border-right-color:"+K+"}"
++".ph8 .phDev{margin:0 auto;max-width:290px;border:4px solid "+K+";border-radius:30px;background:#14102a;padding:10px 9px 14px;box-shadow:7px 7px 0 "+K+"}.ph8 .phScr{border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--w1),var(--w2));border:3px solid "+K+";min-height:300px;position:relative}"
++".ph8 .phSb{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(13,13,20,.85);color:#fff;font:900 11px Nunito,system-ui,sans-serif}.ph8 .phBat{display:inline-flex;align-items:center;gap:4px}.ph8 .phBat i{display:inline-block;width:26px;height:11px;border:2px solid #fff;position:relative}.ph8 .phBat i b{position:absolute;left:1px;top:1px;bottom:1px;background:var(--bc)}"
++".ph8 .phMet{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 8px 4px}.ph8 .phMet div{background:rgba(255,255,255,.92);border:2.5px solid "+K+";padding:4px 6px;font:900 10px Nunito,system-ui,sans-serif;color:"+K+"}.ph8 .phMet u{display:block;height:7px;border:2px solid "+K+";margin-top:3px;background:#e8e0cf;text-decoration:none;position:relative}.ph8 .phMet u b{position:absolute;left:0;top:0;bottom:0}"
++".ph8 .phAp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}.ph8 .phA{position:relative;background:rgba(255,255,255,.95);border:2.5px solid "+K+";box-shadow:2px 2px 0 "+K+";padding:6px 3px 5px;text-align:center;font:900 10px/1.15 Nunito,system-ui,sans-serif;color:"+K+";min-height:74px}"
++".ph8 .phA .ic{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 3px;border:2.5px solid "+K+";border-radius:9px;background:var(--ac);font-size:18px}.ph8 .phA .rm{display:block;font-weight:800;opacity:.75}.ph8 .phA .nd{display:block;font-size:8.5px;color:#c2302a;margin-top:1px}"
++".ph8 .phA .x{position:absolute;right:-7px;top:-7px;width:22px!important;height:22px!important;min-height:0!important;margin:0!important;padding:0!important;border:2.5px solid "+K+"!important;border-radius:50%!important;background:#ff3f5a!important;color:#fff!important;font:900 11px/1 system-ui!important;box-shadow:none!important}"
++".ph8 .phA.vir{background:#ffb3c4}.ph8 .phA.new{animation:phIn .4s ease-out}@keyframes phIn{from{transform:scale(.3);opacity:0}}.ph8 .phEmp{grid-column:1/-1;text-align:center;font:800 12px Nunito,system-ui,sans-serif;color:#fff;padding:18px 0}"
++".ph8 .phDock{display:flex;justify-content:center;gap:6px;padding:4px 0 2px}.ph8 .phDock i{width:40px;height:5px;background:#fff;border-radius:3px;opacity:.6}"
++".ph8 .phC{border:4px solid "+K+";background:#fff;box-shadow:6px 6px 0 "+K+";padding:12px;margin-top:14px}.ph8 .phC small{font:900 11px Nunito,system-ui,sans-serif;color:#ff3f8e;text-transform:uppercase}.ph8 .phC b{display:block;font:800 15px/1.35 Nunito,system-ui,sans-serif;color:"+K+";margin-top:3px}.ph8 .phC p{margin:6px 0 0;font:700 13px/1.4 Nunito,system-ui,sans-serif;color:"+K+"}"
++".ph8 .phO{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.ph8 .phO button{width:auto!important;margin:0!important;min-height:52px;border:3px solid "+K+"!important;border-radius:0!important;background:#fff!important;color:"+K+"!important;font:800 13.5px/1.25 Nunito,system-ui,sans-serif!important;box-shadow:4px 4px 0 "+K+"!important;padding:8px!important;text-align:left;text-transform:none!important}.ph8 .phO button.ok{background:#a8ffb8!important}.ph8 .phO button.no{background:#ffb3c4!important}.ph8 .phO button.dim{opacity:.4}"
++".ph8 .phMsg{margin-top:10px;border:3px solid "+K+";background:#ffd23f;padding:8px 10px;font:800 13.5px/1.35 Nunito,system-ui,sans-serif;color:"+K+";box-shadow:4px 4px 0 "+K+"}.ph8 .phMsg.no{background:#ffd3e0}.ph8 .phMsg.cy{background:#e8f9ff}"
++".ph8 .phRv div{border:3px solid "+K+";background:#fff;padding:8px 10px;margin-top:8px;font:700 13px/1.35 Nunito,system-ui,sans-serif;color:"+K+"}.ph8 .phRv b{color:#1f8a5c}.ph8 .phShk{animation:phSk .35s}@keyframes phSk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}";
+var injd=false;function css(){if(injd)return;injd=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
+
+GM.phone8=function(g){css();try{X.inj()}catch(e){}var vv=(g.v||0)%3,OW=OWN[vv],W=WP[vv];
+ var POOL,qi,ok,tot,log,st,bat,temp,mood,open,want,phase,safe,vir,lags;
+ function app(k){for(var i=0;i<APPS.length;i++)if(APPS[i].k==k)return APPS[i]}
+ function used(){return open.reduce(function(s,a){return s+a.ram},0)}
+ function shell(){fr9(g.title,"","<div class='zb ph8' id='phR'></div>");try{[].forEach.call($i("phR").parentNode.parentNode.querySelectorAll(":scope>h2,:scope>.gbn"),function(x){if(x.tagName=="H2")x.style.display="none";else x.classList.add("x7cmp")})}catch(e){}}
+ function hud(){gs9("Хід "+Math.min(st+1,STEPS)+"/"+STEPS+" · ✅ "+ok)}
+ function intro(){shell();gs9("Складна гра");
+  $i("phR").innerHTML="<div class='zbIn'><h3>Сьогодні ти – телефон</h3><p>Хаос-боти полюють на телефон <b>"+OW[0]+"</b>. Захистити його може лише сама <b>операційна система</b> – тобто ти. Проживи з "+OW[0]+" один шкільний день: від 08:00 до 22:00, і щоб телефон не сів, не завис і не підхопив вірус.</p>"
+   +"<div class='zbRu'><i>1</i><span><b>📱 Запуск застосунків.</b> "+OW[0]+" хоче щось відкрити. Пам'яті лише "+RAMT+" ГБ – закривай фонові застосунки хрестиком ✕. Не вистачило – <b>ЛАГ</b> і поганий настрій.</span></div>"
+   +"<div class='zbRu'><i>2</i><span><b>🎯 Не закривай потрібне.</b> Застосунки з позначкою (🔊 музика, 🧭 маршрут, 💬 чекає відповідь) зараз важливі – закриєш, і власник засмутиться.</span></div>"
+   +"<div class='zbRu'><i>3</i><span><b>🛡️ Загрози.</b> Щоходу хаос-боти атакують. Ти перевіряєш загрозу питанням з уроку: правильно – заблоковано, помилка – вірус (жере батарею й пам'ять).</span></div>"
+   +"<div class='zbRu'><i>4</i><span><b>🔋 Батарея й температура.</b> Відкриті застосунки їдять заряд і гріють телефон. Батарея 0% – програш. Дожив до 22:00 і настрій ≥ 50% – перемога.</span></div>"
+   +"<button class='zbGo' id='phGo'>Увімкнути телефон ▶</button></div>";
+  $i("phGo").onclick=function(){ac();try{A.resume()}catch(e){}start()}}
+ function start(){POOL=shf((g.rounds||[]).slice()).slice(0,STEPS);qi=0;ok=0;tot=0;log=[];st=0;bat=100;temp=34;mood=70;safe=0;vir=0;lags=0;
+  open=[app("msg"),app("mus"),app("soc")].map(function(a){return {k:a.k,n:a.n,i:a.i,ram:a.ram,dr:a.dr,ht:a.ht,c:a.c,need:a.k=="mus"}});step()}
+ function clock(){return ("0"+(8+st*2)).slice(-2)+":00"}
+ function phone(flash){var u=used(),bc=bat>50?"#2fd27a":bat>20?"#ffd23f":"#ff3f5a";
+  var h="<div class='phDev"+(flash?" phShk":"")+"' style='--w1:"+W[0]+";--w2:"+W[1]+"'><div class='phScr'><div class='phSb'><span>"+clock()+"</span><span>📶 "+(vir?"⚠️":"")+"</span><span class='phBat' style='--bc:"+bc+"'>"+Math.max(0,Math.round(bat))+"% <i><b style='width:"+Math.max(0,bat)*.22+"px'></b></i></span></div>"
+   +"<div class='phMet'><div>🧠 ПАМ'ЯТЬ "+u.toFixed(1)+"/"+RAMT+" ГБ<u><b style='width:"+Math.min(100,u/RAMT*100)+"%;background:"+(u>RAMT*.85?"#ff3f5a":"#18c0ff")+"'></b></u></div><div>🌡️ "+Math.round(temp)+"°C<u><b style='width:"+Math.min(100,(temp-25)/60*100)+"%;background:"+(temp>70?"#ff3f5a":temp>55?"#ff8a2a":"#2fd27a")+"'></b></u></div>"
+   +"<div>😊 НАСТРІЙ "+Math.round(mood)+"%<u><b style='width:"+Math.max(0,Math.min(100,mood))+"%;background:#ffd23f'></b></u></div><div>🛡️ ЗАХИСТ "+safe+" · 🦠 "+vir+"<u><b style='width:"+Math.min(100,safe/STEPS*100)+"%;background:#9b4dff'></b></u></div></div>"
+   +"<div class='phAp'>"+(open.length?open.map(function(a,j){return "<div class='phA"+(a.vir?" vir":"")+(a.fresh?" new":"")+"' style='--ac:"+a.c+"'>"+(phase=="launch"?"<button class='x' data-x='"+j+"'>✕</button>":"")+"<span class='ic'>"+a.i+"</span>"+esc(a.n)+"<span class='rm'>"+a.ram.toFixed(1)+" ГБ</span>"+(a.need&&NEED[a.k]?"<span class='nd'>"+NEED[a.k]+"</span>":"")+(a.vir?"<span class='nd'>🦠 вірус</span>":"")+"</div>"}).join(""):"<div class='phEmp'>Немає відкритих застосунків</div>")+"</div><div class='phDock'><i></i></div></div></div>";
+  open.forEach(function(a){a.fresh=false});return h}
+ function say(t,lab){return "<div class='phTop' style='--sk:"+OW[1]+"'><div class='phOwn'>🧑</div><div class='phSay'><small>"+(lab||OW[0])+"</small>"+t+"</div></div>"}
+ /* ---- хід ---- */
+ function step(){if(st>=STEPS)return end(true);hud();
+  open.forEach(function(a){a.need=!!(NEED[a.k]&&Math.random()<.5)});
+  var pool=APPS.filter(function(a){return !open.some(function(o){return o.k==a.k})});want=pool[Math.floor(Math.random()*pool.length)];phase="launch";
+  if(st==3&&bat<70){bat=Math.min(100,bat+40);SND.charge()}
+  render(say("«"+WANT[want.k]+"» – відкрити <b>"+want.i+" "+want.n+"</b> ("+want.ram.toFixed(1)+" ГБ)"),"<div class='phC'><small>📱 Запит на запуск · вільно "+(RAMT-used()).toFixed(1)+" ГБ</small><b>Потрібно "+want.ram.toFixed(1)+" ГБ для «"+want.n+"»</b><p>"+(RAMT-used()>=want.ram?"Пам'яті вистачає. Можеш закрити зайве, щоб берегти батарею.":"Не вистачає "+(want.ram-(RAMT-used())).toFixed(1)+" ГБ – закрий щось хрестиком ✕.")+"</p></div><button class='zbGo' id='phL'>▶ Запустити «"+want.n+"»</button>");
+  $i("phL").onclick=launch}
+ function render(top,bottom,flash){$i("phR").innerHTML=top+phone(flash)+"<div id='phN'>"+bottom+"</div>";
+  [].forEach.call(document.querySelectorAll(".ph8 [data-x]"),function(b){b.onclick=function(){var j=+b.dataset.x,a=open[j];open.splice(j,1);SND.close();
+   var msg="";if(a.need){mood-=12;msg="😠 «Гей! "+(a.k=="mus"?"Де моя музика?!":a.k=="map"?"Я ж ішов за маршрутом!":"Я ж не дописав!")+"»"}else if(a.vir){msg="🧹 Вірус прибрано з пам'яті."}
+   step2(msg)}})}
+ function step2(msg){var free=RAMT-used();render(say(msg?msg:"«"+WANT[want.k]+"»"),"<div class='phC'><small>📱 Запит на запуск · вільно "+free.toFixed(1)+" ГБ</small><b>Потрібно "+want.ram.toFixed(1)+" ГБ для «"+want.n+"»</b><p>"+(free>=want.ram?"✅ Пам'яті вистачає.":"Не вистачає "+(want.ram-free).toFixed(1)+" ГБ – закрий ще щось.")+"</p></div><button class='zbGo' id='phL'>▶ Запустити «"+want.n+"»</button>");$i("phL").onclick=launch}
+ function launch(){var free=RAMT-used(),lag=free<want.ram;phase="";open.push({k:want.k,n:want.n,i:want.i,ram:want.ram,dr:want.dr,ht:want.ht,c:want.c,need:false,fresh:true});
+  if(lag){lags++;mood-=15;temp+=6;SND.lag()}else{mood=Math.min(100,mood+6);SND.launch()}
+  render(say(lag?"«Чого він так гальмує?! 😤»":"«О, швидко відкрилось 👍»"),"<div class='phMsg"+(lag?" no":"")+"'>"+(lag?"🐌 ЛАГ! Пам'яті не вистачило – телефон гальмує й гріється.":"⚡ Запущено без лагів.")+"</div><button class='zbGo' id='phT'>Далі ▶</button>",lag);$i("phT").onclick=threat}
+ function threat(){if(qi>=POOL.length){return tick()}var r=POOL[qi],idx=shf(r.o.map(function(_,k){return k})),th=THREAT[(st+vv)%THREAT.length];SND.ding();
+  render(say(th,"🛡️ ЗАГРОЗА"),"<div class='phC'><small>🛡️ Перевірка безпеки · відповідай правильно, щоб заблокувати</small><b>"+esc(r.q)+"</b></div><div class='phO'>"+idx.map(function(k){return "<button data-k='"+k+"'>"+esc(r.o[k])+"</button>"}).join("")+"</div>");
+  [].forEach.call(document.querySelectorAll(".ph8 .phO button"),function(b){b.onclick=function(){if(b.parentNode.dataset.d)return;b.parentNode.dataset.d=1;var k=+b.dataset.k,good=k===r.a;tot++;qi++;
+   [].forEach.call(document.querySelectorAll(".ph8 .phO button"),function(x){var j=+x.dataset.k;x.classList.add(j===r.a?"ok":j===k?"no":"dim")});
+   try{if(window.GX&&GX.snd)GX.snd(good?"ok":"bad")}catch(e){}
+   if(good){ok++;safe++;SND.block();SND.ok()}else{SND.virus();vir++;log.push(r);bat-=8;temp+=5;open.push({k:"vir"+st,n:"Невідомий",i:"❓",ram:.5,dr:4,ht:3,c:"#ff3f5a",vir:true,fresh:true})}
+   var h="<div class='phMsg"+(good?"":" no")+"'>"+(good?"🛡️ Загрозу заблоковано!":"🦠 Вірус пробрався! −8% батареї, у пам'яті з'явився «Невідомий». Правильно: <b>"+esc(r.o[r.a])+"</b>. "+(r.w?esc(String(r.w).replace(/<[^>]*>/g,"")):""))+"</div><button class='zbGo' id='phT'>"+(st+1>=STEPS?"Кінець дня ▶":"Наступні 2 години ▶")+"</button>";
+   $i("phN").insertAdjacentHTML("beforeend",h);$i("phT").onclick=tick}})}
+ function tick(){var dr=3+open.reduce(function(s,a){return s+a.dr},0),ht=open.reduce(function(s,a){return s+a.ht},0);bat-=dr*1.1;temp+=(30+ht*2.2-temp)*.55;if(temp>75){mood-=6}
+  st++;if(bat<=0){bat=0;return end(false)}step()}
+ /* ---- фінал ---- */
+ function end(alive){var win=alive&&mood>=50;(win?SND.win:SND.lose)();hud();
+  var rv=log.length?"<div class='phRv'><div style='background:#ffd23f'><b style='color:"+K+"'>Розбір помилок</b></div>"+log.map(function(r){return "<div>"+esc(r.q)+"<br>✅ <b>"+esc(r.o[r.a])+"</b>"+(r.w?"<br><span style='opacity:.8'>"+esc(String(r.w).replace(/<[^>]*>/g,""))+"</span>":"")+"</div>"}).join("")+"</div>":"";
+  $i("phR").innerHTML="<div class='zbRes "+(win?"w":"l")+"'><h3>"+(!alive?"🪫 Телефон сів о "+clock():win?"📱 Ідеальний день!":"😕 День пережили, але…")+"</h3><p>Правильних: <b>"+ok+" з "+tot+"</b> · 🔋 "+Math.max(0,Math.round(bat))+"% · 😊 "+Math.round(mood)+"% · 🛡️ "+safe+" · 🦠 "+vir+" · лагів: "+lags+"</p></div>"+rv
+   +"<div class='zbBtns'><button class='zbGo alt' id='phAg'>↻ Ще раз</button><button class='zbGo' id='phEnd'>Результат</button></div>";
+  var sc=tot?ok:1,t=Math.max(tot,1);$i("phAg").onclick=intro;$i("phEnd").onclick=function(){fin9(sc,t)}}
+ intro()};
+try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.phone8=["📱","Смартфон зсередини"]})}catch(e){}
+})();
+
 /* 8 клас: структура уроку як скрізь — читалка, 3 прості ігри (або 2 прості + тематична), 1 складна, тест; у кінці теми ще великий тест */
 (function(){if(!window.LES||!window.GM)return;
 var TH={"1": ["t8_1", "Шифр-радист"], "2": ["t8_2", "Принтер кодів"], "3": ["t8_3", "Піксель-художник"], "4": ["t8_bin", "Двійкові двері"], "5": ["t8_5", "Контейнерний порт"], "6": ["t8_6", "Лічильник повідомлень"], "7": ["t8_7", "Стискач"], "8": ["t8_8", "Резервна копія"], "9": ["t8_9", "Архіватор-автомат"], "11": ["t8_11", "Тюнінг процесора"], "12": ["t8_12", "Склад пам'яті"], "15": ["t8_15", "Друк-цех"], "17": ["t8_17", "Збірка на бюджет"], "18": ["t8_18", "Лікар ПК"], "19": ["t8_19", "Машина часу"]},CX={"1": ["t8_adv", "Пригоди: Кур'єр коду"], "2": ["t8_pac", "Пакмен: Лабіринт даних"], "3": ["t8_race", "Гонка: Ніч-траса"], "4": ["t8_term", "Термінал: Захист міста"], "5": ["t8_sort", "Сортувальна станція"], "6": ["t8_boss", "Бос: Криптобот"], "7": ["t8_det", "Детектив: Справа №1"], "8": ["t8_adv", "Пригоди: Кур'єр коду"], "9": ["t8_pac", "Пакмен: Лабіринт даних"], "10": ["t8_boss2", "Бос: Мегазіп"], "11": ["t8_race", "Гонка: Ніч-траса"], "12": ["t8_term", "Термінал: Захист міста"], "13": ["t8_sort", "Сортувальна станція"], "14": ["t8_det", "Детектив: Справа №1"], "15": ["t8_adv", "Пригоди: Кур'єр коду"], "16": ["t8_pac", "Пакмен: Лабіринт даних"], "17": ["t8_race", "Гонка: Ніч-траса"], "18": ["t8_term", "Термінал: Захист міста"], "19": ["t8_sort", "Сортувальна станція"], "20": ["t8_boss3", "Бос: Термобот"]};
-var RQ={tama8:"Тамагочі-бот",tet8:"Тетріс знань",ball8:"Бій водяними кульками",bub8:"Бульбашкова гармата",imp8:"Імпостер серед ботів"};var CXI=0,ri=0,END=[6,10,20,42,47,58,62,68],BOSS=[["t8_boss","Бос: Криптобот"],["t8_boss2","Бос: Мегазіп"],["t8_boss3","Бос: Термобот"],["t8_boss4","Бос: Цикло-бот"],["t8_boss5","Бос: Веб-павук"],["t8_boss6","Бос: Формула-Х"],["t8_boss7","Бос: Нейро-клон"],["t8_boss8","Бос: Король Хаосу"]],ROT=["t8_adv","ball8","t8_pac","bub8","tama8","imp8","t8_race","tet8","t8_term","t8_sort","t8_det"],RT={t8_adv:"Пригоди: Кур'єр коду",t8_pac:"Пакмен: Лабіринт даних",t8_race:"Гонка: Ніч-траса",t8_term:"Термінал: Захист міста",t8_sort:"Сортувальна станція",t8_det:"Детектив: Справа №1"};var CONT={cloze:1,sort:1,seq:1,pairs:1,tf:1,cross:1};
+var RQ={tama8:"Тамагочі-бот",tet8:"Тетріс знань",ball8:"Бій водяними кульками",bub8:"Бульбашкова гармата",imp8:"Імпостер серед ботів",phone8:"Смартфон зсередини"};var CXI=0,ri=0,END=[6,10,20,42,47,58,62,68],BOSS=[["t8_boss","Бос: Криптобот"],["t8_boss2","Бос: Мегазіп"],["t8_boss3","Бос: Термобот"],["t8_boss4","Бос: Цикло-бот"],["t8_boss5","Бос: Веб-павук"],["t8_boss6","Бос: Формула-Х"],["t8_boss7","Бос: Нейро-клон"],["t8_boss8","Бос: Король Хаосу"]],ROT=["t8_adv","ball8","t8_pac","bub8","tama8","imp8","phone8","t8_race","tet8","t8_term","t8_sort","t8_det"],RT={t8_adv:"Пригоди: Кур'єр коду",t8_pac:"Пакмен: Лабіринт даних",t8_race:"Гонка: Ніч-траса",t8_term:"Термінал: Захист міста",t8_sort:"Сортувальна станція",t8_det:"Детектив: Справа №1"};var CONT={cloze:1,sort:1,seq:1,pairs:1,tf:1,cross:1};
 var POOL=["n_maze","s_flash","n_rocket","s_bridge","n_dive","s_tower","n_navy","n_bomb","n_mil","n_farm","s_elim","s_streak","n_reveal","n_bowl","n_sling","s_hang","s_ghost","s_vault","s_slider","n_melody","n_robot","s_liar","n_stars","n_probe","s_sw","s_audit","n_ttt","s_toggles","s_express","s_duel","n_board"];
 function ttl(t){var g=window.GI8||window.GI||{};return (window.ARENA_TITLES&&ARENA_TITLES[t])||(window.GI&&GI[t]&&GI[t][1])||t}
 for(var n=1;n<=70;n++){var L=LES[800+n];if(!L||!L.g)continue;var g=L.g,simple=[],cont=[],have={};
