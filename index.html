@@ -18534,7 +18534,7 @@ var CSS=".im8 .imSc{position:relative;border:4px solid "+K+";box-shadow:6px 6px 
 +".imDark .imR>div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 8px;border-radius:12px}.imDark .imR>div::before{top:11px}"
 +".imDark .imR .nm{grid-column:1;font-size:10.5px}.imDark .imR .tx{grid-column:1;font-size:12.5px;line-height:1.3;margin:0}"
 +".imDark .imR .ev{grid-column:1;margin-top:3px;font-size:10.5px;padding:1px 5px}"
-+".imDark .imR .bt{grid-column:2;grid-row:1/5;flex-direction:column;justify-content:center;margin:0;gap:5px}.imDark .imR .bt button{min-height:32px!important;width:40px!important;padding:0!important;font-size:15px!important;border-radius:50%!important;height:40px!important}"
++".imDark .imR .bt{grid-column:2;grid-row:1/5;flex-direction:column;justify-content:center;margin:0;gap:5px}.imDark .imR .bt button{min-height:0!important;width:66px!important;height:32px!important;padding:0!important;font:900 italic 12px Nunito,system-ui,sans-serif!important;border-radius:16px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}"
 +".imDark .imMsg{font-size:13px;padding:7px 9px}.imDark .imBar{margin-bottom:6px}.imDark .imBar span{padding:2px;font-size:9.5px}.imDark .imBar b{font-size:13px}"
 +".imDark .imR.sel::after{top:-8px;font-size:12px;padding:1px 6px}"
 +".im8 .imAl{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,30,60,.0),rgba(255,30,60,.45));animation:imBl .5s 4;pointer-events:none}";
@@ -18571,12 +18571,12 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
   bots.forEach(function(b,i){var p=pts[i];if(b.out&&i!==ej)return;var cls=i===ej?" class='imEj'":"";s+="<g"+cls+"><g transform='translate("+p[0]+" "+p[1]+") scale(1.3)'>"+botSvg(b.c,i===sel).replace(/^<svg[^>]*>|<\/svg>$/g,"")+"</g>"+(i===sel&&i!==ej?"<text x='"+p[0]+"' y='"+(p[1]-28)+"' text-anchor='middle' font-size='16' font-weight='900' fill='#ff3f5a'>?</text>":"")+"</g>"});
   return s+"</svg>"}
  function render(flash){var h="<div class='imBar'><span>Матч<br><b>"+(mi+1)+"/"+MATCH+"</b></span><span>Перевірок<br><b>"+checks+"</b></span><span>Впіймано<br><b>"+wins+"</b></span></div><div class='imSc' id='imSc'>"+scene(flash)+(flash?"<div class='imAl'></div>":"")+"</div>";
-  if(meet==1&&flash)h+="<div class='imMsg cy'>🚨 Нарада! Одна заява – брехня. 🔍 – перевірити ("+CHK+" рази), 🗳️ – підозрюю.</div>";
+  if(meet==1&&flash)h+="<div class='imMsg cy'>🚨 Нарада! Одна заява – брехня. «Перевір» – звір заяву ("+CHK+" рази), «Він!» – підозрюю.</div>";
   h+="<div class='imL'>";bots.forEach(function(b,i){var s=stm[i];h+="<div class='imR"+(b.out?" out":"")+(i===sel?" sel":"")+"' style='--bc:"+b.c+"' data-i='"+i+"'>"+botSvg(b.c,i===sel,b.out)+"<div><div class='nm'>"+esc(b.n)+(b.out?" · викинутий":"")+"</div>";
    if(s){h+="<div class='tx'>«"+esc(s.r.q)+"» – <i>"+esc(s.r.o[s.cl])+"</i></div>";if(s.ev)h+="<span class='ev "+(s.ev=="y"?"y":"n")+"'>"+(s.ev=="y"?"✔ збігається з твоєю відповіддю":"✘ не збігається з твоєю відповіддю")+"</span>";
-    h+="<div class='bt'><button data-c='"+i+"'"+(checks<=0||s.ev?" disabled":"")+">🔍</button><button data-v='"+i+"'>🗳️</button></div>"}
+    h+="<div class='bt'><button data-c='"+i+"'"+(checks<=0||s.ev?" disabled":"")+">Перевір</button><button data-v='"+i+"'>Він!</button></div>"}
    h+="</div></div>"});
-  h+="</div><div id='imN'>"+(sel>=0?"<button class='zbGo' id='imVote'>🚀 Викинути "+esc(bots[sel].n)+"</button>":"<p style='text-align:center;font:900 12px Nunito,system-ui,sans-serif;color:"+K+";margin:10px 0 0'>Обери підозрюваного кнопкою 🗳️</p>")+"</div>";
+  h+="</div><div id='imN'>"+(sel>=0?"<button class='zbGo' id='imVote'>🚀 Викинути "+esc(bots[sel].n)+"</button>":"<p style='text-align:center;font:900 12px Nunito,system-ui,sans-serif;color:"+K+";margin:10px 0 0'>Тисни «Він!» біля підозрюваного</p>")+"</div>";
   $i("imR").className="zb im8 imDark";$i("imR").style.setProperty("--pb",PB[(g.v||0)%3]);$i("imR").innerHTML=h;
   [].forEach.call(document.querySelectorAll(".im8 [data-c]"),function(b){b.onclick=function(e){e.stopPropagation();check(+b.dataset.c)}});
   [].forEach.call(document.querySelectorAll(".im8 [data-v]"),function(b){b.onclick=function(e){e.stopPropagation();sel=+b.dataset.v;SND.sus();render()}});
