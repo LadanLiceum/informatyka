@@ -18529,6 +18529,14 @@ var CSS=".im8 .imSc{position:relative;border:4px solid "+K+";box-shadow:6px 6px 
 +".imDark .imMsg{transform:rotate(-.6deg)}.imDark p{color:"+K+"!important;font-weight:900!important}"
 +".im8 .imEjT{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(rgba(13,13,20,.25) 1.3px,transparent 1.7px) 0 0/8px 8px,var(--ej,#ffd23f);text-align:center;font:900 italic 22px/1.1 Nunito,system-ui,sans-serif;color:#fff;-webkit-text-stroke:1.5px "+K+";text-shadow:3px 3px 0 "+K+";padding:0 14px;animation:imTx .5s ease-out}.im8 .imEjT small{display:inline-block;margin-top:8px;font:900 13px Nunito,system-ui,sans-serif;color:"+K+";-webkit-text-stroke:0;text-shadow:none;background:#fff;border:3px solid "+K+";padding:3px 10px;box-shadow:3px 3px 0 "+K+"}"
 +"@keyframes imTx{from{transform:scale(.6);opacity:0}}"
++".imDark .imSc svg{max-height:150px;object-fit:cover}.imDark .imL{gap:7px;margin-top:10px}"
++".imDark .imR{grid-template-columns:38px 1fr}.imDark .imR>svg{width:38px;height:38px;padding:3px}"
++".imDark .imR>div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 8px;border-radius:12px}.imDark .imR>div::before{top:11px}"
++".imDark .imR .nm{grid-column:1;font-size:10.5px}.imDark .imR .tx{grid-column:1;font-size:12.5px;line-height:1.3;margin:0}"
++".imDark .imR .ev{grid-column:1;margin-top:3px;font-size:10.5px;padding:1px 5px}"
++".imDark .imR .bt{grid-column:2;grid-row:1/5;flex-direction:column;justify-content:center;margin:0;gap:5px}.imDark .imR .bt button{min-height:32px!important;width:40px!important;padding:0!important;font-size:15px!important;border-radius:50%!important;height:40px!important}"
++".imDark .imMsg{font-size:13px;padding:7px 9px}.imDark .imBar{margin-bottom:6px}.imDark .imBar span{padding:2px;font-size:9.5px}.imDark .imBar b{font-size:13px}"
++".imDark .imR.sel::after{top:-8px;font-size:12px;padding:1px 6px}"
 +".im8 .imAl{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,30,60,.0),rgba(255,30,60,.45));animation:imBl .5s 4;pointer-events:none}";
 var injd=false;function css(){if(injd)return;injd=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
 function botSvg(c,sus,dead){return "<svg viewBox='-22 -26 44 44'><path d='M-17 12 V-4 A17 17 0 0 1 17 -4 V12 L11 7 L6 12 L0 7 L-6 12 L-11 7Z' fill='"+c+"' stroke='"+K+"' stroke-width='3'/>"+(dead?"<path d='M-10 -9 l6 6 m0 -6 l-6 6 M4 -9 l6 6 m0 -6 l-6 6' stroke='"+K+"' stroke-width='2.5'/>":"<rect x='-10' y='-11' width='8' height='8' fill='#fff'/><rect x='2' y='-11' width='8' height='8' fill='#fff'/><rect x='"+(sus?-9:-7)+"' y='-8' width='4' height='4' fill='"+K+"'/><rect x='"+(sus?3:5)+"' y='-8' width='4' height='4' fill='"+K+"'/>")+"</svg>"}
@@ -18553,7 +18561,7 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
   bots.forEach(function(b,i){if(b.out){stm.push(null);return}var r=nextQ(),wr=r.o.map(function(_,k){return k}).filter(function(k){return k!==r.a}),cl=i===imp?wr[Math.floor(Math.random()*wr.length)]:r.a;stm.push({r:r,cl:cl,ev:null});if(i===imp)lies.push({r:r,cl:cl})});
   SND.alarm();render(true)}
  function scene(flash,ej){var alive=bots.filter(function(b){return !b.out}).length,pts=[[60,118],[120,96],[180,96],[240,118],[150,150]];
-  var s="<svg viewBox='0 0 300 190' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='imBg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='"+RC[0]+"'/><stop offset='1' stop-color='"+RC[1]+"'/></linearGradient><pattern id='imHt' width='8' height='8' patternUnits='userSpaceOnUse'><circle cx='4' cy='4' r='1.2' fill='#fff' opacity='.12'/></pattern></defs>"
+  var s="<svg viewBox='0 40 300 150' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='imBg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='"+RC[0]+"'/><stop offset='1' stop-color='"+RC[1]+"'/></linearGradient><pattern id='imHt' width='8' height='8' patternUnits='userSpaceOnUse'><circle cx='4' cy='4' r='1.2' fill='#fff' opacity='.12'/></pattern></defs>"
    +"<rect width='300' height='190' fill='url(#imBg)'/><rect width='300' height='190' fill='url(#imHt)'/>"
    +"<g>"+[[18,22],[248,18],[200,40],[70,30],[280,60]].map(function(p){return "<circle cx='"+p[0]+"' cy='"+p[1]+"' r='1.6' fill='#fff'/>"}).join("")+"</g>"
    +"<rect x='230' y='14' width='56' height='44' rx='10' fill='#0d0d24' stroke='"+K+"' stroke-width='3'/><circle cx='258' cy='36' r='14' fill='#14103a' stroke='#18c0ff' stroke-width='2'/><text x='258' y='70' text-anchor='middle' font-size='8' font-weight='900' fill='#fff'>ШЛЮЗ</text>"
@@ -18563,10 +18571,10 @@ GM.imp8=function(g){css();try{X.inj()}catch(e){}var RC=ROOM[(g.v||0)%3];
   bots.forEach(function(b,i){var p=pts[i];if(b.out&&i!==ej)return;var cls=i===ej?" class='imEj'":"";s+="<g"+cls+"><g transform='translate("+p[0]+" "+p[1]+") scale(1.3)'>"+botSvg(b.c,i===sel).replace(/^<svg[^>]*>|<\/svg>$/g,"")+"</g>"+(i===sel&&i!==ej?"<text x='"+p[0]+"' y='"+(p[1]-28)+"' text-anchor='middle' font-size='16' font-weight='900' fill='#ff3f5a'>?</text>":"")+"</g>"});
   return s+"</svg>"}
  function render(flash){var h="<div class='imBar'><span>Матч<br><b>"+(mi+1)+"/"+MATCH+"</b></span><span>Перевірок<br><b>"+checks+"</b></span><span>Впіймано<br><b>"+wins+"</b></span></div><div class='imSc' id='imSc'>"+scene(flash)+(flash?"<div class='imAl'></div>":"")+"</div>";
-  if(meet==1&&flash)h+="<div class='imMsg cy'>🚨 Тривога! Усі на нараду. Слухай заяви – одна з них брехня.</div>";
+  if(meet==1&&flash)h+="<div class='imMsg cy'>🚨 Нарада! Одна заява – брехня. 🔍 – перевірити ("+CHK+" рази), 🗳️ – підозрюю.</div>";
   h+="<div class='imL'>";bots.forEach(function(b,i){var s=stm[i];h+="<div class='imR"+(b.out?" out":"")+(i===sel?" sel":"")+"' style='--bc:"+b.c+"' data-i='"+i+"'>"+botSvg(b.c,i===sel,b.out)+"<div><div class='nm'>"+esc(b.n)+(b.out?" · викинутий":"")+"</div>";
    if(s){h+="<div class='tx'>«"+esc(s.r.q)+"» – <i>"+esc(s.r.o[s.cl])+"</i></div>";if(s.ev)h+="<span class='ev "+(s.ev=="y"?"y":"n")+"'>"+(s.ev=="y"?"✔ збігається з твоєю відповіддю":"✘ не збігається з твоєю відповіддю")+"</span>";
-    h+="<div class='bt'><button data-c='"+i+"'"+(checks<=0||s.ev?" disabled":"")+">🔍 Перевірити</button><button data-v='"+i+"'>🗳️ Підозрюю</button></div>"}
+    h+="<div class='bt'><button data-c='"+i+"'"+(checks<=0||s.ev?" disabled":"")+">🔍</button><button data-v='"+i+"'>🗳️</button></div>"}
    h+="</div></div>"});
   h+="</div><div id='imN'>"+(sel>=0?"<button class='zbGo' id='imVote'>🚀 Викинути "+esc(bots[sel].n)+"</button>":"<p style='text-align:center;font:900 12px Nunito,system-ui,sans-serif;color:"+K+";margin:10px 0 0'>Обери підозрюваного кнопкою 🗳️</p>")+"</div>";
   $i("imR").className="zb im8 imDark";$i("imR").style.setProperty("--pb",PB[(g.v||0)%3]);$i("imR").innerHTML=h;
