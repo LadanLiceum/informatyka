@@ -18858,6 +18858,150 @@ GM.av8=function(g){css();try{X.inj()}catch(e){}var vv=(g.v||0)%3,BN=BOTN[vv];
 try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.av8=["🛡️","Ти — антивірус"]})}catch(e){}
 })();
 
+/* ===== 8 клас · складна гра «Словохакер» (у стилі Words of Wonders) =====
+   Хаос-боти розсипали словник Кодограду на літери. Терміни з уроку стоять у мінікросворді,
+   над ним визначення, внизу колесо з літерами активного слова: свайп або тапи по літерах.
+   3 рівні, кроки – тільки кнопками. Комікс-стиль 8 класу. */
+(function(){if(!window.GM||!window.X7)return;
+var X=X7,esc=X.esc,shf=X.shf,K="#0d0d14";
+function $i(x){return document.getElementById(x)}
+var A=null,M=null,MUTE=false;try{MUTE=localStorage.getItem("inf7mus")=="0"}catch(e){}
+function ac(){if(A)return A;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;A=new C();M=A.createGain();M.gain.value=MUTE?0:.42;M.connect(A.destination);return A}
+function tone(f1,f2,len,type,v,dl){if(!ac())return;var t=A.currentTime+(dl||0),o=A.createOscillator(),g=A.createGain();o.type=type||"square";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+len);g.gain.setValueAtTime(v||.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(M);o.start(t);o.stop(t+len+.02)}
+var SND={tick:function(n){tone(500+n*70,520+n*70,.06,"square",.035)},ok:function(){tone(660,1320,.12,"sine",.08);tone(990,1980,.14,"sine",.06,.1)},bad:function(){tone(220,110,.25,"sawtooth",.06)},lvl:function(){[523,659,784,1046].forEach(function(f,i){tone(f,f,.16,"square",.05,i*.11)})},hint:function(){tone(1200,1600,.1,"triangle",.06)}};
+var PB=["#18c0ff","#ff8fb5","#2fd27a"],BOTN=["Скремблер","Плутобот","Мішанина"];
+var CSS=".ww8{position:relative;padding:12px;background:radial-gradient(rgba(13,13,20,.18) 1.3px,transparent 1.7px) 0 0/9px 9px,repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,255,255,.18) 0 6deg,transparent 6deg 14deg),var(--pb);border:4px solid "+K+";box-shadow:6px 6px 0 "+K+";overflow:hidden}"
++".ww8 .wwBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}.ww8 .wwBar span{background:#ffd23f;border:3px solid "+K+";box-shadow:3px 3px 0 "+K+";padding:3px 2px;text-align:center;font:900 10px Nunito,system-ui,sans-serif;color:"+K+";text-transform:uppercase;transform:skew(-4deg)}.ww8 .wwBar b{display:block;font:900 italic 15px Nunito,system-ui,sans-serif}"
++".ww8 .wwClue{display:grid;grid-template-columns:34px 1fr 34px;gap:6px;align-items:center;border:4px solid "+K+";background:#fff;box-shadow:5px 5px 0 "+K+";padding:8px 6px;min-height:74px}"
++".ww8 .wwClue small{display:inline-block;background:#ffd23f;border:2px solid "+K+";padding:1px 6px;transform:skew(-6deg);font:900 10.5px Nunito,system-ui,sans-serif;color:"+K+";text-transform:uppercase}.ww8 .wwClue p{margin:4px 0 0;font:800 13.5px/1.3 Nunito,system-ui,sans-serif;color:"+K+"}"
++".ww8 .wwClue button{width:34px!important;height:34px!important;min-height:0!important;margin:0!important;padding:0!important;border:3px solid "+K+"!important;border-radius:50%!important;background:#fff!important;color:"+K+"!important;font:900 14px system-ui!important;box-shadow:2px 2px 0 "+K+"!important}"
++".ww8 .wwG{display:grid;gap:3px;justify-content:center;margin:12px auto 8px}.ww8 .wwG i{position:relative;display:grid;place-items:center;font:900 calc(var(--cs)*.52) Nunito,system-ui,sans-serif;font-style:normal;color:"+K+";background:#fff;border:2.5px solid "+K+";border-radius:5px;box-shadow:2px 2px 0 "+K+";cursor:pointer}"
++".ww8 .wwG i.e{visibility:hidden}.ww8 .wwG i.a{background:#bfefff}.ww8 .wwG i.s{background:#ffd23f}.ww8 .wwG i.h{color:#7a2cff}.ww8 .wwG i.pop{animation:wwPop .35s}.ww8 .wwG i u{position:absolute;left:2px;top:0;font:900 8px system-ui;text-decoration:none;color:#555}"
++"@keyframes wwPop{50%{transform:scale(1.25)}}"
++".ww8 .wwIn{height:38px;display:flex;justify-content:center;gap:3px;align-items:center;margin:4px 0 2px}.ww8 .wwIn b{min-width:24px;height:32px;display:grid;place-items:center;background:#fff;border:3px solid "+K+";font:900 17px Nunito,system-ui,sans-serif;color:"+K+";box-shadow:2px 2px 0 "+K+"}.ww8 .wwIn b.o{background:transparent;border-style:dashed;box-shadow:none;opacity:.55}"
++".ww8 .wwIn.no{animation:wwSh .4s}@keyframes wwSh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.ww8 .wwIn.no b{background:#ffb3c4}"
++".ww8 .wwRow{display:grid;grid-template-columns:1fr 176px 1fr;align-items:center;gap:4px}"
++".ww8 .wwW{position:relative;width:176px;height:176px;border-radius:50%;background:#ffd23f;border:4px solid "+K+";box-shadow:5px 5px 0 "+K+";touch-action:none;user-select:none;-webkit-user-select:none;margin:6px auto}"
++".ww8 .wwW svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}"
++".ww8 .wwL{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;border:3px solid "+K+";display:grid;place-items:center;font:900 20px Nunito,system-ui,sans-serif;color:"+K+";box-shadow:2px 2px 0 "+K+";touch-action:none}"
++".ww8 .wwL.u{background:#ff3f8e;color:#fff}"
++".ww8 .wwC{position:absolute;left:50%;top:50%;width:42px!important;height:42px!important;min-height:0!important;margin:-21px 0 0 -21px!important;padding:0!important;border-radius:50%!important;border:3px solid "+K+"!important;background:#fff!important;font:900 18px system-ui!important;box-shadow:2px 2px 0 "+K+"!important}"
++".ww8 .wwSide{display:flex;flex-direction:column;gap:8px;align-items:center}.ww8 .wwSide button{width:50px!important;min-height:0!important;margin:0!important;padding:6px 2px!important;border:3px solid "+K+"!important;border-radius:14px!important;background:#fff!important;color:"+K+"!important;font:900 10.5px/1.15 Nunito,system-ui,sans-serif!important;box-shadow:3px 3px 0 "+K+"!important;text-transform:none!important}.ww8 .wwSide button i{display:block;font-style:normal;font-size:18px}.ww8 .wwSide button:disabled{opacity:.35}"
++".ww8 .wwMsg{margin-top:10px;border:3px solid "+K+";background:#fff;padding:9px 11px;font:800 13.5px/1.4 Nunito,system-ui,sans-serif;color:"+K+";box-shadow:4px 4px 0 "+K+";transform:rotate(-.5deg)}.ww8 .wwMsg.y{background:#ffd23f}"
++".ww8 .wwStk{position:absolute;z-index:4;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-7deg);background:#ffd23f;border:4px solid "+K+";padding:10px 18px;font:900 italic 26px Nunito,system-ui,sans-serif;color:#fff;-webkit-text-stroke:1.5px "+K+";text-shadow:3px 3px 0 "+K+";box-shadow:6px 6px 0 "+K+";animation:wwSt .9s ease-out forwards;pointer-events:none;white-space:nowrap}"
++"@keyframes wwSt{0%{transform:translate(-50%,-50%) rotate(-7deg) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) rotate(-7deg) scale(1.15);opacity:1}80%{opacity:1}100%{opacity:0}}"
++".ww8 .wwRv div{border:3px solid "+K+";background:#fff;padding:8px 10px;margin-top:8px;font:700 13px/1.35 Nunito,system-ui,sans-serif;color:"+K+";box-shadow:3px 3px 0 "+K+"}.ww8 .wwRv b{color:#1f8a5c}"
++".wwArt{display:block;width:150px;margin:6px auto 8px}";
+var injd=false;function css(){if(injd)return;injd=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
+
+/* --- слова з питань уроку --- */
+var RX=/^[A-Za-zА-ЩЬЮЯҐЄІЇа-щьюяґєії]{3,9}$/,STOP={"ТАК":1,"ВСІ":1,"УСІ":1,"ОБИДВА":1,"ЖОДЕН":1,"ЖОДНОГО":1,"НЕМАЄ":1,"ВСЕ":1,"ПРАВДА":1};
+function mask(t,w){t=String(t||"").replace(/<[^>]*>/g,"");var st=w.length>5?w.slice(0,w.length-2):w;try{return t.replace(new RegExp(st.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[А-ЩЬЮЯҐЄІЇа-щьюяґєіїA-Za-z’']*","gi"),"▢▢▢")}catch(e){return t}}
+function words(rounds,k){var o=[],seen={};
+ function add(w,clue,src,ex){w=String(w||"").trim();if(!RX.test(w))return;var W=w.toUpperCase();if(STOP[W]||seen[W])return;seen[W]=1;o.push({w:W,c:mask(clue,w),q:src,e:ex})}
+ function eat(r){var q=r.q||"",ans=r.o?r.o[r.a]:"",m=q.match(/понятт\S*\s*«([^»]+)»/i);if(m)add(m[1],ans,q,r.w);add(ans,q,q,r.w)}
+ (rounds||[]).forEach(eat);
+ if(o.length<9&&window.LES&&k){[1,-1,2,-2,3].forEach(function(d){var L=LES[k+d];if(o.length>=12||!L||!L.q)return;L.q.forEach(function(x){eat({q:x.q,o:x.a,a:0,w:x.e})})})}
+ return o}
+/* --- кросворд --- */
+function place(list){var cells={},P=[],best;
+ function key(r,c){return r+","+c}
+ function ok(w,r,c,d){var dr=d?1:0,dc=d?0:1,cross=0;
+  if(cells[key(r-dr,c-dc)]||cells[key(r+dr*w.length,c+dc*w.length)])return -1;
+  for(var i=0;i<w.length;i++){var rr=r+dr*i,cc=c+dc*i,x=cells[key(rr,cc)];
+   if(x){if(x.l!==w[i]||x.d[d])return -1;cross++}
+   else if(cells[key(rr+dc,cc+dr)]||cells[key(rr-dc,cc-dr)])return -1}
+  return cross}
+ function put(it,r,c,d){var dr=d?1:0,dc=d?0:1;it.y=r;it.x=c;it.d=d;it.cl=[];for(var i=0;i<it.w.length;i++){var k=key(r+dr*i,c+dc*i);if(!cells[k])cells[k]={l:it.w[i],d:{}};cells[k].d[d]=1;it.cl.push(k)}P.push(it)}
+ function box(){var a=[1e9,-1e9,1e9,-1e9];Object.keys(cells).forEach(function(k){var p=k.split(",").map(Number);a[0]=Math.min(a[0],p[0]);a[1]=Math.max(a[1],p[0]);a[2]=Math.min(a[2],p[1]);a[3]=Math.max(a[3],p[1])});return a}
+ put(list[0],0,0,0);
+ for(var j=1;j<list.length&&P.length<4;j++){var w=list[j].w;best=null;
+  Object.keys(cells).forEach(function(k){var p=k.split(",").map(Number),x=cells[k];
+   for(var i=0;i<w.length;i++){if(w[i]!==x.l)continue;[0,1].forEach(function(d){if(x.d[d])return;var r=d?p[0]-i:p[0],c=d?p[1]:p[1]-i;if(ok(w,r,c,d)<1)return;
+    var b=box(),r2=r+(d?w.length-1:0),c2=c+(d?0:w.length-1),H=Math.max(b[1],r2)-Math.min(b[0],r)+1,Wd=Math.max(b[3],c2)-Math.min(b[2],c)+1;
+    if(Wd>10||H>8)return;var s=H*Wd+Math.abs(H-Wd)*2;if(!best||s<best.s)best={r:r,c:c,d:d,s:s}})}});
+  if(best){put(list[j],best.r,best.c,best.d);list[j].used=1}}
+ list[0].used=1;var b=box();return {P:P,cells:cells,r0:b[0],c0:b[2],R:b[1]-b[0]+1,C:b[3]-b[2]+1}}
+function levels(pool){var rest=pool.slice().sort(function(a,b){return b.w.length-a.w.length}),L=[];
+ while(rest.length&&L.length<3){var seed=rest.filter(function(x){return x.w.length<=9})[0];if(!seed)break;
+  var cand=[seed].concat(shf(rest.filter(function(x){return x!==seed}))),g=place(cand);
+  if(g.P.length<2&&L.length&&rest.length<3)break;L.push(g);rest=rest.filter(function(x){return !x.used})}
+ return L}
+
+GM.wow8=function(g){css();try{X.inj()}catch(e){}var vv=(g.v||0)%3,BN=BOTN[vv];
+ var LV,li,G,act,sel,drag,hints,ok,tot,log,wrong,busy;
+ function root(){return $i("wwR")}
+ function shell(){fr9(g.title,"","<div class='zb' id='wwW0'></div>");try{[].forEach.call($i("wwW0").parentNode.parentNode.querySelectorAll(":scope>h2,:scope>.gbn"),function(x){if(x.tagName=="H2")x.style.display="none";else x.classList.add("x7cmp")})}catch(e){}}
+ function stk(t,c){var r=root();if(!r)return;var d=document.createElement("div");d.className="wwStk";d.style.background=c||"#ffd23f";d.textContent=t;r.appendChild(d);setTimeout(function(){d.remove()},950)}
+ function intro(){shell();gs9("Складна гра");
+  var art="<svg class='wwArt' viewBox='0 0 150 150'><circle cx='75' cy='75' r='66' fill='#ffd23f' stroke='"+K+"' stroke-width='5'/><polyline points='75,30 117,85 33,85' fill='none' stroke='#ff3f8e' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/>"
+   +[["К",75,30],["О",117,85],["Д",33,85],["А",75,122]].map(function(x,i){return "<circle cx='"+x[1]+"' cy='"+x[2]+"' r='19' fill='"+(i<3?"#ff3f8e":"#fff")+"' stroke='"+K+"' stroke-width='4'/><text x='"+x[1]+"' y='"+(x[2]+8)+"' text-anchor='middle' font-family='Nunito,system-ui' font-weight='900' font-size='22' fill='"+(i<3?"#fff":K)+"'>"+x[0]+"</text>"}).join("")+"</svg>";
+  $i("wwW0").innerHTML="<div class='zbIn'><h3>Словник зламано!</h3>"+art+"<p>Хаос-бот <b>"+BN+"</b> розсипав словник Кодограду на окремі літери – термінали більше не розуміють команд. Ти – <b>словохакер</b>: збери терміни з уроку назад у кросворд.</p>"
+   +"<div class='zbRu'><i>1</i><span><b>📖 Читай визначення</b> над кросвордом – це підказка, яке слово шукаєш. Стрілками ◀ ▶ або тапом по клітинці перемикай слово.</span></div>"
+   +"<div class='zbRu'><i>2</i><span><b>👆 Колесо літер.</b> Веди пальцем по літерах (або тапай по черзі) – слово перевіриться, щойно набереш усі літери. 🔀 – перемішати, ⌫ – стерти.</span></div>"
+   +"<div class='zbRu'><i>3</i><span><b>💡 Підказки</b> відкривають по одній літері – їх лише 3 на гру. Слова без помилок і підказок дають бали.</span></div>"
+   +"<div class='zbRu'><i>4</i><span><b>🏁 Мета:</b> пройти 3 рівні-кросворди. Після кожного – кнопка «Далі».</span></div>"
+   +"<button class='zbGo' id='wwGo'>Зламати назад ▶</button></div>";
+  $i("wwGo").onclick=function(){ac();try{A.resume()}catch(e){}var pool=words(g.rounds,window.CUR9);LV=levels(pool);
+   if(!LV.length){$i("wwW0").innerHTML="<div class='zbRes l'><h3>Немає термінів</h3><p>У цьому уроці замало слів для кросворду.</p></div><div class='zbBtns'><button class='zbGo' id='wwEnd'>Результат</button></div>";$i("wwEnd").onclick=function(){fin9(1,1)};return}
+   li=0;hints=3;ok=0;tot=0;log=[];level()}}
+ function level(){G=LV[li];G.P.forEach(function(p,i){p.n=i+1;p.done=false;p.err=0;p.hint=0;p.rev={}});act=0;busy=false;tot+=G.P.length;draw()}
+ function hud(){gs9("Рівень "+(li+1)+"/"+LV.length+" · ✅ "+ok)}
+ function draw(){hud();var p=G.P[act],cs=Math.min(32,Math.floor((284-3*(G.C-1))/G.C)),h="";
+  var map={};G.P.forEach(function(w){w.cl.forEach(function(k,i){var m=map[k]||(map[k]={w:[],l:w.w[i]});m.w.push(w);if(i==0)m.n=w.n})});
+  for(var r=0;r<G.R;r++)for(var c=0;c<G.C;c++){var k=(r+G.r0)+","+(c+G.c0),m=map[k];
+   if(!m){h+="<i class='e'></i>";continue}
+   var solved=m.w.some(function(w){return w.done}),rev=m.w.some(function(w){return w.rev[k]}),isA=m.w.indexOf(p)>=0;
+   h+="<i data-k='"+k+"' class='"+(solved?"s":rev?"h":"")+(isA&&!solved?" a":"")+"'>"+(m.n?"<u>"+m.n+"</u>":"")+(solved||rev?m.l:"")+"</i>"}
+  $i("wwW0").innerHTML="<div class='ww8' id='wwR' style='--pb:"+PB[(vv+li)%3]+";--cs:"+cs+"px'>"
+   +"<div class='wwBar'><span>Рівень<b>"+(li+1)+"/"+LV.length+"</b></span><span>Слова<b>"+G.P.filter(function(w){return w.done}).length+"/"+G.P.length+"</b></span><span>Підказки<b>💡 "+hints+"</b></span></div>"
+   +"<div class='wwClue'><button id='wwPv'>◀</button><div><small>№"+p.n+" · "+p.w.length+" літер · "+(p.d?"↓":"→")+"</small><p>"+esc(p.c)+"</p></div><button id='wwNx'>▶</button></div>"
+   +"<div class='wwG' style='grid-template-columns:repeat("+G.C+","+cs+"px);grid-auto-rows:"+cs+"px'>"+h+"</div>"
+   +"<div id='wwBot'></div></div>";
+  $i("wwPv").onclick=function(){go(-1)};$i("wwNx").onclick=function(){go(1)};
+  [].forEach.call(document.querySelectorAll(".ww8 .wwG i[data-k]"),function(el){el.onclick=function(){if(busy)return;var k=el.getAttribute("data-k"),c=G.P.filter(function(w){return w.cl.indexOf(k)>=0&&!w.done});if(!c.length)return;var i=c.indexOf(G.P[act]);act=G.P.indexOf(c[(i+1)%c.length]);draw()}});
+  if(G.P.every(function(w){return w.done}))return doneLv();
+  wheel()}
+ function go(d){if(busy)return;var n=G.P.length;for(var s=1;s<=n;s++){var j=(act+d*s+n*n)%n;if(!G.P[j].done){act=j;break}}draw()}
+ function wheel(){var p=G.P[act],L=shf(p.w.split("")),n=L.length,R=n>7?66:62;sel=[];drag=false;
+  var lt=L.map(function(ch,i){var a=-Math.PI/2+i*2*Math.PI/n,x=88+R*Math.cos(a),y=88+R*Math.sin(a);return "<div class='wwL' data-i='"+i+"' data-x='"+x.toFixed(1)+"' data-y='"+y.toFixed(1)+"' style='left:"+x.toFixed(1)+"px;top:"+y.toFixed(1)+"px'>"+ch+"</div>"}).join("");
+  $i("wwBot").innerHTML="<div class='wwIn' id='wwIn'></div><div class='wwRow'><div class='wwSide'><button id='wwHi'"+(hints?"":" disabled")+"><i>💡</i>"+hints+"</button></div>"
+   +"<div class='wwW' id='wwWh'><svg viewBox='0 0 176 176'><polyline id='wwLn' fill='none' stroke='#ff3f8e' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' points=''/></svg>"+lt+"<button class='wwC' id='wwSf'>🔀</button></div>"
+   +"<div class='wwSide'><button id='wwBk'><i>⌫</i></button>"+(p.err>=3?"<button id='wwSh'><i>🏳️</i>Дай</button>":"")+"</div></div>";
+  var Wh=$i("wwWh");
+  function inp(){var h="";for(var i=0;i<n;i++)h+=i<sel.length?"<b>"+L[sel[i]]+"</b>":"<b class='o'></b>";$i("wwIn").innerHTML=h;
+   $i("wwLn").setAttribute("points",sel.map(function(i){var e=Wh.querySelector("[data-i='"+i+"']");return e.getAttribute("data-x")+","+e.getAttribute("data-y")}).join(" "));
+   [].forEach.call(Wh.querySelectorAll(".wwL"),function(e){e.classList.toggle("u",sel.indexOf(+e.getAttribute("data-i"))>=0)})}
+  function hit(e,tap){if(busy)return;var rc=Wh.getBoundingClientRect(),px=e.clientX-rc.left-Wh.clientLeft,py=e.clientY-rc.top-Wh.clientTop,l=null,bd=tap?24:14;[].forEach.call(Wh.querySelectorAll(".wwL"),function(q){var d=Math.hypot(px-q.getAttribute("data-x"),py-q.getAttribute("data-y"));if(d<bd){bd=d;l=q}});if(!l)return;var i=+l.getAttribute("data-i");
+   if(sel.indexOf(i)>=0){if(drag&&sel.length>1&&sel[sel.length-2]===i){sel.pop();inp()}return}
+   sel.push(i);SND.tick(sel.length);inp();if(sel.length===n){drag=false;busy=true;setTimeout(check,180)}}
+  Wh.addEventListener("pointerdown",function(e){if(e.target.closest(".wwC"))return;e.preventDefault();drag=true;try{Wh.setPointerCapture(e.pointerId)}catch(x){}hit(e,1)});
+  Wh.addEventListener("pointermove",function(e){if(drag)hit(e)});
+  ["pointerup","pointercancel"].forEach(function(t){Wh.addEventListener(t,function(){drag=false})});
+  $i("wwSf").onclick=function(){if(busy)return;wheel()};
+  $i("wwBk").onclick=function(){if(busy)return;sel=[];inp()};
+  $i("wwHi").onclick=function(){if(busy||!hints)return;var k=p.cl.filter(function(k){return !p.rev[k]&&!G.P.some(function(w){return w.done&&w.cl.indexOf(k)>=0})})[0];if(!k)return;hints--;p.hint++;p.rev[k]=1;SND.hint();draw()};
+  if($i("wwSh"))$i("wwSh").onclick=function(){if(busy)return;p.done=true;p.hint=9;stk("ВІДКРИТО","#fff");finish(p)};
+  function check(){var w=sel.map(function(i){return L[i]}).join("");
+   if(w===p.w){p.done=true;SND.ok();try{if(window.GX&&GX.snd)GX.snd("ok")}catch(e){}if(!p.err&&!p.hint)ok++;stk(["ЄСТЬ!","ЗЛАМАНО!","ТОЧНО!"][Math.floor(Math.random()*3)]);finish(p)}
+   else{p.err++;SND.bad();try{if(window.GX&&GX.snd)GX.snd("bad")}catch(e){}if(p.err==1){log.push(p);try{if(window.uxAddMis)uxAddMis(window.CUR9,p.q)}catch(e){}}
+    var I=$i("wwIn");I.classList.add("no");setTimeout(function(){busy=false;if(p.err==3)return wheel();sel=[];inp();I.classList.remove("no")},520)}}
+  inp()}
+ function finish(p){setTimeout(function(){busy=false;var nx=-1;for(var s=1;s<=G.P.length;s++){var j=(act+s)%G.P.length;if(!G.P[j].done){nx=j;break}}if(nx>=0)act=nx;draw();
+   [].forEach.call(document.querySelectorAll(".ww8 .wwG i"),function(el){var k=el.getAttribute("data-k");if(k&&p.cl.indexOf(k)>=0)el.classList.add("pop")})},450)}
+ function doneLv(){SND.lvl();stk(li+1<LV.length?"РІВЕНЬ!":"СЛОВНИК ЦІЛИЙ!");var last=li+1>=LV.length;
+  $i("wwBot").innerHTML="<div class='wwMsg y'>✅ Кросворд "+(li+1)+" зібрано! "+(last?"Термінали Кодограду знову розуміють команди.":"Хаос-бот <b>"+BN+"</b> ховає ще "+(LV.length-li-1)+" – не зупиняйся!")+"</div><button class='zbGo' id='wwNl' style='margin-top:12px'>"+(last?"Підсумок ▶":"Далі ▶")+"</button>";
+  $i("wwNl").onclick=function(){if(last)return end();li++;level()}}
+ function end(){SND.lvl();var rv=log.length?"<div class='wwRv'><div style='background:#ffd23f'><b style='color:"+K+"'>Де збився словохакер</b></div>"+log.map(function(p){return "<div>"+esc(p.c)+"<br>✅ <b>"+esc(p.w)+"</b>"+(p.e?"<br><span style='opacity:.8'>"+esc(String(p.e).replace(/<[^>]*>/g,""))+"</span>":"")+"</div>"}).join("")+"</div>":"";
+  var win=ok>=Math.ceil(tot*.6);
+  $i("wwW0").innerHTML="<div class='ww8' id='wwR' style='--pb:"+PB[vv]+"'><div class='zbRes "+(win?"w":"l")+"'><h3>"+(win?"🧠 Словник відновлено!":"🧩 Словник зібрано з підказками")+"</h3><p>Чистих слів: <b>"+ok+" з "+tot+"</b> · підказок використано: "+(3-hints)+"</p></div>"+rv
+   +"<div class='zbBtns'><button class='zbGo alt' id='wwAg'>↻ Ще раз</button><button class='zbGo' id='wwEnd'>Результат</button></div></div>";
+  $i("wwAg").onclick=intro;$i("wwEnd").onclick=function(){fin9(ok,Math.max(tot,1))}}
+ GM.wow8._a=function(){return G&&G.P[act]?G.P[act].w:""};
+ intro()};
+try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.wow8=["🔤","Словохакер"]})}catch(e){}
+})();
+
 /* ===== 8 клас · складна гра «Геометрі-ритм» =====
    Ритм-платформер у стилі Geometry Dash: кубик-хакер мчить під біт, тап/утримання – стрибок.
    Шипи й блоки стоять на долях такту. Портал-стіна з двома проходами: ВГОРІ «ТАК», ВНИЗУ «НІ» – про твердження з уроку.
@@ -19011,7 +19155,7 @@ try{[window.GI,window.GI8,window.GI5].forEach(function(o){if(o)o.geo8=["🟨","�
 /* 8 клас: структура уроку як скрізь — читалка, 3 прості ігри (або 2 прості + тематична), 1 складна, тест; у кінці теми ще великий тест */
 (function(){if(!window.LES||!window.GM)return;
 var TH={"1": ["t8_1", "Шифр-радист"], "2": ["t8_2", "Принтер кодів"], "3": ["t8_3", "Піксель-художник"], "4": ["t8_bin", "Двійкові двері"], "5": ["t8_5", "Контейнерний порт"], "6": ["t8_6", "Лічильник повідомлень"], "7": ["t8_7", "Стискач"], "8": ["t8_8", "Резервна копія"], "9": ["t8_9", "Архіватор-автомат"], "11": ["t8_11", "Тюнінг процесора"], "12": ["t8_12", "Склад пам'яті"], "15": ["t8_15", "Друк-цех"], "17": ["t8_17", "Збірка на бюджет"], "18": ["t8_18", "Лікар ПК"], "19": ["t8_19", "Машина часу"]},CX={"1": ["t8_adv", "Пригоди: Кур'єр коду"], "2": ["t8_pac", "Пакмен: Лабіринт даних"], "3": ["t8_race", "Гонка: Ніч-траса"], "4": ["t8_term", "Термінал: Захист міста"], "5": ["t8_sort", "Сортувальна станція"], "6": ["t8_boss", "Бос: Криптобот"], "7": ["t8_det", "Детектив: Справа №1"], "8": ["t8_adv", "Пригоди: Кур'єр коду"], "9": ["t8_pac", "Пакмен: Лабіринт даних"], "10": ["t8_boss2", "Бос: Мегазіп"], "11": ["t8_race", "Гонка: Ніч-траса"], "12": ["t8_term", "Термінал: Захист міста"], "13": ["t8_sort", "Сортувальна станція"], "14": ["t8_det", "Детектив: Справа №1"], "15": ["t8_adv", "Пригоди: Кур'єр коду"], "16": ["t8_pac", "Пакмен: Лабіринт даних"], "17": ["t8_race", "Гонка: Ніч-траса"], "18": ["t8_term", "Термінал: Захист міста"], "19": ["t8_sort", "Сортувальна станція"], "20": ["t8_boss3", "Бос: Термобот"]};
-var RQ={tama8:"Тамагочі-бот",tet8:"Тетріс знань",ball8:"Бій водяними кульками",bub8:"Бульбашкова гармата",imp8:"Імпостер серед ботів",av8:"Ти — антивірус",geo8:"Геометрі-ритм",beat8:"Біт-майстер"};var CXI=0,ri=0,END=[6,10,20,42,47,58,62,68],BOSS=[["t8_boss","Бос: Криптобот"],["t8_boss2","Бос: Мегазіп"],["t8_boss3","Бос: Термобот"],["t8_boss4","Бос: Цикло-бот"],["t8_boss5","Бос: Веб-павук"],["t8_boss6","Бос: Формула-Х"],["t8_boss7","Бос: Нейро-клон"],["t8_boss8","Бос: Король Хаосу"]],ROT=["t8_adv","ball8","t8_pac","bub8","tama8","imp8","av8","geo8","beat8","t8_race","tet8","t8_term","t8_sort","t8_det"],RT={t8_adv:"Пригоди: Кур'єр коду",t8_pac:"Пакмен: Лабіринт даних",t8_race:"Гонка: Ніч-траса",t8_term:"Термінал: Захист міста",t8_sort:"Сортувальна станція",t8_det:"Детектив: Справа №1"};var CONT={cloze:1,sort:1,seq:1,pairs:1,tf:1,cross:1};
+var RQ={tama8:"Тамагочі-бот",tet8:"Тетріс знань",ball8:"Бій водяними кульками",bub8:"Бульбашкова гармата",imp8:"Імпостер серед ботів",av8:"Ти — антивірус",geo8:"Геометрі-ритм",beat8:"Біт-майстер",wow8:"Словохакер"};var CXI=0,ri=0,END=[6,10,20,42,47,58,62,68],BOSS=[["t8_boss","Бос: Криптобот"],["t8_boss2","Бос: Мегазіп"],["t8_boss3","Бос: Термобот"],["t8_boss4","Бос: Цикло-бот"],["t8_boss5","Бос: Веб-павук"],["t8_boss6","Бос: Формула-Х"],["t8_boss7","Бос: Нейро-клон"],["t8_boss8","Бос: Король Хаосу"]],ROT=["t8_adv","ball8","t8_pac","bub8","tama8","imp8","av8","geo8","beat8","t8_race","tet8","t8_term","wow8","t8_det"],RT={t8_adv:"Пригоди: Кур'єр коду",t8_pac:"Пакмен: Лабіринт даних",t8_race:"Гонка: Ніч-траса",t8_term:"Термінал: Захист міста",t8_det:"Детектив: Справа №1"};var CONT={cloze:1,sort:1,seq:1,pairs:1,tf:1,cross:1};
 var POOL=["n_maze","s_flash","n_rocket","s_bridge","n_dive","s_tower","n_navy","n_bomb","n_mil","n_farm","s_elim","s_streak","n_reveal","n_bowl","n_sling","s_hang","s_ghost","s_vault","s_slider","n_melody","n_robot","s_liar","n_stars","n_probe","s_sw","s_audit","n_ttt","s_toggles","s_express","s_duel","n_board"];
 function ttl(t){var g=window.GI8||window.GI||{};return (window.ARENA_TITLES&&ARENA_TITLES[t])||(window.GI&&GI[t]&&GI[t][1])||t}
 for(var n=1;n<=70;n++){var L=LES[800+n];if(!L||!L.g)continue;var g=L.g,simple=[],cont=[],have={};
