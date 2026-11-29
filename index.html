@@ -13203,7 +13203,7 @@ function candQ(k){var L=LES[k]||{},o=[];(L.q||[]).concat(L.big||[]).forEach(func
 window.uxMisList=function(k){var o=[],s={};try{if(!ME)return o;me().mis.forEach(function(x){if(x.k!==k||s[x.q])return;var q=findQ(x.k,x.q);if(q){s[x.q]=1;o.push({t:x.q,q:q})}})}catch(e){}return o};
 window.uxMisDel=function(k,t){try{var m=me();m.mis=m.mis.filter(function(x){return !(x.k===k&&x.q===t)});usv()}catch(e){}};
 window.uxAddMis=function(k,t){try{if(!ME||ME.t||!findQ(k,t))return;var m=me();if(!m.mis.some(function(x){return x.k===k&&x.q===t})){m.mis.push({k:k,q:t});if(m.mis.length>120)m.mis.shift()}usv()}catch(e){}};
-if(window.GX&&GX.snd){var _snx=GX.snd;GX.snd=function(s){try{if(s=="bad"&&!REV&&CUR9>700&&CUR9<900&&ME&&!ME.t){var a=document.getElementById("app"),tx=a?plain(a.innerText||""):"",best="";candQ(CUR9).forEach(function(q){if(q.length>best.length&&q.length>8&&tx.indexOf(q)>=0)best=q});if(best)uxAddMis(CUR9,best)}}catch(e){}return _snx.apply(this,arguments)}}
+if(window.GX&&GX.snd){var _snx=GX.snd;GX.snd=function(s){try{if(s=="bad"&&!REV&&CUR9>0&&ME&&!ME.t){var a=document.getElementById("app"),tx=a?plain(a.innerText||""):"",best="";candQ(CUR9).forEach(function(q){if(q.length>best.length&&q.length>8&&tx.indexOf(q)>=0)best=q});if(best)uxAddMis(CUR9,best)}}catch(e){}return _snx.apply(this,arguments)}}
 var mo=new MutationObserver(function(ms){try{if(!ME||ME.t)return;var o=document.getElementById("o");if(!o||!o.querySelector("button.bad,button.ok"))return;var t=qinfo();if(!t||seen===t+"|"+o.textContent)return;var bad=o.querySelector("button.bad");if(!bad&&!o.querySelector("button.ok"))return;seen=t+"|"+o.textContent;
  var m=me(),k=CUR9||(m.revk&&m.revk[t]);
  if(REV){k=m.revk&&m.revk[t];if(!k)return;if(!bad){m.mis=m.mis.filter(function(x){return !(x.k===k&&x.q===t)});usv()}return}
@@ -19787,6 +19787,49 @@ function wrap(){Object.keys(D).forEach(function(t){var f=GM[t];if(!f||f._mi5)ret
   try{gs9("Складна гра")}catch(e){}
   var b=document.getElementById("mi5go");if(b)b.onclick=function(){g._go=1;f.apply(self,args)}};w._mi5=1;GM[t]=w})}
 wrap();setTimeout(wrap,0);var _p=window.playG;if(_p)window.playG=function(k,i){try{var g=LES[k].g[i];if(g)g._go=0}catch(e){}return _p.apply(this,arguments)};try{document.addEventListener("DOMContentLoaded",wrap)}catch(e){}
+})();
+
+/* ===== 5, 6, 9 клас · «Робота над помилками» (стиль свого класу) ===== */
+(function(){
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function g5(){return document.body.classList.contains("g5")}
+function g9(){return document.body.classList.contains("g9")}
+function ok(k){return (g5()&&k>500&&k<700)||(g9()&&k>0&&k<100)}
+var CSS=
+/* 5–6: піксельний */
+"body.g5 .rvx{background:#c6c6c6;border:4px solid #1e1e1e;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555;padding:14px;color:#1e1e1e}"
++"body.g5 .rvx h2{font:900 19px/1.25 system-ui!important;color:#1e1e1e!important;margin:8px 0 12px!important}"
++"body.g5 .rvxt{display:inline-block;background:#1e1e1e;color:#ffd23f;padding:3px 8px;font:800 11px system-ui;letter-spacing:.05em}"
++"body.g5 .rvxa,body.g5 .rvxw,body.g5 .rvxx{border:3px solid #1e1e1e;padding:9px 11px;margin:0 0 10px}"
++"body.g5 .rvxa{background:#5a9e2f;color:#fff;box-shadow:inset 3px 3px 0 #7fcf4a,inset -3px -3px 0 #2f6413}body.g5 .rvxw{background:#ffd23f;color:#1e1e1e}body.g5 .rvxx{background:#8b8b8b;color:#fff}"
++"body.g5 .rvxn button{border-radius:0!important;border:4px solid #1e1e1e!important;background:#8b8b8b!important;color:#fff!important;box-shadow:inset 3px 3px 0 #a8a8a8,inset -3px -3px 0 #555!important}body.g5 .rvxn button.pri{background:#5a9e2f!important;box-shadow:inset 3px 3px 0 #7fcf4a,inset -3px -3px 0 #2f6413!important}"
+/* 9: космос */
++"body.g9 .rvx{background:#fff!important;border-radius:22px;padding:16px;color:#2a2340}"
++"body.g9 .rvx h2{font:800 19px/1.25 system-ui!important;color:#2a2340!important;margin:8px 0 12px!important}"
++"body.g9 .rvxt{display:inline-block;background:#ff5d8f;color:#fff;border-radius:999px;padding:4px 11px;font:800 11px system-ui;letter-spacing:.04em}"
++"body.g9 .rvxa,body.g9 .rvxw,body.g9 .rvxx{border-radius:16px;padding:10px 12px;margin:0 0 10px}"
++"body.g9 .rvxa{background:#22c08a;color:#fff}body.g9 .rvxw{background:#fff6cf;color:#2a2340}body.g9 .rvxx{background:#efedf7;color:#5a5470}"
++"body.g9 .rvxn button{border-radius:16px!important}"
+/* спільне */
++".rvxa span,.rvxw span,.rvxx span{display:block;font:900 11px system-ui;letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px;opacity:.9}"
++".rvxa b{font:800 16px/1.3 system-ui}.rvxw p{margin:0;font:600 14px/1.4 system-ui}.rvxx s{display:block;font:700 13.5px system-ui;opacity:.85;margin:2px 0}"
++".rvxn{display:flex;gap:10px}.rvxn button{flex:1;margin:0!important}.rvxh{font:600 12px system-ui;opacity:.75;margin:10px 0 0}.rvxok{font-size:56px;text-align:center}"
++".rvxtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.rvxtop button{width:auto!important;margin:0!important}.rvxtop small{font:800 11px system-ui;opacity:.85}"
++"#app>.mb.k-rvx .rvxn8{margin-left:auto;min-width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:#ff3f5a;color:#fff;font:900 14px system-ui}#app>.mb.k-rvx.z{opacity:.75}";
+var inj=0;function css(){if(inj)return;inj=1;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
+window.rvX=function(k,i){css();var A=document.getElementById("app"),L=(window.uxMisList?uxMisList(k):[]);i=i||0;window.CUR9=0;window.scrollTo(0,0);
+ var top=function(s){return "<div class='rvxtop'><button class='sm' onclick='lesson9("+k+")'>← Урок</button>"+(s?"<small>"+s+"</small>":"")+"</div>"};
+ if(!L.length){A.innerHTML=top("")+"<div class='card rvx'><div class='rvxok'>🎉</div><h2>Усі помилки розібрано!</h2><p class='rvxh' style='font-size:14px'>Список помилок уроку порожній – так тримати.</p><div class='rvxn'><button class='pri' onclick='lesson9("+k+")'>До уроку</button></div></div>";return}
+ if(i>=L.length)i=L.length-1;var x=L[i],q=x.q,okA=String(q.a[0]),wr=q.a.slice(1).filter(function(a){return String(a)!==okA}),ex=q.e?String(q.e).replace(/<[^>]*>/g,""):"";
+ A.innerHTML=top("РОБОТА НАД ПОМИЛКАМИ · "+(i+1)+" / "+L.length)
+ +"<div class='card rvx'><span class='rvxt'>"+(g5()?"⛏ ТУТ БУЛА ПОМИЛКА":"🛰 ТУТ БУЛА ПОМИЛКА")+"</span><h2>"+E(x.t)+"</h2>"
+ +"<div class='rvxa'><span>✅ Правильна відповідь</span><b>"+E(okA)+"</b></div>"
+ +(ex?"<div class='rvxw'><span>💡 Чому саме так</span><p>"+E(ex)+"</p></div>":"")
+ +(wr.length?"<div class='rvxx'><span>❌ Не так</span>"+wr.map(function(a){return "<s>"+E(a)+"</s>"}).join("")+"</div>":"")
+ +"<div class='rvxn'>"+(i>0?"<button onclick='rvX("+k+","+(i-1)+")'>← Назад</button>":"")+"<button class='pri' onclick='uxMisDel("+k+","+JSON.stringify(x.t).replace(/'/g,"&#39;")+");rvX("+k+","+i+")'>Зрозумів ✓</button></div>"
+ +"<p class='rvxh'>«Зрозумів» прибирає питання зі списку. Оцінки за гру й тест не змінюються.</p></div>"};
+if(typeof lesson9=="function"){var _l9=lesson9;lesson9=function(k){var r=_l9.apply(this,arguments);try{if(ok(k)&&typeof uxMisN=="function"&&!(window.ME&&ME.t)){css();var A=document.getElementById("app"),f=A.querySelector(":scope>.mb");
+  if(f&&!A.querySelector(".k-rvx")){var nm=uxMisN(k);f.insertAdjacentHTML("beforebegin","<button class='mb d k-rvx"+(nm?"":" z")+"'"+(nm?" onclick='rvX("+k+")'":"")+"><span class='ic'>"+(nm?"🎯":"✅")+"</span><span class='tx'><b>Робота над помилками</b><br><span class='sub'>"+(nm?nm+" "+(nm<5?"питання":"питань")+" з помилкою · розбери, чому правильно саме так":"помилок немає – так тримати")+"</span></span>"+(nm?"<span class='rvxn8'>"+nm+"</span>":"")+"</button>")}}}catch(e){}return r}}
 })();
 
 /* ===== Розділення: знімки екрана (IMG) завантажуються окремими пакетами для 5, 8, 9 і 11 класів ===== */
