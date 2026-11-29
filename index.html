@@ -19329,7 +19329,7 @@ for(var n=1;n<=70;n++){var L=LES[800+n];if(!L||!L.g)continue;var g=L.g,simple=[]
  else{var r=ROT[(ri++)%ROT.length];if(!RQ[r]&&GM[r])out.push({type:r,title:RT[r]});
  else if(GM[r]&&L.q&&L.q.length){var k8=(++CXI);out.push({type:r,title:RQ[r],rounds:L.q.map(function(x){return {q:x.q,o:x.a.slice(),a:0,w:x.e}}),v:k8-1})}}
  L.g=out;
- if(n>=69&&L.big&&L.big.length){L.noq=1;L.r=null;L.g=[]}}
+ if(L.big&&L.big.length){L.noq=1;if(n>=69){L.r=null;L.g=[]}}}
 })();
 
 /* 8 клас: стартовий екран як у 7 і 9 класах (історія → правила по пунктах → кнопка) для складних ігор + комікс-стиль для .zb-ігор */
