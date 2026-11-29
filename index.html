@@ -13151,8 +13151,10 @@ window.addEventListener("error",function(e){show((e.message||"?")+(e.lineno?" ["
 /* пояснення після відповіді: EXPL[урок]=[рядок на кожне питання тесту]; q.e показують quizG та міні-ігри */
 if(window.O5)O5.flush();
 (function(){var st=document.createElement("style");st.textContent=".xpl{margin:8px 0;padding:9px 11px;border-radius:12px;background:#fff8d6;border:2px solid #f0c040;color:#3b3200;font-size:13.5px;line-height:1.4;font-weight:600}";document.head.appendChild(st);
-if(typeof EXPL=="undefined")return;var m=window.EXPM={};for(var k in EXPL){var L=LES[k];if(!L||!L.q)continue;L.q.forEach(function(q,i){if(EXPL[k][i]){q.e=EXPL[k][i];m[q.q]=q.e}})}
-var X=window.EXPX||{};for(var k in X){var L=LES[k];if(!L||!L.q)continue;L.q.forEach(function(q,i){if(!(q.e&&String(q.e).length>5)&&X[k][i])q.e=X[k][i];if(q.e&&!m[q.q])m[q.q]=q.e})}
+(window.QFIX||[]).forEach(function(f){try{var L=LES[f.k];if(!L)return;var arr=f.big?(L.big||[]):(L.q||[]),q=null;if(!f.big&&f.i!=null&&arr[f.i]&&arr[f.i].q===f.q_old)q=arr[f.i];if(!q)for(var j=0;j<arr.length;j++)if(arr[j].q===f.q_old){q=arr[j];break}
+ if(!q)return;q.q=f.q||q.q;if(f.a&&f.a.length)q.a=f.a.slice();if(f.e){q.e=f.e;q._fe=1}}catch(e){}});
+if(typeof EXPL=="undefined")return;var m=window.EXPM={};for(var k in EXPL){var L=LES[k];if(!L||!L.q)continue;L.q.forEach(function(q,i){if(EXPL[k][i]&&!q._fe){q.e=EXPL[k][i]}if(q.e)m[q.q]=q.e})}
+var X=window.EXPX||{};for(var k in X){var L=LES[k];if(!L||!L.q)continue;L.q.forEach(function(q,i){if(!q._fe&&X[k][i])q.e=X[k][i];if(q.e&&!m[q.q])m[q.q]=q.e})}
 var B=window.EXPB||{};for(var k in LES){var L=LES[k];(L.big||[]).forEach(function(q){if(!(q.e&&String(q.e).length>5)&&(m[q.q]||B[q.q]))q.e=m[q.q]||B[q.q]})}})();
 
 /* ===== UX: «Продовжити», стрік і ціль дня, повтор помилок, стани карток, підказка при невдачах, нагорода ===== */
@@ -19626,7 +19628,7 @@ var css=""
 +S+"#app .card .endx .exm+.exm{font-size:0}"
 +S+"#app .card .endx .exm+.exm:before{content:'Дякуємо за гру! ⚡ Хаос відступає';font:"+F+";font-size:15px;color:"+P+"}"
 +S+"#app .card .endx~h2{font:900 italic 34px Nunito,system-ui,sans-serif;color:"+K+"}"
-+S+"#app .exr button{font-size:15px!important;hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important;line-height:1.15}"
++S+"#app .exr button{font-size:14px!important;padding-left:4px!important;padding-right:4px!important;hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important;line-height:1.15}"
 +S+"#app .endok{font-weight:800;color:#1f8a5c!important}"
 /* ---- 2. читалка: схеми ---- */
 +S+".ill-wrap{background:#fff "+HT+"!important;border:4px solid "+K+"!important;border-radius:0!important;box-shadow:5px 5px 0 "+K+"!important}"
@@ -19651,13 +19653,17 @@ var css=""
 /* ---- 4. тетріс ---- */
 +S+"#ttS rect[fill='#fff'][stroke='#0d0d14']{fill:#1b1240}"
 +S+"#ttS .ttGrid path{stroke:rgba(47,224,255,.22)}"
-+S+"#ttS rect[fill='#6b717c']{fill:#7a2cff}"
++S+"#ttS rect[fill='#6b717c']{fill:#ff3f8e}"
++S+".ttO button{font-size:15px!important;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word!important;word-break:normal!important}"
 +S+"#ttS path[stroke='#4a4f58']{stroke:rgba(255,255,255,.35)}"
 +S+"#ttS #ttB rect{stroke:"+K+";stroke-width:2.5;rx:0}"
 /* ---- 5. тост «Немає зв'язку» — жовта мітка вгорі ---- */
 +S+"#nt{top:calc(env(safe-area-inset-top,0px) + 8px)!important;bottom:auto!important;right:12px!important;background:"+Y+"!important;color:"+K+"!important;border:3px solid "+K+"!important;border-radius:0!important;box-shadow:3px 3px 0 "+K+"!important;transform:skew(-6deg);font:900 italic 12px Nunito,system-ui,sans-serif!important;padding:3px 9px!important;pointer-events:none;max-width:70vw;z-index:50!important}"
 /* ---- 6. головна ---- */
 +S+".hstat .pbar{display:none!important}"
++S+".uxp{border-radius:0!important;border:4px solid "+K+"!important;box-shadow:5px 5px 0 "+K+"!important;background:#fff!important}"
++S+".uxp .uxg i{border-radius:0!important;border-color:"+K+"!important}"
++S+".uxp .uxg i.on{background:"+P+"!important}"
 +S+".cmc>button.sm[onclick^='who']{background:none!important;border:0!important;box-shadow:none!important;color:#555!important;font:800 13px Nunito,system-ui,sans-serif!important;text-decoration:underline;padding:4px 6px!important;min-height:0!important;width:auto!important;transform:none!important}"
 +S+".cmc>button.sm[onclick^='who']:before,"+S+".cmc>button.sm[onclick^='who']:after{display:none!important}";
 var st=document.createElement("style");st.id="x8sty";st.textContent=css;(document.head||document.documentElement).appendChild(st);
@@ -19684,18 +19690,19 @@ var CX=/^(ball8|bub8|imp8|av8|geo8|beat8|wow8|tama8|tet8|t8_adv|t8_pac|t8_race|t
 var CSS=""
 /* --- 1. плитки уроку --- */
 +"body.g8 .cmi.x8s .cpc,body.g8 .cmi.x8s .cd{display:none!important}"
-+"body.g8 .cmi .x8st{position:absolute;right:6px;top:6px;z-index:4;background:"+K+";color:#ffd23f;border:2px solid "+K+";box-shadow:2px 2px 0 #ff3f8e;padding:2px 6px;font:900 italic 11px/1.25 Nunito,system-ui,sans-serif;letter-spacing:.5px;white-space:nowrap;pointer-events:none}"
-+"body.g8 .cmi .x8st i{font-style:normal;color:rgba(255,255,255,.35)}body.g8 .cmi .x8st em{font-style:normal;color:#fff;margin-left:4px;font-size:10px}"
-+"body.g8 .cmi .x8st.no{background:#fff;color:"+K+";box-shadow:2px 2px 0 "+K+";font-size:10px}body.g8 .cmi .x8st.ok{color:#a8ffb8}"
-+"body.g8 .cmi .x8bd{position:absolute;left:7px;top:6px;z-index:4;background:#ffd23f;color:"+K+";border:2.5px solid "+K+";box-shadow:3px 3px 0 "+K+";padding:1px 7px;font:900 italic 10.5px/1.3 Nunito,system-ui,sans-serif;letter-spacing:.6px;transform:skew(-10deg);pointer-events:none}"
-+"body.g8 .cmi .x8bd.boss{background:#ff3f8e;color:#fff}body.g8 .cmi .x8bd.th{background:#fff}"
-+"body.g8 .cmi .cc small.x8q{display:block;font:800 11px/1.2 Nunito,system-ui,sans-serif;opacity:.8;margin-top:1px}"
++"html body.g8 #app .cmi .x8st{position:absolute;right:6px;top:6px;z-index:4;background:"+K+"!important;color:#ffd23f!important;-webkit-text-fill-color:#ffd23f!important;text-shadow:none!important;border:2px solid "+K+";box-shadow:2px 2px 0 #ff3f8e;padding:2px 6px;font:900 italic 11px/1.25 Nunito,system-ui,sans-serif!important;letter-spacing:.5px;white-space:nowrap;pointer-events:none}"
++"html body.g8 #app .cmi .x8st.lo{top:34px}"
++"html body.g8 #app .cmi .x8st i{font-style:normal;color:rgba(255,255,255,.35)!important;-webkit-text-fill-color:rgba(255,255,255,.35)!important}html body.g8 #app .cmi .x8st em{font-style:normal;color:#fff!important;-webkit-text-fill-color:#fff!important;margin-left:4px;font-size:10px}"
++"html body.g8 #app .cmi .x8st.no{background:#fff!important;color:"+K+"!important;-webkit-text-fill-color:"+K+"!important;box-shadow:2px 2px 0 "+K+";font-size:10px!important}html body.g8 #app .cmi .x8st.ok{color:#a8ffb8!important;-webkit-text-fill-color:#a8ffb8!important}"
++"html body.g8 #app .cmi .x8bd{position:absolute;left:7px;top:6px;z-index:4;background:#ffd23f!important;color:"+K+"!important;-webkit-text-fill-color:"+K+"!important;text-shadow:none!important;border:2.5px solid "+K+";box-shadow:3px 3px 0 "+K+";padding:1px 7px;font:900 italic 10.5px/1.3 Nunito,system-ui,sans-serif!important;letter-spacing:.6px;transform:skew(-10deg);pointer-events:none}"
++"html body.g8 #app .cmi .x8bd.boss{background:#ff3f8e!important;color:#fff!important;-webkit-text-fill-color:#fff!important}html body.g8 #app .cmi .x8bd.th{background:#fff!important}"
++"html body.g8 #app .cmi .cc small.x8q{display:block;font:800 11px/1.2 Nunito,system-ui,sans-serif!important;opacity:.8;margin-top:1px}"
 /* --- 2. інтро складних ігор: компактні правила + липка кнопка старту --- */
 +"body.g8 .zbIn .zbRu{padding:7px 9px!important;margin:0 0 7px!important;font-size:12.5px!important;line-height:1.35!important;gap:8px!important}"
 +"body.g8 .zbIn .zbRu i{width:28px!important;height:28px!important;min-width:28px!important;flex:0 0 28px!important;font-size:15px!important;line-height:28px!important}"
 +"body.g8 .zbIn .zbRu span,body.g8 .zbIn .zbRu b{font-size:12.5px!important;line-height:1.35!important}"
 +"body.g8 .zbIn>p{margin-bottom:9px!important;font-size:13.5px!important;line-height:1.4!important}"
-+"body.g8.x8intro .zbIn{padding-bottom:84px!important}"
++"body.g8.x8intro .zbIn{padding-bottom:84px!important}body.g8.x8intro #app .card,body.g8.x8intro #app .zb,body.g8.x8intro .zbIn{transform:none!important;filter:none!important;will-change:auto!important;contain:none!important;animation-fill-mode:none!important}"
 +"body.g8.x8intro .zbIn>.zbGo{position:fixed!important;left:50%!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%) rotate(-.6deg);width:calc(100% - 40px)!important;max-width:520px;margin:0!important;z-index:60!important;border:4px solid "+K+"!important;box-shadow:5px 5px 0 "+K+",0 0 0 5px rgba(255,255,255,.9)!important;background:#ffd23f!important;color:"+K+"!important;font:900 italic 18px Nunito,system-ui,sans-serif!important;text-transform:uppercase}"
 +"body.g8.x8intro .zbIn>.zbGo:active{transform:translateX(-50%) translate(3px,3px)!important;box-shadow:2px 2px 0 "+K+"!important}";
 var inj=0;function css(){if(inj)return;inj=1;var s=document.createElement("style");s.id="x8startCss";s.textContent=CSS;document.head.appendChild(s)}
@@ -19714,7 +19721,7 @@ function deco(){if(!g8()||!in8())return;var k=window.CUR9,L=window.LES&&LES[k];i
    else if(/playQ\(|tlockMsg\(/.test(o)){var key=/big/.test(o)?"big":"q",qs=L[key]||[],v2=sc[key];
     h=v2!==undefined?"<span class='x8st'>"+st(v2)+"</span>":"<span class='x8st no'>ще не здавав</span>";
     var cc=b.querySelector(".cc");if(cc&&!cc.querySelector(".x8q")&&qs.length)cc.insertAdjacentHTML("beforeend","<small class='x8q'>"+plQ(qs.length)+" · 1 спроба</small>")}
-   if(h){b.classList.add("x8s");b.insertAdjacentHTML("beforeend",h+bd)}}catch(e){}}}
+   if(h){if(bd)h=h.replace("x8st","x8st lo");b.classList.add("x8s");b.insertAdjacentHTML("beforeend",h+bd)}}catch(e){}}}
 function topFix(){if(!g8()||!in8())return;var bs=document.querySelectorAll("#app .top button.sm");for(var i=0;i<bs.length;i++){var b=bs[i];if(/Меню/.test(b.textContent)&&/^menu9\(\)$/.test(b.getAttribute("onclick")||""))b.textContent="← Урок"}}
 function intro(){var on=g8()&&!!document.querySelector("#app .zbIn>.zbGo");if(on)css();document.body.classList.toggle("x8intro",on)}
 var pend=0;function run(){pend=0;try{deco()}catch(e){}try{topFix()}catch(e){}try{intro()}catch(e){}}
