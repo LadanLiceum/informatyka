@@ -46,7 +46,7 @@ function doPost(e) {
         if (all) continue;
         if (Object.keys(les).length) {
           if (/^K/.test(p[1])) continue;
-          if ((p[1] === "D" || p[1] === "T") && les[String(parseInt(p[4], 10))]) continue;
+          if ((p[1] === "D" || p[1] === "T" || p[1] === "P") && les[String(parseInt(p[4], 10))]) continue;
           if (/^L/.test(p[1])) Object.keys(les).forEach(function (x) { var j = 4 + (+x) - 1; if (p[j] !== undefined) p[j] = "0"; });
         }
       }
@@ -343,6 +343,7 @@ function delGrade(cls, name, les) {
   var me = function (r) { return String(r[0]) === cls && String(r[1]) === name; };
   delRows(ss.getSheetByName(DET_NAME), function (r) { return me(r) && (all || +r[2] === x); });
   delRows(ss.getSheetByName(TM_NAME), function (r) { return me(r) && (all || +r[2] === x); });
+  delRows(ss.getSheetByName(PR_NAME), function (r) { return me(r) && (all || +r[2] === x); });
   if (all) {
     Object.keys(SHEETS).forEach(function (k) { delRows(ss.getSheetByName(SHEETS[k].name), me); });
   } else {
