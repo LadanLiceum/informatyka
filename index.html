@@ -17329,6 +17329,9 @@ GM.term=function(g){var T=TERM10[g.k||CUR9];if(!T)return fin9(0,1);var ts=T.task
  show()};
 function A9snd(k){try{if(window.A9&&A9.snd)A9.snd(k);else if(window.snd9)snd9(k)}catch(e){}}
 })();
+/* 9 клас: стилі класу перебивали кольори терміналу – повертаємо читабельність */
+(function(){var S="html body.g9 .tm10 ",c=S+".tq,"+S+".tq *{color:#c8ffd9!important}"+S+".tq b{color:#39ff88!important}"+S+".thw,"+S+".thw *{color:#c8ffd9!important}"+S+".thw summary{color:#ffd75e!important}"+S+"textarea{color:#d9ffe6!important;font-family:ui-monospace,Menlo,Consolas,monospace!important;font-weight:400!important}"+S+".tln{color:#4f9a6a!important}"+S+".tout,"+S+".tout *{color:#b6ffcf!important}"+S+".tout .e{color:#ff7b7b!important}"+S+".tout .ok{color:#39ff88!important}"+S+".tout .mu{color:#7fbf98!important}"+S+".tkb button{color:#c8ffd9!important;background:#0b1a12!important;border:1px solid #1f6b3a!important;border-radius:8px!important}"+S+".trow button{border-radius:10px!important}";
+var s=document.createElement("style");s.textContent=c;(document.head||document.documentElement).appendChild(s)})();
 
 /* Налаштування на стартовій: завантажити всі уроки в кеш (для спільних планшетів) */
 (function(){
@@ -19728,9 +19731,7 @@ var css=""
 +S+".hstat .pbar{display:none!important}"
 +S+".uxp{border-radius:0!important;border:4px solid "+K+"!important;box-shadow:5px 5px 0 "+K+"!important;background:#fff!important}"
 +S+".uxp .uxg i{border-radius:0!important;border-color:"+K+"!important}"
-+S+".uxp .uxg i.on{background:"+P+"!important}"
-+S+".cmc>button.sm[onclick^='who']{background:none!important;border:0!important;box-shadow:none!important;color:#555!important;font:800 13px Nunito,system-ui,sans-serif!important;text-decoration:underline;padding:4px 6px!important;min-height:0!important;width:auto!important;transform:none!important}"
-+S+".cmc>button.sm[onclick^='who']:before,"+S+".cmc>button.sm[onclick^='who']:after{display:none!important}";
++S+".uxp .uxg i.on{background:"+P+"!important}";
 var st=document.createElement("style");st.id="x8sty";st.textContent=css;(document.head||document.documentElement).appendChild(st);
 
 /* 7. числа «1 048 576» у читалці не рвемо: групи цифр через пробіл → span.nw8 (nowrap) */
