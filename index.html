@@ -17345,6 +17345,12 @@ var c=C+"{background:linear-gradient(160deg,#241c5c,#140f36)!important;border:1p
 +S+".trow button{border-radius:14px!important;border:0!important}"+S+".trow .run{background:linear-gradient(90deg,#5ee7ff,#7c6cff)!important;color:#0b0920!important}"+S+".trow button:not(.run){background:#1d1750!important;color:#e8e4ff!important}"
 +S+".tdots i{background:#2a2366!important}"+S+".tdots i.c{background:#5ef0b0!important}"+S+".tdots i.a{outline:1px solid #5ee7ff!important}";
 var s=document.createElement("style");s.textContent=c;(document.head||document.documentElement).appendChild(s)})();
+/* Практичні роботи, які оцінюються Терміналом: бал уроку = бал Термінала */
+(function(){var PR={1019:1};window.TPRAC=PR;
+ function apply(){try{Object.keys(PR).forEach(function(k){var L=LES[k];if(!L||!L.g)return;L.g.forEach(function(g){if(g.type==="term"&&!g._pr){g._pr=1;g.title="Практична робота (Термінал): "+String(g.title).replace(/^Термінал:\s*/,"")}})})}catch(e){}}
+ apply();setTimeout(apply,0);
+ if(typeof lessonPct==="function"){var _lp=lessonPct;lessonPct=function(k){try{if(PR[k]){var L=LES[k],o=((window.B||{}).sc||{})[k]||{},i=(L.g||[]).findIndex(function(g){return g.type==="term"});if(i>=0)return o["g"+i]||0}}catch(e){}return _lp.apply(this,arguments)}}
+})();
 
 /* Налаштування на стартовій: завантажити всі уроки в кеш (для спільних планшетів) */
 (function(){
