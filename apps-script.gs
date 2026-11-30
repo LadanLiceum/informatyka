@@ -33,7 +33,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var det = [], tms = [], WP = allWipes(ss), sts = {};
+    var det = [], tms = [], prs = [], WP = allWipes(ss), sts = {};
     for (var i = 1; i < lines.length; i++) { var q0 = lines[i].trim().split("|"); if (q0[0] === "INF5" && q0[1] === "S") sts[q0[2] + "|" + nn(q0[3])] = +q0[5] || 0; }
     for (var i = 1; i < lines.length; i++) {
       var l = lines[i].trim();
@@ -53,11 +53,13 @@ function doPost(e) {
       if (p[1] === "S") { if (p.length >= 7) saveState(ss, p[2], p[3], p[4], p[6], +p[5] || 0); continue; }
       if (p[1] === "D") { if (p.length >= 16) det.push(p); continue; }
       if (p[1] === "T") { if (p.length >= 11) tms.push(p); continue; }
+      if (p[1] === "P") { if (p.length >= 8) prs.push(p); continue; }
       var cfg = SHEETS[p[1]];
       if (!cfg || p.length < 5) continue;
       save(ss, cfg, p[1], p[2], p[3], p.slice(4));
     }
     if (det.length) saveDetail(ss, det);
+    if (prs.length) savePract(ss, prs);
     if (tms.length) saveTimes(ss, tms);
   } finally {
     lock.releaseLock();
@@ -364,4 +366,26 @@ function delGrade(cls, name, les) {
   }
   wipeSheet(ss).appendRow([cls, name, all ? "*" : String(x), now, new Date()]);
   return { s: "ok" };
+}
+
+
+// Термінал (практичні з кодом): окремий лист, найкращий результат по кожному учню й уроку.
+var PR_NAME = "Термінал (код)";
+var PR_HEAD = ["Клас", "Учень", "Урок", "Термінал", "Задач пройдено", "Бал (12)", "Оновлено"];
+function savePract(ss, list) {
+  var sh = ss.getSheetByName(PR_NAME);
+  if (!sh) { sh = ss.insertSheet(PR_NAME); sh.getRange(1, 1, 1, PR_HEAD.length).setValues([PR_HEAD]).setFontWeight("bold"); sh.setFrozenRows(1); }
+  var last = sh.getLastRow(), W = PR_HEAD.length;
+  var data = last > 1 ? sh.getRange(2, 1, last - 1, W).getValues() : [];
+  var idx = {};
+  for (var i = 0; i < data.length; i++) idx[data[i][0] + "|" + data[i][1] + "|" + data[i][2] + "|" + data[i][3]] = i;
+  var now = new Date();
+  list.forEach(function (p) {
+    var les = parseInt(p[4], 10), key = p[2] + "|" + p[3] + "|" + les + "|" + p[5], sc = parseFloat(p[7]) || 0;
+    if (idx[key] === undefined) { data.push([p[2], p[3], les, p[5], p[6], sc, now]); idx[key] = data.length - 1; return; }
+    var r = data[idx[key]];
+    if (!(typeof r[5] === "number" && r[5] > sc)) { r[4] = p[6]; r[5] = sc; }
+    r[6] = now;
+  });
+  if (data.length) sh.getRange(2, 1, data.length, W).setValues(data);
 }

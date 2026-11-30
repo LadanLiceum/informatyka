@@ -1424,6 +1424,8 @@ function dLine(cls,name,key,disp){var L=LES[key],o=(B.sc||{})[key]||{};if(!L||(!
  var v=["INF5","D",cls,name,disp,L.r?(B.rd[key]?12:0):"-"],ti=[];
  for(var i=0;i<6;i++){var g=(L.g||[])[i];if(g){v.push(P12(o["g"+i]||0));ti.push((i+1)+" – "+String(g.title).replace(/[|\n]/g," "))}else v.push("-")}
  v.push(L.q?P12(o.q||0):"-");v.push(L.big?P12(o.big||0):"-");v.push(P12(lessonPct(key)));v.push(ti.join("; "));return v.join("|")}
+/* окремий рядок для Термінала (практичні з кодом) – лист «Термінал» у таблиці вчителя */
+var _dL=dLine;dLine=function(cls,name,key,disp){var l=_dL(cls,name,key,disp);if(!l)return l;try{var L=LES[key],o=(B.sc||{})[key]||{};(L.g||[]).forEach(function(g,i){if(g.type!=="term"||!(("g"+i) in o))return;var T=(window.TERM10||{})[key],N=T&&T.tasks?T.tasks.length:0,pc=o["g"+i]||0;l+="\n"+["INF5","P",cls,name,disp,String(g.title).replace(/[|\n]/g," "),N?Math.round(pc*N/100)+" з "+N:"",P12(pc)].join("|")})}catch(e){}return l};
 function dAll(cls,name){var r=[],k;for(k in LES){k=+k;var d=k>1000?k-1000:k;if(k>=1100)continue;if((cls=="10-ІТ")!==(k>1000))continue;var l=dLine(cls,name,k,d);if(l)r.push(l)}return r.join("\n")}
 var _c10=code;code=function(){if(ME&&ME.c=="10-ІТ"){useB(1);var n=ME.n.replace(/\|/g," "),d=0,s=0,v=[];for(var i=1;i<=T10N;i++){var p=lessonPct10(i);v.push(P12(p));s+=p;if(B10.l[1000+i])d++}var r=["INF5","K10",ME.c,n,d,P12(s/T10N)].join("|")+"\n"+["INF5","L10",ME.c,n].concat(v).join("|"),x=dAll(ME.c,n);return x?r+"\n"+x:r}
  var b=_c10();if(ME&&ME.c.charAt(0)=="9"){var n9=ME.n.replace(/\|/g," "),x9=dAll(ME.c,n9);if(x9)b+="\n"+x9}return b};
