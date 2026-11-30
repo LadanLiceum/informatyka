@@ -17329,8 +17329,19 @@ GM.term=function(g){var T=TERM10[g.k||CUR9];if(!T)return fin9(0,1);var ts=T.task
  show()};
 function A9snd(k){try{if(window.A9&&A9.snd)A9.snd(k);else if(window.snd9)snd9(k)}catch(e){}}
 })();
-/* 9 клас: стилі класу перебивали кольори терміналу – повертаємо читабельність */
-(function(){var S="html body.g9 .tm10 ",c=S+".tq,"+S+".tq *{color:#c8ffd9!important}"+S+".tq b{color:#39ff88!important}"+S+".thw,"+S+".thw *{color:#c8ffd9!important}"+S+".thw summary{color:#ffd75e!important}"+S+"textarea{color:#d9ffe6!important;font-family:ui-monospace,Menlo,Consolas,monospace!important;font-weight:400!important}"+S+".tln{color:#4f9a6a!important}"+S+".tout,"+S+".tout *{color:#b6ffcf!important}"+S+".tout .e{color:#ff7b7b!important}"+S+".tout .ok{color:#39ff88!important}"+S+".tout .mu{color:#7fbf98!important}"+S+".tkb button{color:#c8ffd9!important;background:#0b1a12!important;border:1px solid #1f6b3a!important;border-radius:8px!important}"+S+".trow button{border-radius:10px!important}";
+/* 9 клас: термінал у космічному стилі класу */
+(function(){var S="html body.g9 .tm10 ",C="html body.g9 .card:has(.tm10)";
+var c=C+"{background:linear-gradient(160deg,#241c5c,#140f36)!important;border:1px solid rgba(150,130,255,.35)!important;color:#e8e4ff!important}"
++C+" h2,"+C+" h3,"+C+" .gt,"+C+">p,"+C+" .gsub{color:#fff!important}"+C+" p{color:#cfc8ff!important}"
++S+".tq,"+S+".thw{background:rgba(10,8,34,.7)!important;border:1px solid #5b4bd6!important;border-radius:14px!important}"
++S+".tq,"+S+".tq *{color:#e8e4ff!important}"+S+".tq b{color:#5ee7ff!important}"
++S+".thw,"+S+".thw *{color:#e8e4ff!important}"+S+".thw summary{color:#ffd75e!important}"
++S+".ted{background:#0b0920!important;border:1px solid #5b4bd6!important;border-radius:14px!important}"+S+".tln{background:#120f2e!important;color:#7d70d8!important}"
++S+"textarea{color:#f2efff!important;font-family:ui-monospace,Menlo,Consolas,monospace!important;font-weight:400!important}"
++S+".tout{background:#06051a!important;border:1px solid #5b4bd6!important;border-radius:14px!important}"+S+".tout,"+S+".tout *{color:#d9d3ff!important}"+S+".tout .e{color:#ff7ba6!important}"+S+".tout .ok{color:#5ef0b0!important}"+S+".tout .mu{color:#9b91e0!important}"
++S+".tkb button{color:#e8e4ff!important;background:#1d1750!important;border:1px solid #5b4bd6!important;border-radius:10px!important}"
++S+".trow button{border-radius:14px!important;border:0!important}"+S+".trow .run{background:linear-gradient(90deg,#5ee7ff,#7c6cff)!important;color:#0b0920!important}"+S+".trow button:not(.run){background:#1d1750!important;color:#e8e4ff!important}"
++S+".tdots i{background:#2a2366!important}"+S+".tdots i.c{background:#5ef0b0!important}"+S+".tdots i.a{outline:1px solid #5ee7ff!important}";
 var s=document.createElement("style");s.textContent=c;(document.head||document.documentElement).appendChild(s)})();
 
 /* Налаштування на стартовій: завантажити всі уроки в кеш (для спільних планшетів) */
