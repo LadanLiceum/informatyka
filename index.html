@@ -19908,8 +19908,10 @@ window.rvX=function(k,i){css();var A=document.getElementById("app"),L=(window.ux
  +(wr.length?"<div class='rvxx'><span>❌ Не так</span>"+wr.map(function(a){return "<s>"+E(a)+"</s>"}).join("")+"</div>":"")
  +"<div class='rvxn'>"+(i>0?"<button onclick='rvX("+k+","+(i-1)+")'>← Назад</button>":"")+"<button class='pri' onclick='uxMisDel("+k+","+JSON.stringify(x.t).replace(/'/g,"&#39;")+");rvX("+k+","+i+")'>Зрозумів ✓</button></div>"
  +"<p class='rvxh'>«Зрозумів» прибирає питання зі списку. Оцінки за гру й тест не змінюються.</p></div>"};
-if(typeof lesson9=="function"){var _l9=lesson9;lesson9=function(k){var r=_l9.apply(this,arguments);try{if(ok(k)&&typeof uxMisN=="function"&&!(window.ME&&ME.t)){css();var A=document.getElementById("app"),f=A.querySelector(":scope>.mb");
-  if(f&&!A.querySelector(".k-rvx")){var nm=uxMisN(k);f.insertAdjacentHTML("beforebegin","<button class='mb d k-rvx"+(nm?"":" z")+"'"+(nm?" onclick='rvX("+k+")'":"")+"><span class='ic'>"+(nm?"🎯":"✅")+"</span><span class='tx'><b>Робота над помилками</b><br><span class='sub'>"+(nm?nm+" "+(nm<5?"питання":"питань")+" з помилкою · розбери, чому правильно саме так":"помилок немає – так тримати")+"</span></span>"+(nm?"<span class='rvxn8'>"+nm+"</span>":"")+"</button>")}}}catch(e){}return r}}
+function plate(k){try{if(ok(k)&&typeof uxMisN=="function"&&!(window.ME&&ME.t)){css();var A=document.getElementById("app"),f=A.querySelector(":scope>.mb");
+  if(f&&!A.querySelector(".k-rvx")){var nm=uxMisN(k);f.insertAdjacentHTML("beforebegin","<button class='mb d k-rvx"+(nm?"":" z")+"'"+(nm?" onclick='rvX("+k+")'":"")+"><span class='ic'>"+(nm?"🎯":"✅")+"</span><span class='tx'><b>Робота над помилками</b><br><span class='sub'>"+(nm?nm+" "+(nm<5?"питання":"питань")+" з помилкою · розбери, чому правильно саме так":"помилок немає – так тримати")+"</span></span>"+(nm?"<span class='rvxn8'>"+nm+"</span>":"")+"</button>")}}}catch(e){}}
+if(typeof lesson9=="function"){var _l9=lesson9;lesson9=function(k){var r=_l9.apply(this,arguments);plate(k);return r}}
+[["lesson5",500],["lesson6",600]].forEach(function(f){var o=window[f[0]];if(typeof o!="function")return;window[f[0]]=function(n){var r=o.apply(this,arguments);plate(f[1]+(+n));return r}});
 })();
 
 /* ===== 8 клас · рівні зі змістом: 10 рангів на весь рік + скіни хакера («Мій хакер») ===== */
