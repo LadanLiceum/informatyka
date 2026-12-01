@@ -20000,7 +20000,8 @@ var CSS=""
 +".nyg .bl{animation:nyb 2.4s ease-in-out infinite}.nyg .bl.b1{animation-delay:.6s}.nyg .bl.b2{animation-delay:1.2s}.nyg .bl.b3{animation-delay:1.8s}"
 +"@keyframes nyb{0%,100%{opacity:1}50%{opacity:.45}}"
 +".nyg .gl{filter:blur(4px);opacity:.7}"
-+"#nyc{position:fixed;inset:0;z-index:59;pointer-events:none}"
++"body.nyon{padding-top:34px!important}"
++"#nyc{position:fixed;inset:0;z-index:0;pointer-events:none}body.nyon #app{z-index:1}"
 +".ny-t{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:61;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#7fd3ff,#1c6fd1);color:#fff;font-size:20px;line-height:38px;text-align:center;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(0,40,120,.35)}"
 +".ny-t.o{background:#9aa3b5;opacity:.6}"
 /* листівка */
@@ -20026,8 +20027,8 @@ var CSS=""
 function inj(){if(document.getElementById("nycss"))return;var s=document.createElement("style");s.id="nycss";s.textContent=CSS;document.head.appendChild(s)}
 
 /* ---------- гірлянда: провід із провисами + лампи з цоколями ---------- */
-function garland(){var g=document.querySelector(".nyg");if(off()){if(g)g.remove();return}
- var c=cls(),W=Math.max(320,innerWidth),key=c+W;if(g&&g.dataset.k===key)return;if(g)g.remove();
+function garland(){var g=document.querySelector(".nyg");if(off()){if(g)g.remove();document.body.classList.remove("nyon");return}
+ document.body.classList.add("nyon");var c=cls(),W=Math.max(320,innerWidth),key=c+W;if(g&&g.dataset.k===key)return;if(g)g.remove();
  var P=PAL[c],n=Math.max(8,Math.round(W/44)),sp=W/n,wire=c==="cm"?"#0d0d14":c==="px"?"#2f6413":"#1d3b26",ww=c==="cm"?3:2,path="M0 4",lamps="";
  for(var i=0;i<n;i++){var x0=i*sp,x1=x0+sp,xm=x0+sp/2;path+=" Q"+xm+" 22 "+x1+" 4";
   var lx=xm,ly=13+(i%2?2:0),col=P[i%P.length],cl="bl b"+(i%4),rot=(i%2?-8:8);
@@ -20090,7 +20091,7 @@ function card(c){var P=PAL[c],bg={px:["#1b3a8a","#0f1f4f"],cm:["#7a2cff","#ff3f8
 function banner(){if(off())return;var A=document.getElementById("app");if(!A||A.querySelector(".nyb"))return;
  var hub=A.querySelector(":scope>.s7hub"),ct=A.querySelector(":scope>.cs-top"),home=hub||ct||A.querySelector(":scope>.hero.home,:scope>.hbox,:scope>.term,.hstat");if(!home)return;
  var c=cls(),jan=new Date().getMonth()===0,dl=days();
- var t=jan?"З Новим роком!":"Скоро Новий рік!",sub=c==="px"?"Скрафти собі свято – ще один урок ⛏":c==="cm"?"Хаос-боти ліплять сніговиків ☃":c==="sp"?"Станція в гірляндах – полетіли до знань 🚀":c==="ne"?"Біп-буп! Гірлянди заряджено ✨":"$ git commit -m \"свято + урок\"";
+ var t=jan?"З Новим роком!":"Скоро Новий рік!",sub=c==="px"?"Скрафти собі свято – ще один урок ⛏":c==="cm"?"Хаос-боти ліплять сніговиків ☃":c==="sp"?"Станція в гірляндах – полетіли до знань 🚀":c==="ne"?"Біп-буп! Гірлянди заряджено ✨":"Ще один урок – і святковий реліз готовий 🎄";
  var d=document.createElement("div");d.className="nyb ny-"+c;d.style.cssText="--nyb1:"+({px:"#e8213a",cm:"#ff3f8e",ne:"#ff3f8e",sp:"#ff5d8f",df:"#e8213a"})[c]+";--nyb2:"+({px:"#7a0a1a",cm:"#9a0a4a",ne:"#7a0a5a",sp:"#6a1a6a",df:"#6a0a14"})[c];d.innerHTML=card(c)+"<div class='tx'>"+t+"<small>"+sub+"</small></div><div class='ct'><b>"+(jan?"🎉":dl)+"</b><small>"+(jan?"2027":dw(dl)+"<br>до свята")+"</small></div>";
  d.onclick=function(e){var r=d.getBoundingClientRect();boom(e.clientX||r.left+r.width*.6,e.clientY||r.top+r.height/2)};
  if(hub)hub.insertBefore(d,hub.firstChild);else if(ct)ct.parentNode.insertBefore(d,ct.nextSibling);else A.insertBefore(d,A.firstElementChild)}
