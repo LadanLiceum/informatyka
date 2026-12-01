@@ -8254,7 +8254,7 @@ var PSVM={
 "Алмаз":function(){return V(CAVE()+TORCH(24,52)+TORCH(206,52)+ORE(16,100,"#2fd0d8")+ORE(208,96,"#2fd0d8")+ORE(40,176,"#222")+RB(70,164,100,6,"#3a3a3a")+RB(80,160,80,6,"#6a6a6a")+SH(56,162,128)+MOB("diamond",13,68,46)+RB(30,30,4,4,"#6bf0f0")+RB(200,40,4,4,"#6bf0f0"))},
 "TNT":function(){return V(SK("#8fd0ff","#ffe8b0")+RB(24,30,26,26,"#fff3a0")+CL(100,28,48)+"<path d='M0 150 V120 h40 V106 h36 V120 h60 V100 h40 V116 h64 V150z' fill='#e0c27a'/>"+RB(0,150,240,60,"#ecd592")+TX(0,150,240,60,["#dcc27a","#f4e2a8","#caa95e"],5,8)+RB(200,100,10,50,"#2f8a3a")+RB(192,114,8,8,"#2f8a3a")+RB(210,108,8,8,"#2f8a3a")+SH(68,152,104)+MOB("tnt",13,68,48))}
 };
-GM.n_reveal=function(g){R(g,{n:8,hint:"Під плитками схована картинка. Кожна правильна відповідь відкриває плитку. Вгадай, що це!",max:function(){return 8},
+GM.n_reveal=function(g){R(g,{n:8,hint:"Під плитками схована картинка. Кожна правильна відповідь відкриває плитку. Вгадай, що це!",max:function(N){return N},
  init:function(S){S.cov=[];for(var k=0;k<12;k++)S.cov.push(1);S.pic=((window.MCX&&MCX.on())?PICSM:PICS)[Math.floor(Math.random()*((window.MCX&&MCX.on())?PICSM:PICS).length)];S.rev=0},final:function(S){return S.rev},stat:function(S,i,N){return "Питання "+(i+1)+" / "+N+" · відкрито "+S.rev+" / 12"},
  draw:function(q,A){var S=A.S,pc=document.createElement("div");pc.className="pc";pc.style.background=S.pic[2];pc.innerHTML=((window.MCX&&MCX.on())?PSVM[S.pic[1]]():PSV[S.pic[1]])+"<div class='tl'>"+S.cov.map(function(v){return "<i class='"+(v?"":"o")+"' style='background:hsl("+(230+Math.floor(Math.random()*40))+",55%,"+(50+Math.floor(Math.random()*12))+"%)'></i>"}).join("")+"</div>";A.el.appendChild(pc);
   var tiles=pc.querySelectorAll(".tl i");
