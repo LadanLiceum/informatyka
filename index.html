@@ -4110,7 +4110,7 @@ GM.boss8=function(g){var N=8,qs=getQs(CUR9,N);if(qs.length<3)return fin9(0,1);N=
   if(o.ok){sc++;var dmg=cb>=2?2:1;hp=Math.max(0,hp-dmg);cb++;snd("ok");if(b)b.className="blk ok o";e.className="e hit"}
   else{sh--;cb=0;snd("bad");fx();if(b)b.className="blk bad o";ops.forEach(function(x){if(x.ok)x.b.className="blk ok o"})}
   document.getElementById("hb").style.width=hp/HPM*100+"%";stat();
-  setTimeout(function(){if(hp<=0){e.textContent="💥";gs9("Корабель знищено!");setTimeout(function(){fin9(sc,N)},900)}else if(sh<=0){gs9("Щит зруйновано");setTimeout(function(){fin9(sc,N)},900)}else if(qi>=N-1)fin9(sc,N);else{qi++;show()}},1000)}
+  setTimeout(function(){if(hp<=0){e.textContent="💥";gs9("Корабель знищено!");setTimeout(function(){fin9(sc,qi+1)},900)}else if(sh<=0){gs9("Щит зруйновано");setTimeout(function(){fin9(sc,N)},900)}else if(qi>=N-1)fin9(sc,N);else{qi++;show()}},1000)}
  show()};
 
 /* ---------- 6. Реактор: відновлення запуску ---------- */
@@ -7410,7 +7410,7 @@ GM.mc_dungeon=function(g){var N=8,qs=Q(N);if(qs.length<3)return fin9(0,1);N=qs.l
   P={x:1,y:S-2};st={x:S-2,y:1};en=[];ch=[];var used={};used["1,"+(S-2)]=1;used[st.x+","+st.y]=1;function spot(){for(var t=0;t<80;t++){var x=1+Math.floor(Math.random()*(S-2)),y=1+Math.floor(Math.random()*(S-2));if(!map[y][x]&&!used[x+","+y]&&Math.abs(x-P.x)+Math.abs(y-P.y)>6){used[x+","+y]=1;return [x,y]}}return [3,3]}
   for(var k=0;k<f.z+f.s;k++){var p=spot();en.push({x:p[0],y:p[1],t:k<f.z?"z":(k==f.z&&f.s?"s":"c"),hp:k<f.z?3:2,cd:0})}if(floor==2){var pp=spot();en.push({x:pp[0],y:pp[1],t:"c",hp:2,cd:0})}
   for(var j=0;j<f.c;j++){var p2=spot();ch.push({x:p2[0],y:p2[1],open:false})}var rc=reach(),okk=rc[st.x+","+st.y]&&en.every(function(e){return rc[e.x+","+e.y]})&&ch.every(function(c){return rc[c.x+","+c.y]});if(!okk&&(gen.tr=(gen.tr||0)+1)<40)return gen();gen.tr=0;en.forEach(function(e){e.cd=1;e.act=false});hud()}
- function end(win){if(over)return;over=true;document.removeEventListener("keydown",kh);var b=document.getElementById("gq");b.innerHTML="<div class='qb'>"+(win?"🏆 Ти пройшов підземелля!":"💀 Тебе переможено…")+"</div>";var bt=M.mk("button","ob","Результат →");bt.onclick=function(){fin9(sc,N)};b.appendChild(bt)}
+ function end(win){if(over)return;over=true;document.removeEventListener("keydown",kh);var b=document.getElementById("gq");b.innerHTML="<div class='qb'>"+(win?"🏆 Ти пройшов підземелля!":"💀 Тебе переможено…")+"</div>";var bt=M.mk("button","ob","Результат →");bt.onclick=function(){fin9(Math.min(sc,N),N)};b.appendChild(bt)}
  function hurt(n,why){hp-=n;fl=.4;msg=why;M.snd("bad");hud();if(hp<=0)end(false)}
  function clear(e){var sx=Math.sign(P.x-e.x),sy=Math.sign(P.y-e.y),x=e.x+sx,y=e.y+sy;while(x!=P.x||y!=P.y){if(map[y][x]||eAt(x,y)||ch.some(function(c){return c.x==x&&c.y==y}))return false;x+=sx;y+=sy}return true}
  function eAt(x,y){return en.filter(function(e){return e.x==x&&e.y==y})[0]}
@@ -7925,7 +7925,7 @@ function F(g,hint){fr9(g.title,hint,CSS0+ST+"<div class='sg nx' id='nx'></div>")
 function alive(el){return document.body.contains(el)}
 function snd(ok){try{GX.snd(ok?"ok":"bad")}catch(e){}}
 function bin(q){var a=q.a||[];if(a.length<3)return true;if(/^\s*правда\s+чи/i.test(q.q))return true;var yn=/^(правда|хибно|так|ні|істина|неправда|вірно|невірно|множимо|ділимо|більше|менше)\b/i;return a.slice(0,2).every(function(t){return yn.test(String(t).trim())})}
-function pick(want,min,maxLen){var out=[],seen={},t=0;while(out.length<want&&t<10){var r=GQ(CUR9,want-out.length+4)||[];t++;if(!r.length)break;r.forEach(function(q){if(out.length>=want||seen[q.q]||bin(q))return;if(maxLen&&String(q.a[0]).length>maxLen)return;seen[q.q]=1;out.push(q)})}return out.length>=min?out:null}
+function pick(want,min,maxLen){var out=[],seen={},t=0;while(out.length<want&&t<10){var r=GQ(CUR9,want-out.length+4)||[];t++;if(!r.length)break;r.forEach(function(q){if(out.length>=want||seen[q.q]||bin(q))return;if(maxLen&&String(q.a[0]).length>maxLen)return;seen[q.q]=1;out.push(q)})}/* пул GX дав замало 3+-варіантних питань – добираємо з питань уроку, щоб гра не завершувалась 0/1 */if(out.length<min){var L=(window.LES&&LES[CUR9])||{};shuffle((L.q||[]).concat(L.big||[])).forEach(function(q){if(out.length>=want||!q||!q.q||!q.a||seen[q.q]||bin(q))return;if(maxLen&&String(q.a[0]).length>maxLen)return;seen[q.q]=1;out.push(q)})}return out.length>=min?out:null}
 function opts(q,n){var w=shuffle(q.a.slice(1)).slice(0,(n||4)-1);return shuffle([{t:q.a[0],ok:true}].concat(w.map(function(t){return {t:t,ok:false}})))}
 function xp(el,q){var qe=q&&(q.e||(window.EXPM&&EXPM[q.q]));if(qe){var d=document.createElement("div");d.className="xpl";d.textContent="💡 "+qe;el.appendChild(d);return 1300+qe.length*40}return 800}
 function qdiv(el,q,pre){var d=document.createElement("div");d.className="q";d.textContent=(pre||"")+q.q;el.appendChild(d);return d}
@@ -8140,7 +8140,7 @@ function pickQs(n){var r=[],seen={},t=0;while(r.length<n&&t<8){var a=GQ(CUR9,n-r
 function opts3(q){var w=shuffle(q.a.slice(1)).slice(0,2),o=[{t:q.a[0],ok:true}];w.forEach(function(t){o.push({t:t,ok:false})});return shuffle(o)}
 function R(g,o){
  var N=o.n,qs=pickQs(N);if(qs.length<4)return fin9(0,1);N=qs.length;
- var i=0,pts=0,S={},mx=o.max(N);if(o.init)o.init(S,N);window.GRUN={N:N,n:o.n,mx:mx};
+ var i=0,pts=0,S={},mx;if(o.init)o.init(S,N);mx=o.max(N,S);window.GRUN={N:N,n:o.n,mx:mx};
  function end(){var fs=o.final?o.final(S,pts):pts;fs=Math.max(0,Math.min(mx,Math.round(fs*10)/10));fin9(fs,mx)}
  function stat(){return (o.stat?o.stat(S,i,N):((i+1)+" / "+N))+" · ✅ "+(Math.round((o.final?o.final(S,pts):pts)*10)/10)}
  function show(){
@@ -8214,8 +8214,8 @@ function mzSVG(S,cur,nxt,mon,ex){var C=56,h="<svg viewBox='-8 -8 296 296' class=
  if(nxt){var ang={"-1,0":-90,"0,1":0,"1,0":90,"0,-1":180}[(nxt[0]-cur[0])+","+(nxt[1]-cur[1])]||0;h+="<g transform='translate("+(nxt[1]*C+C/2)+","+(nxt[0]*C+C/2)+") rotate("+ang+")' opacity='.9'><path d='M-9 -9 l12 9 l-12 9' fill='none' stroke='#ffd23f' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'><animate attributeName='opacity' values='1;.25;1' dur='1s' repeatCount='indefinite'/></path></g>"}
  if(mon)h+="<g transform='translate("+(mon[1]*C+C/2)+","+(mon[0]*C+C/2-2)+")'><g class='mzb'>"+monG()+"</g></g>";
  h+="<g transform='translate("+(cur[1]*C+C/2)+","+(cur[0]*C+C/2-2)+")'><g class='mzh'>"+heroG()+"</g></g></svg>";return h}
-GM.n_maze=function(g){R(g,{n:14,hint:(window.MCX&&MCX.on())?"Правильна відповідь веде тебе на крок до виходу, хибна: зомбі наближається. Дійди до порталу, поки зомбі не наздогнав!":"Правильна відповідь веде тебе на крок до виходу, хибна: монстр наближається. Дійди до порталу, поки монстр не наздогнав!",max:function(){return 7},
- init:function(S){var m=mazeGen();S.W=m.W;S.path=m.path;S.step=0;S.gap=4;S.L=m.path.length-1},final:function(S){return Math.min(S.step,7)},stat:function(S,i,N){return "Крок "+S.step+" / "+S.L+" · монстр за "+S.gap},
+GM.n_maze=function(g){R(g,{n:14,hint:(window.MCX&&MCX.on())?"Правильна відповідь веде тебе на крок до виходу, хибна: зомбі наближається. Дійди до порталу, поки зомбі не наздогнав!":"Правильна відповідь веде тебе на крок до виходу, хибна: монстр наближається. Дійди до порталу, поки монстр не наздогнав!",max:function(N,S){return Math.max(1,Math.min(S.L,N))},
+ init:function(S){var m=mazeGen();S.W=m.W;S.path=m.path;S.step=0;S.gap=4;S.L=m.path.length-1},final:function(S){return S.step},stat:function(S,i,N){return "Крок "+S.step+" / "+S.L+" · монстр за "+S.gap},
  draw:function(q,A){var S=A.S,P=S.path,gp=document.createElement("div");gp.className="gp";var gh="<svg viewBox='-17 -24 34 42' width='30' height='36'>"+monG()+"</svg>";for(var k=0;k<4;k++)gh+="<i class='"+(k<4-S.gap?"f":"")+"'></i>";gh+="<svg viewBox='-17 -24 34 42' width='30' height='36'>"+heroG()+"</svg>";gp.innerHTML=gh;A.el.appendChild(gp);
   var mz=document.createElement("div"),ex=P[P.length-1],cur=P[S.step],nxt=P[S.step+1],mon=P[S.step-S.gap];
   mz.innerHTML="<style>.mzsv{width:min(300px,92%);display:block;margin:8px auto;border-radius:14px;border:3px solid #7cf0ff;box-shadow:0 4px 0 rgba(0,0,0,.3)}.mzh{animation:mzbob 1.1s ease-in-out infinite}.mzb{animation:mzbob .7s ease-in-out infinite reverse}@keyframes mzbob{50%{transform:translateY(-3px)}}</style>"+mzSVG(S,cur,nxt,mon,ex);A.el.appendChild(mz);
@@ -8314,7 +8314,7 @@ GM.n_bowl=function(g){
    setTimeout(function(){idx.forEach(function(ix,n){var p=lane.querySelector(".gb-pin[data-i='"+ix+"']");if(p){p.style.transform="translateY(-"+(10+n*3)+"px) rotate("+(n%2?80:-80)+"deg)";p.classList.add("d")}})},o.ok?650:0);
    S.total+=kn;st.textContent="Кадр "+(A.i+1)+" з "+A.N+" · збито: "+kn+" · разом: "+S.total;
    if(strike)banner(el,MC()?"СТРАЙК! Усі 10 скелетів!":"СТРАЙК! Усі 10 кеглів!",true);else if(!o.ok)banner(el,(MC()?"TNT в ямі. Збито: ":"Куля в жолобі. Збито: ")+kn);
-   A.done(o.ok,kn/10,(o.ok?"Збито "+kn+" з 10.":"Збито "+kn+". Правильно: "+q.a[0]))})}})};
+   A.done(o.ok,o.ok?1:0,(o.ok?"Збито "+kn+" з 10.":"Збито "+kn+". Правильно: "+q.a[0]))})}})};
 reg("n_bowl","Боулінг","🎳");
 
 /* ============ 3. Рогатка ============ */
@@ -19960,7 +19960,7 @@ function hero(s){var S=SK[s]||SK[0],o="<g stroke='"+K+"' stroke-width='3.5' stro
  if(S.x=="shield")o+="<path d='M50 84l18 6v12c0 12-8 18-18 22c-10-4-18-10-18-22v-12z' fill='"+CY+"'/><path d='M42 102l6 6l10-12' fill='none' stroke-width='3'/>";
  return "<defs><linearGradient id='rb8' x1='0' x2='1'><stop offset='0' stop-color='#ff3f8e'/><stop offset='.33' stop-color='#ffd23f'/><stop offset='.66' stop-color='#2fd27a'/><stop offset='1' stop-color='#2fe0ff'/></linearGradient></defs>"+o+"</g>"}
 window.HERO8SK=function(){return hero(cur())};
-var CSS="html body.g8 .x8lv{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 12px;background:#ffd23f;border:3px solid "+K+";box-shadow:4px 4px 0 "+K+";font:900 13px Nunito,system-ui,sans-serif;color:"+K+";cursor:pointer;width:100%;text-align:left}"
+var CSS="html body.g8 .x8lv{display:flex;align-items:center;gap:8px;margin:10px 4px 0;padding:8px 12px;background:#ffd23f;border:3px solid "+K+";box-shadow:4px 4px 0 "+K+";font:900 13px Nunito,system-ui,sans-serif;color:"+K+";cursor:pointer;width:calc(100% - 8px);box-sizing:border-box;text-align:left}"
 +"html body.g8 .x8lv b{flex:1}html body.g8 .x8lv span{background:"+K+";color:#ffd23f;padding:2px 8px;font:900 italic 11px Nunito,system-ui}"
 +".skw h2{font:900 italic 22px Nunito,system-ui,sans-serif!important;color:"+K+"!important;margin:4px 0 6px!important;text-transform:uppercase}"
 +".skw .sktop{display:flex;gap:12px;align-items:center;background:#fff;border:4px solid "+K+";box-shadow:6px 6px 0 "+K+";padding:12px;margin:0 0 14px}"
@@ -20112,7 +20112,7 @@ function card(c){var P=PAL[c],bg={px:["#1b3a8a","#0f1f4f"],cm:["#7a2cff","#ff3f8
  s+="<g"+(c==="cm"?" stroke='#0d0d14' stroke-width='2.5'":"")+"><rect x='"+(tx-58)+"' y='88' width='22' height='18' fill='"+P[2]+"'/><rect x='"+(tx-49)+"' y='88' width='4' height='18' fill='#fff'/><rect x='"+(tx+36)+"' y='84' width='24' height='22' fill='"+P[0]+"'/><rect x='"+(tx+46)+"' y='84' width='4' height='22' fill='"+P[1]+"'/></g>";
  return s+"</svg>"}
 function banner(){if(off())return;var A=document.getElementById("app");if(!A||A.querySelector(".nyb"))return;
- var hub=A.querySelector(":scope>.s7hub"),ct=A.querySelector(":scope>.cs-top"),home=hub||ct||A.querySelector(":scope>.hero.home,:scope>.hbox,:scope>.term,.hstat");if(!home)return;
+ var hub=A.querySelector(":scope>.s7hub"),ct=A.querySelector(":scope>.cs-top"),home=hub||ct||A.querySelector(":scope>.hero.home,:scope>.hbox,:scope>.term,:scope>.hero11,.hstat");if(!home)return;
  var c=cls(),jan=new Date().getMonth()===0,dl=days();
  var t=jan?"З Новим роком!":"Скоро Новий рік!",sub=c==="px"?"Скрафти собі свято – ще один урок ⛏":c==="cm"?"Хаос-боти ліплять сніговиків ☃":c==="sp"?"Станція в гірляндах – полетіли до знань 🚀":c==="ne"?"Біп-буп! Гірлянди заряджено ✨":"Ще один урок – і святковий реліз готовий 🎄";
  var d=document.createElement("div");d.className="nyb ny-"+c;d.style.cssText="--nyb1:"+({px:"#e8213a",cm:"#ff3f8e",ne:"#ff3f8e",sp:"#ff5d8f",df:"#e8213a"})[c]+";--nyb2:"+({px:"#7a0a1a",cm:"#9a0a4a",ne:"#7a0a5a",sp:"#6a1a6a",df:"#6a0a14"})[c];d.innerHTML=card(c)+"<div class='tx'>"+t+"<small>"+sub+"</small></div><div class='ct'><b>"+(jan?"🎉":dl)+"</b><small>"+(jan?"2027":dw(dl)+"<br>до свята")+"</small></div>";

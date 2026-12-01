@@ -2418,7 +2418,7 @@ function ev(q,r){var h=(r[0]+" "+r[1]+" "+r[2]).toLowerCase(),ok=true,groups=[[]
  q.forEach(function(t){var x=t.toLowerCase();if(x=="or"){groups.push([]);return}
   if(x.charAt(0)=="−"||x.charAt(0)=="-"){neg.push(x.slice(1));return}groups[groups.length-1].push(x)});
  function has(x){if(x.indexOf("site:")==0)return r[1].toLowerCase().indexOf(x.slice(5))>=0;
-  if(x.indexOf("filetype:")==0)return r[1].toLowerCase().slice(-(x.length-8))==x.slice(9);
+  if(x.indexOf("filetype:")==0)return r[1].toLowerCase().slice(-(x.length-8))=="."+x.slice(9);
   x=x.replace(/[“”"]/g,"");return h.indexOf(x)>=0}
  var any=false;groups.forEach(function(g){if(!g.length)return;var all=g.every(has);if(all)any=true});
  if(!groups.some(function(g){return g.length}))any=true;
