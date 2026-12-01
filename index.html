@@ -19984,65 +19984,120 @@ if(typeof home8=="function"){var _h=home8;home8=function(){var r=_h.apply(this,a
   try{localStorage.setItem(k2,String(L.n))}catch(e){}}catch(e){}return r}}
 })();
 
-/* ===== Новорічна атмосфера (1 грудня – 14 січня): сніг, гірлянда, привітання. У стилі кожного класу. ===== */
+/* ===== Новорічна атмосфера (1 грудня – 14 січня) у стилі кожного класу:
+   гірлянда-провід з лампами, сніг із сніжинками різної глибини, сніжні шапки на картках,
+   святкова листівка з ялинкою і відліком (тап по ялинці – феєрверк сніжинок). ===== */
 (function(){
-var d=new Date(),m=d.getMonth(),dd=d.getDate();
-if(!((m===11)||(m===0&&dd<=14)))return;
+var d0=new Date(),m0=d0.getMonth(),dd0=d0.getDate();
+if(!((m0===11)||(m0===0&&dd0<=14)))return;
 var OFF="infNYoff";function off(){try{return localStorage.getItem(OFF)==="1"}catch(e){return false}}
 function cls(){var c=String((window.ME&&ME.c)||""),n=parseInt(c,10);return n===5||n===6?"px":n===7?"ne":n===8?"cm":n===9?"sp":"df"}
+var PAL={px:["#e8213a","#ffd23f","#3ab0ff","#5ad13a","#ff8a2a"],cm:["#ff3f8e","#ffd23f","#2fe0ff","#2fd27a","#ff8a2a"],ne:["#ff3f8e","#ffd23f","#2fe0ff","#b48cff","#5ef0b0"],sp:["#ff5d8f","#ffd75e","#5ee7ff","#9b8bff","#5ef0b0"],df:["#ff4d5e","#ffd23f","#4dd2ff","#5ef08a","#ff9a3c"]};
 var CSS=""
-+".ny-g{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:26px;z-index:60;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;overflow:hidden}"
-+".ny-g:before{content:'';position:absolute;left:-5%;right:-5%;top:-14px;height:24px;border-bottom:2px solid #1d3b1d;border-radius:0 0 50% 50%/0 0 100% 100%}"
-+".ny-g i{position:relative;top:6px;width:9px;height:13px;border-radius:50% 50% 45% 45%;animation:nyb 1.6s infinite;box-shadow:0 0 8px currentColor}"
-+".ny-g i:nth-child(4n+1){color:#ff3f5a;background:#ff3f5a}.ny-g i:nth-child(4n+2){color:#ffd23f;background:#ffd23f;animation-delay:.4s}.ny-g i:nth-child(4n+3){color:#2fe0ff;background:#2fe0ff;animation-delay:.8s}.ny-g i:nth-child(4n){color:#2fd27a;background:#2fd27a;animation-delay:1.2s}"
-+"@keyframes nyb{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}"
-/* піксельна (5–6) */
-+".ny-px i{border-radius:0;width:8px;height:10px;box-shadow:none;outline:2px solid #1e1e1e}.ny-px:before{border-radius:0;border-bottom:4px solid #2f6413;top:-10px}"
-/* комікс (8) */
-+".ny-cm i{border:2.5px solid #0d0d14;width:11px;height:15px;box-shadow:2px 2px 0 #0d0d14}.ny-cm:before{border-bottom:3px solid #0d0d14}"
-/* космос (9) / неон (7) */
-+".ny-b.ny-ne{background:linear-gradient(90deg,#ff3f8e,#7a2cff);border-radius:18px}.ny-sp i,.ny-ne i{box-shadow:0 0 12px currentColor,0 0 24px currentColor}"
++".nyg{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:40px;z-index:60;pointer-events:none;overflow:visible}"
++".nyg svg{width:100%;height:40px;overflow:visible;animation:nysw 6s ease-in-out infinite;transform-origin:50% 0}"
++"@keyframes nysw{50%{transform:rotate(.25deg) translateY(1px)}}"
++".nyg .bl{animation:nyb 2.4s ease-in-out infinite}.nyg .bl.b1{animation-delay:.6s}.nyg .bl.b2{animation-delay:1.2s}.nyg .bl.b3{animation-delay:1.8s}"
++"@keyframes nyb{0%,100%{opacity:1}50%{opacity:.45}}"
++".nyg .gl{filter:blur(4px);opacity:.7}"
 +"#nyc{position:fixed;inset:0;z-index:59;pointer-events:none}"
-+".ny-t{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:61;width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:rgba(255,255,255,.85);font-size:20px;line-height:36px;text-align:center;cursor:pointer;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}"
-+".ny-t.o{opacity:.45}"
-+".ny-b{position:relative;margin:0 0 12px;padding:10px 12px 10px 52px;border-radius:14px;background:linear-gradient(90deg,#c8102e,#e8414f);color:#fff;font:800 14px/1.3 system-ui,sans-serif;overflow:hidden}"
-+".ny-b:before{content:'🎄';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:28px}.ny-b small{display:block;font-weight:600;opacity:.9;font-size:12px}"
-+".ny-b:after{content:'';position:absolute;inset:0;background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/14px 14px;opacity:.25;pointer-events:none}"
-+".ny-b.ny-px{border-radius:0;border:4px solid #1e1e1e;box-shadow:inset 3px 3px 0 #ff7a86,inset -3px -3px 0 #7a0a1a;background:#c8102e}"
-+".ny-b.ny-cm{border-radius:0;border:4px solid #0d0d14;box-shadow:5px 5px 0 #0d0d14;font-family:Nunito,system-ui;font-style:italic;font-weight:900;transform:rotate(-.6deg)}"
-+".ny-b.ny-sp{background:linear-gradient(90deg,#3b2a8f,#c8102e);box-shadow:0 0 18px rgba(255,80,120,.35)}";
++".ny-t{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:61;width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#7fd3ff,#1c6fd1);color:#fff;font-size:20px;line-height:38px;text-align:center;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(0,40,120,.35)}"
++".ny-t.o{background:#9aa3b5;opacity:.6}"
+/* листівка */
++".nyb{position:relative;margin:4px 0 14px;height:118px;border-radius:18px;overflow:hidden;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}"
++".nyb svg{position:absolute;inset:0;width:100%;height:100%}"
++".nyb .tx{position:absolute;left:14px;top:12px;right:53%;font:900 18px/1.15 system-ui,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.25)}"
++".nyb .tx small{display:block;margin-top:6px;font:700 12.5px/1.3 system-ui,sans-serif;opacity:.95}"
++".nyb .ct{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:84px;height:84px;display:grid;place-items:center;text-align:center;font:900 30px/1 system-ui;color:#fff;animation:nyball 3s ease-in-out infinite}"
++".nyb .ct small{display:block;font:800 10px/1.1 system-ui;letter-spacing:.04em;margin-top:2px;opacity:.95}"
++"@keyframes nyball{50%{transform:translateY(-50%) rotate(4deg)}}"
++".nyb.ny-px{border-radius:0;border:4px solid #1e1e1e;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}.nyb.ny-px .tx{font-family:'Press Start 2P',system-ui;font-size:13px;line-height:1.5}.nyb.ny-px .tx small{font-family:system-ui;font-size:12px}"
++".nyb.ny-cm{border-radius:0;border:4px solid #0d0d14;box-shadow:6px 6px 0 #0d0d14;transform:rotate(-.6deg)}.nyb.ny-cm .tx{font-family:Nunito,system-ui;font-size:17px;font-style:italic;-webkit-text-stroke:1px #0d0d14;text-shadow:3px 3px 0 #0d0d14}.nyb.ny-cm .tx small{-webkit-text-stroke:0;text-shadow:none;color:#0d0d14;background:#ffd23f;display:inline-block;padding:2px 6px;border:2px solid #0d0d14;font-style:normal}"
++".nyb.ny-ne{box-shadow:0 0 0 2px rgba(255,255,255,.15),0 10px 30px rgba(180,60,255,.35)}.nyb.ny-sp{box-shadow:0 0 24px rgba(120,160,255,.35)}"
++".nyb.ny-df{font-family:ui-monospace,Menlo,monospace}.nyb.ny-df .tx{font-family:ui-monospace,Menlo,monospace;font-size:16px}"
+/* сніжні шапки на картках */
++".nycap{position:relative}.nycap:before{content:'';position:absolute;left:6px;right:6px;top:-7px;height:14px;z-index:3;pointer-events:none;background:#fff;border-radius:10px 10px 50% 50%/10px 10px 100% 100%;box-shadow:0 2px 0 rgba(160,190,230,.6);"
++"-webkit-mask:radial-gradient(circle at 10% 100%,#000 7px,transparent 7.5px) 0 0/26px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% 8px no-repeat;mask:radial-gradient(circle at 10% 100%,#000 7px,transparent 7.5px) 0 0/26px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% 8px no-repeat}"
++"body.g5 .nycap:before{border-radius:0;-webkit-mask:linear-gradient(#000,#000) 0 0/100% 8px no-repeat,linear-gradient(90deg,#000 50%,transparent 50%) 0 0/16px 14px repeat-x;mask:linear-gradient(#000,#000) 0 0/100% 8px no-repeat,linear-gradient(90deg,#000 50%,transparent 50%) 0 0/16px 14px repeat-x;box-shadow:none}"
++"body.g8 .nycap:before{box-shadow:0 0 0 2.5px #0d0d14;border-radius:12px 12px 40% 40%/12px 12px 90% 90%;-webkit-mask:none;mask:none;height:11px;top:-8px}";
 function inj(){if(document.getElementById("nycss"))return;var s=document.createElement("style");s.id="nycss";s.textContent=CSS;document.head.appendChild(s)}
-/* --- сніг --- */
-var cv,cx,fl=[],raf=0,W=0,H=0,DPR=1;
+
+/* ---------- гірлянда: провід із провисами + лампи з цоколями ---------- */
+function garland(){var g=document.querySelector(".nyg");if(off()){if(g)g.remove();return}
+ var c=cls(),W=Math.max(320,innerWidth),key=c+W;if(g&&g.dataset.k===key)return;if(g)g.remove();
+ var P=PAL[c],n=Math.max(8,Math.round(W/44)),sp=W/n,wire=c==="cm"?"#0d0d14":c==="px"?"#2f6413":"#1d3b26",ww=c==="cm"?3:2,path="M0 4",lamps="";
+ for(var i=0;i<n;i++){var x0=i*sp,x1=x0+sp,xm=x0+sp/2;path+=" Q"+xm+" 22 "+x1+" 4";
+  var lx=xm,ly=13+(i%2?2:0),col=P[i%P.length],cl="bl b"+(i%4),rot=(i%2?-8:8);
+  if(c==="px")lamps+="<g transform='translate("+lx+" "+ly+")' class='"+cl+"'><rect x='-3' y='0' width='6' height='4' fill='#555'/><rect x='-5' y='4' width='10' height='12' fill='"+col+"' stroke='#1e1e1e' stroke-width='2'/><rect x='-3' y='6' width='3' height='3' fill='#fff' opacity='.7'/></g>";
+  else{if(c!=="cm")lamps+="<ellipse class='gl "+cl+"' cx='"+lx+"' cy='"+(ly+12)+"' rx='9' ry='11' fill='"+col+"'/>";
+   lamps+="<g transform='translate("+lx+" "+ly+") rotate("+rot+")' class='"+cl+"'><rect x='-3' y='-1' width='6' height='5' rx='1' fill='"+(c==="cm"?"#0d0d14":"#3b4a40")+"'/><path d='M0 3 C7 3 8 14 0 22 C-8 14 -7 3 0 3Z' fill='"+col+"'"+(c==="cm"?" stroke='#0d0d14' stroke-width='2.2'":"")+"/><ellipse cx='-2.5' cy='9' rx='1.6' ry='3.5' fill='#fff' opacity='.75'/></g>"}}
+ g=document.createElement("div");g.className="nyg";g.dataset.k=key;
+ g.innerHTML="<svg viewBox='0 0 "+W+" 40' preserveAspectRatio='none'><path d='"+path+"' fill='none' stroke='"+wire+"' stroke-width='"+ww+"'/>"+lamps+"</svg>";document.body.appendChild(g)}
+
+/* ---------- сніг: 3 шари глибини, великі – справжні сніжинки ---------- */
+var cv,cx,fl=[],raf=0,W=0,H=0,DPR=1,burst=[];
 function inGame(){return !!document.querySelector("#sg,.zb,.tm10,.gnb,canvas:not(#nyc),.ww8,.tt")}
 function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+"px";cv.style.height=H+"px";cx.setTransform(DPR,0,0,DPR,0,0)}
-function seed(){fl=[];var n=Math.round(Math.min(70,W*H/9000));for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6.28})}
-var last=0,gameT=0,hide=false;
+function seed(){fl=[];var n=Math.round(Math.min(80,W*H/8000));for(var i=0;i<n;i++){var z=Math.random();fl.push({x:Math.random()*W,y:Math.random()*H,z:z,r:z<.6?1+z*2:3.5+z*3,s:.25+z*1.1,w:Math.random()*6.28,a:Math.random()*6.28})}}
+function flake(x,y,r,a,col,stroke){cx.save();cx.translate(x,y);cx.rotate(a);cx.strokeStyle=col;cx.lineWidth=Math.max(1,r/3.5);cx.lineCap="round";
+ if(stroke){cx.shadowColor="#0d0d14";cx.shadowOffsetX=1;cx.shadowOffsetY=1}
+ for(var k=0;k<6;k++){cx.rotate(Math.PI/3);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-r);cx.moveTo(0,-r*.55);cx.lineTo(r*.3,-r*.8);cx.moveTo(0,-r*.55);cx.lineTo(-r*.3,-r*.8);cx.stroke()}cx.restore()}
+var last=0,gT=0,hide=false;
 function step(t){raf=requestAnimationFrame(step);if(t-last<33)return;last=t;
- if(t-gameT>1000){gameT=t;hide=inGame()||document.hidden}
- cx.clearRect(0,0,W,H);if(hide)return;var px=cls()==="px";
- cx.fillStyle=cls()==="cm"?"#fff":"rgba(255,255,255,.9)";
- for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.w+=.02;f.x+=Math.sin(f.w)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
-  if(px){var q=Math.round(f.r*1.6);cx.fillRect(Math.round(f.x),Math.round(f.y),q,q)}else{cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}
-  if(cls()==="cm"){cx.strokeStyle="#0d0d14";cx.lineWidth=.8;cx.stroke()}}}
-function startSnow(){if(cv)return;var red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(red)return;
- cv=document.createElement("canvas");cv.id="nyc";document.body.appendChild(cv);cx=cv.getContext("2d");size();seed();addEventListener("resize",function(){size();seed()});raf=requestAnimationFrame(step)}
+ if(t-gT>800){gT=t;hide=inGame()||document.hidden}
+ cx.clearRect(0,0,W,H);if(hide&&!burst.length)return;var c=cls(),px=c==="px",cm=c==="cm";
+ if(!hide)for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.w+=.015+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);f.a+=.01*(f.z+.2);if(f.y>H+8){f.y=-8;f.x=Math.random()*W}
+  cx.globalAlpha=.45+f.z*.55;
+  if(px){var q=Math.max(2,Math.round(f.r*1.3));cx.fillStyle="#fff";cx.fillRect(Math.round(f.x/2)*2,Math.round(f.y/2)*2,q,q)}
+  else if(f.r>3.4)flake(f.x,f.y,f.r,f.a,"#fff",cm);
+  else{cx.fillStyle="#fff";cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();if(cm){cx.strokeStyle="rgba(13,13,20,.6)";cx.lineWidth=.8;cx.stroke()}}}
+ for(var j=burst.length-1;j>=0;j--){var b=burst[j];b.x+=b.vx;b.y+=b.vy;b.vy+=.12;b.vx*=.98;b.t-=1;b.a+=.1;cx.globalAlpha=Math.max(0,b.t/60);
+  if(px){cx.fillStyle=b.c;cx.fillRect(b.x,b.y,5,5)}else flake(b.x,b.y,b.r,b.a,b.c,cm);if(b.t<=0)burst.splice(j,1)}
+ cx.globalAlpha=1}
+function boom(x,y){var P=PAL[cls()];for(var i=0;i<34;i++){var a=Math.random()*6.283,s=2+Math.random()*5;burst.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,t:50+Math.random()*25,r:4+Math.random()*4,a:a,c:i%3?"#fff":P[i%P.length]})}}
+function startSnow(){if(cv)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ cv=document.createElement("canvas");cv.id="nyc";document.body.appendChild(cv);cx=cv.getContext("2d");size();seed();addEventListener("resize",function(){if(cv){size();seed()}garland()});raf=requestAnimationFrame(step)}
 function stopSnow(){if(!cv)return;cancelAnimationFrame(raf);cv.remove();cv=null}
-/* --- гірлянда --- */
-function garland(){var g=document.querySelector(".ny-g");if(off()){if(g)g.remove();return}
- var c=cls();if(g&&g.dataset.c===c)return;if(g)g.remove();g=document.createElement("div");g.className="ny-g ny-"+c;g.dataset.c=c;var n=Math.max(10,Math.round(innerWidth/34));for(var i=0;i<n;i++)g.appendChild(document.createElement("i"));document.body.appendChild(g)}
-/* --- кнопка вимкнення --- */
+
+/* ---------- кнопка ---------- */
 function toggle(){var t=document.querySelector(".ny-t");if(!t){t=document.createElement("button");t.className="ny-t";t.title="Новорічні ефекти";t.textContent="❄";t.onclick=function(){try{localStorage.setItem(OFF,off()?"0":"1")}catch(e){}apply()};document.body.appendChild(t)}t.classList.toggle("o",off())}
-/* --- привітання на головній --- */
+
+/* ---------- листівка ---------- */
 function days(){var n=new Date(),ny=new Date(n.getMonth()===0?n.getFullYear():n.getFullYear()+1,0,1);return Math.ceil((ny-n)/864e5)}
-function banner(){if(off())return;var A=document.getElementById("app");if(!A||A.querySelector(".ny-b"))return;
+function dw(n){return n%10==1&&n%100!=11?"день":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"дні":"днів"}
+function card(c){var P=PAL[c],bg={px:["#1b3a8a","#0f1f4f"],cm:["#7a2cff","#ff3f8e"],ne:["#3a1a8a","#ff3f8e"],sp:["#1a1450","#3b2a8f"],df:["#0b1f14","#0f3a22"]}[c];
+ var s="<svg viewBox='0 0 360 118' preserveAspectRatio='xMaxYMid slice'><defs><linearGradient id='nyg1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='"+bg[0]+"'/><stop offset='1' stop-color='"+bg[1]+"'/></linearGradient>"
+ +"<radialGradient id='nyg2' cx='.35' cy='.3' r='.8'><stop offset='0' stop-color='#fff' stop-opacity='.9'/><stop offset='.25' stop-color='"+P[0]+"'/><stop offset='1' stop-color='"+(c==="cm"?"#b8002f":"#7a0a1a")+"'/></radialGradient></defs>"
+ +"<rect width='360' height='118' fill='url(#nyg1)'/>";
+ if(c==="cm")for(var i=0;i<14;i++){var a=i/14*6.283;s+="<path d='M290 59 L"+(290+400*Math.cos(a)).toFixed(0)+" "+(59+400*Math.sin(a)).toFixed(0)+" L"+(290+400*Math.cos(a+.12)).toFixed(0)+" "+(59+400*Math.sin(a+.12)).toFixed(0)+"Z' fill='#fff' opacity='.12'/>"}
+ for(var k=0;k<22;k++){var x=(k*53)%360,y=(k*37)%110;s+="<circle cx='"+x+"' cy='"+y+"' r='"+(k%3?1:1.8)+"' fill='#fff' opacity='"+(k%2?.5:.85)+"'><animate attributeName='opacity' values='.2;1;.2' dur='"+(2+k%4)+"s' repeatCount='indefinite'/></circle>"}
+ /* сніговий пагорб */
+ s+="<path d='M0 104 Q90 88 180 100 T360 96 V118 H0Z' fill='#fff' opacity='.95'/>";
+ /* ялинка */
+ var tx=208,st=c==="cm"?" stroke='#0d0d14' stroke-width='3' stroke-linejoin='round'":"";
+ if(c==="px")s+="<g><rect x='"+(tx-6)+"' y='92' width='12' height='12' fill='#6b3d17'/><rect x='"+(tx-30)+"' y='72' width='60' height='20' fill='#2f8f2f'/><rect x='"+(tx-22)+"' y='54' width='44' height='20' fill='#3aa83a'/><rect x='"+(tx-14)+"' y='38' width='28' height='18' fill='#4cc24c'/><rect x='"+(tx-6)+"' y='26' width='12' height='12' fill='#ffd23f'/>"
+  +"<rect x='"+(tx-20)+"' y='78' width='6' height='6' fill='"+P[0]+"'/><rect x='"+(tx+10)+"' y='62' width='6' height='6' fill='"+P[2]+"'/><rect x='"+(tx-8)+"' y='44' width='6' height='6' fill='"+P[1]+"'/><rect x='"+(tx+16)+"' y='82' width='6' height='6' fill='"+P[3]+"'/></g>";
+ else s+="<g><rect x='"+(tx-6)+"' y='90' width='12' height='14' fill='#7a4a22'"+st+"/><path d='M"+tx+" 24 L"+(tx+34)+" 92 H"+(tx-34)+"Z' fill='#1f9e4a'"+st+"/><path d='M"+tx+" 24 L"+(tx+26)+" 68 H"+(tx-26)+"Z' fill='#27b85a'"+st+"/><path d='M"+tx+" 24 L"+(tx+17)+" 48 H"+(tx-17)+"Z' fill='#34d06c'"+st+"/>"
+  +"<path d='M"+(tx-26)+" 84 Q"+tx+" 70 "+(tx+28)+" 80' fill='none' stroke='"+P[1]+"' stroke-width='2.5'/><path d='M"+(tx-18)+" 60 Q"+tx+" 50 "+(tx+20)+" 58' fill='none' stroke='"+P[2]+"' stroke-width='2.5'/>"
+  +[[tx-14,76,0],[tx+12,72,2],[tx-6,56,3],[tx+8,40,1],[tx+20,86,4],[tx-22,90,1]].map(function(o){return "<circle cx='"+o[0]+"' cy='"+o[1]+"' r='4' fill='"+P[o[2]]+"'"+(c==="cm"?" stroke='#0d0d14' stroke-width='1.8'":"")+"><animate attributeName='opacity' values='1;.4;1' dur='"+(1.4+o[2]*.3)+"s' repeatCount='indefinite'/></circle>"}).join("")
+  +"<path d='M"+tx+" 12 l4 9 10 1 -8 6 3 10 -9-6 -9 6 3-10 -8-6 10-1z' fill='#ffd23f'"+(c==="cm"?" stroke='#0d0d14' stroke-width='2'":"")+"/></g>";
+ /* подарунки */
+ s+="<g"+(c==="cm"?" stroke='#0d0d14' stroke-width='2.5'":"")+"><rect x='"+(tx-58)+"' y='88' width='22' height='18' fill='"+P[2]+"'/><rect x='"+(tx-49)+"' y='88' width='4' height='18' fill='#fff'/><rect x='"+(tx+36)+"' y='84' width='24' height='22' fill='"+P[0]+"'/><rect x='"+(tx+46)+"' y='84' width='4' height='22' fill='"+P[1]+"'/></g>";
+ /* куля-відлік */
+ s+="<g transform='translate(314 59)'><path d='M0 -54 V-40' stroke='#fff' stroke-width='1.5' opacity='.7'/><rect x='-7' y='-44' width='14' height='8' rx='2' fill='#d9b44a'"+(c==="cm"?" stroke='#0d0d14' stroke-width='2'":"")+"/><circle r='38' fill='url(#nyg2)'"+(c==="cm"?" stroke='#0d0d14' stroke-width='3.5'":"")+"/><path d='M-34 -8 Q0 6 34 -8' fill='none' stroke='#fff' stroke-width='2' opacity='.45'/></g>";
+ return s+"</svg>"}
+function banner(){if(off())return;var A=document.getElementById("app");if(!A||A.querySelector(".nyb"))return;
  var hub=A.querySelector(":scope>.s7hub"),ct=A.querySelector(":scope>.cs-top"),home=hub||ct||A.querySelector(":scope>.hero.home,:scope>.hbox,:scope>.term,.hstat");if(!home)return;
- var dl=days(),t=(new Date().getMonth()===0)?"З Новим роком! 🎉":"До Нового року "+dl+" "+(dl%10==1&&dl%100!=11?"день":(dl%10>=2&&dl%10<=4&&(dl%100<10||dl%100>=20))?"дні":"днів")+"!";
- var c=cls(),sub=c==="px"?"Скрафти собі гарне свято – пройди ще один урок ⛏":c==="cm"?"Хаос-боти пішли ліпити сніговиків. Твій хід, хакере!":c==="sp"?"Станція світиться гірляндами – полетіли до нових знань 🚀":c==="ne"?"Біп-буп! Гірлянди заряджено – новий урок уже чекає ✨":"$ git commit -m \"святковий настрій + ще один урок\" 🎄";
- var first=A.firstElementChild;var d=document.createElement("div");d.className="ny-b ny-"+c;d.innerHTML=t+"<small>"+sub+"</small>";
- if(hub)hub.insertBefore(d,hub.firstChild);else if(ct)ct.parentNode.insertBefore(d,ct.nextSibling);else A.insertBefore(d,first)}
-function apply(){inj();toggle();garland();if(off()){stopSnow();var b=document.querySelector(".ny-b");if(b)b.remove()}else{startSnow();banner()}}
-function boot(){apply();var A=document.getElementById("app");if(A&&window.MutationObserver)new MutationObserver(function(){if(!off()){garland();banner()}}).observe(A,{childList:true})}
+ var c=cls(),jan=new Date().getMonth()===0,dl=days();
+ var t=jan?"З Новим роком!":"Скоро Новий рік!",sub=c==="px"?"Скрафти собі свято – ще один урок ⛏":c==="cm"?"Хаос-боти ліплять сніговиків ☃":c==="sp"?"Станція в гірляндах – полетіли до знань 🚀":c==="ne"?"Біп-буп! Гірлянди заряджено ✨":"$ git commit -m \"свято + урок\"";
+ var d=document.createElement("div");d.className="nyb ny-"+c;d.innerHTML=card(c)+"<div class='tx'>"+t+"<small>"+sub+"</small></div><div class='ct'>"+(jan?"🎉":dl)+"<small>"+(jan?"2027":dw(dl)+"<br>до свята")+"</small></div>";
+ d.onclick=function(e){var r=d.getBoundingClientRect();boom(e.clientX||r.left+r.width*.6,e.clientY||r.top+r.height/2)};
+ if(hub)hub.insertBefore(d,hub.firstChild);else if(ct)ct.parentNode.insertBefore(d,ct.nextSibling);else A.insertBefore(d,A.firstElementChild)}
+/* сніжні шапки на великих картках/плитках */
+function caps(){if(off()){[].forEach.call(document.querySelectorAll(".nycap"),function(e){e.classList.remove("nycap")});return}
+ var A=document.getElementById("app");if(!A)return;[].forEach.call(A.querySelectorAll(":scope>.card,:scope>.mb,.cmi,.hbox,.cs-en,.s7hub>div>.card,.stile,.tcard"),function(e,i){if(i<14&&e.offsetWidth>120)e.classList.add("nycap")})}
+function apply(){inj();toggle();garland();if(off()){stopSnow();var b=document.querySelector(".nyb");if(b)b.remove();caps()}else{startSnow();banner();caps()}}
+function boot(){apply();var A=document.getElementById("app");if(A&&window.MutationObserver){var tm=0;new MutationObserver(function(){if(off())return;clearTimeout(tm);tm=setTimeout(function(){garland();banner();caps()},60)}).observe(A,{childList:true,subtree:false})}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else setTimeout(boot,0);
 })();
 
