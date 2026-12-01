@@ -19954,7 +19954,7 @@ function hero(s){var S=SK[s]||SK[0],o="<g stroke='"+K+"' stroke-width='3.5' stro
  else o+="<path d='M33 42L45 46V38Z' fill='"+S.e+"' stroke='none'/><path d='M67 42L55 46V38Z' fill='"+S.e+"' stroke='none'/>";
  o+="<path d='M8 40Q8 -2 50 -2Q92 -2 92 40' fill='none' stroke='"+S.r+"' stroke-width='7'/><rect x='2' y='34' width='12' height='22' rx='6' fill='"+S.p+"'/><rect x='86' y='34' width='12' height='22' rx='6' fill='"+S.p+"'/>";
  if(S.x=="cap")o+="<path d='M18 8Q50 -14 82 8L82 14H18Z' fill='"+S.b+"'/><path d='M80 12H108L104 18H80Z' fill='"+S.h+"'/>";
- var _d=new Date();if((_d.getMonth()===11||(_d.getMonth()===0&&_d.getDate()<=14))&&S.x!="crown"&&S.x!="cap")o+="<path d='M14 6Q46 -30 86 6Z' fill='#e8213a'/><path d='M80 2Q104 -14 112 12' fill='none' stroke='#e8213a' stroke-width='9'/><circle cx='112' cy='14' r='8' fill='#fff'/><rect x='10' y='0' width='80' height='10' rx='5' fill='#fff'/>";
+ 
  if(S.x=="crown")o+="<path d='M22 2L30 -22L42 -6L50 -26L58 -6L70 -22L78 2Z' fill='"+YL+"'/><circle cx='50' cy='-12' r='4' fill='"+MG+"'/>";
  if(S.x=="bug")o+="<g transform='translate(70 92)'><ellipse rx='9' ry='11' fill='"+YL+"'/><path d='M-9 -4H-15M9 -4H15M-9 4H-15M9 4H15M-4 -10L-7 -16M4 -10L7 -16' fill='none' stroke-width='2.5'/></g>";
  if(S.x=="shield")o+="<path d='M50 84l18 6v12c0 12-8 18-18 22c-10-4-18-10-18-22v-12z' fill='"+CY+"'/><path d='M42 102l6 6l10-12' fill='none' stroke-width='3'/>";
@@ -20145,8 +20145,8 @@ function gift(k){var o=gL();if(o[k]!=null)return;var idx=(+k)%STK.length;o[k]=id
   setTimeout(function(){d.classList.add("op");var r=d.querySelector(".nybox").getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2)},900)})()}
 function coll(){var c=gCnt();ov("<div class='nyhd'>Новорічна колекція</div><div class='nysub'>По одному подарунку за кожен урок. Зібрано: "+gN()+"</div><div class='nygr'>"+STK.map(function(s,i){return "<div class='nycl"+(c[i]?"":" no")+"'><b>"+(c[i]?sv(i):"?")+"</b><small>"+(c[i]?s[1]+(c[i]>1?" ×"+c[i]:""):"ще не відкрито")+"</small></div>"}).join("")+"</div><div class='nybt'><button class='nyx'>Закрити</button></div>")}
 function hookGift(){if(window._nyES||typeof window.endScr!="function")return;window._nyES=1;var _e=window.endScr;window.endScr=function(a,b){var r=_e.apply(this,arguments);try{var k=window.CUR9;if(!off()&&k>0&&b>0&&a/b>=.5)gift(k)}catch(x){}return r}}
-function apply(){inj();toggle();garland();hats();hookGift();if(off()){stopSnow();var b=document.querySelector(".nyb");if(b)b.remove();caps()}else{startSnow();banner();caps()}}
-function boot(){apply();var A=document.getElementById("app");if(A&&window.MutationObserver){var tm=0;new MutationObserver(function(){if(off())return;clearTimeout(tm);tm=setTimeout(function(){garland();banner();caps();hats()},60)}).observe(A,{childList:true,subtree:false})}}
+function apply(){inj();toggle();garland();hookGift();if(off()){stopSnow();var b=document.querySelector(".nyb");if(b)b.remove();caps()}else{startSnow();banner();caps()}}
+function boot(){apply();var A=document.getElementById("app");if(A&&window.MutationObserver){var tm=0;new MutationObserver(function(){if(off())return;clearTimeout(tm);tm=setTimeout(function(){garland();banner();caps()},60)}).observe(A,{childList:true,subtree:false})}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else setTimeout(boot,0);
 })();
 
