@@ -17295,7 +17295,7 @@ function run(code,inp,cb){if(!W)mkW();if(!W)return cb({ok:0,out:"",fail:"Інт�
 function norm(s){return String(s).replace(/\r/g,"").split("\n").map(function(l){return l.replace(/\s+$/,"")}).join("\n").replace(/\n+$/,"")}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
-GM.term=function(g){var T=TERM10[g.k||CUR9];if(!T)return fin9(0,1);var ts=T.tasks,N=ts.length,i=0,sc=0,st=[],codes=ts.map(function(t){return t.code});if(!W)mkW();
+var OLDTERM=window.GM&&GM.term;GM.termout=OLDTERM;GM.term=function(g){var T=TERM10[g.k||CUR9];if(!T||(g.items&&OLDTERM)){if(OLDTERM)return OLDTERM(g);return fin9(0,1)}var ts=T.tasks,N=ts.length,i=0,sc=0,st=[],codes=ts.map(function(t){return t.code});if(!W)mkW();
  function show(){var t=ts[i],fails=0,solved=st[i]==="c";
   fr9(g.title||T.title,"Пиши справжній код Python і тисни «Запуск». Перевірка проганяє програму на тестах. Код можна правити скільки завгодно.",css+
   "<div class='tm10'><div class='tdots'>"+ts.map(function(_,j){return "<i class='"+(st[j]||"")+(j==i?" a":"")+"'></i>"}).join("")+"</div>"+
