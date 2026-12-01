@@ -15903,7 +15903,7 @@ GM.rc=function(g){inj();var D=g.items,Q=D.q,S=null,raf=0,QP=[],qi=0;
   render();hud();
   if(R.done!=null){end();return}
   raf=requestAnimationFrame(loop)}
- function end(){S.over=true;render();var R=S.R,rk=rank(R),sc=rate(rk);
+ function end(){S.over=true;render();var R=S.R,rk=rank(R),sc=(S.tot&&S.ok>=S.tot)?6:rate(rk);
   var q=document.getElementById("rcQ");q.innerHTML='<div class="sbRep '+(rk<=1?"g":"b")+'" style="margin:0"><h4>'+(rk==1?"Перше місце":rk<=3?"Подіум: "+rk+" місце":"Фініш: "+rk+" місце")+'</h4><p>Правильних відповідей: '+S.ok+' з '+S.tot+'. Місце на фініші: '+rk+' з 5.</p><button class="sbBtn n" id="rcFn">Підсумок місії</button></div>';
   document.getElementById("rcFn").onclick=function(){fin9(sc,6)};msg("")}
  function proj(d,l,px){var s=KK/(d+KK),y=HZ+(H-HZ)*s*1.0,rw=W*.5*s,cx=W/2+curve(S.R.z+d)*(1-s)*0+(1-s)*0,x=cx+(l-1)*rw*.62;return {x:x,y:y,s:s,rw:rw}}
@@ -16081,7 +16081,7 @@ GM.fhunt=function(g){inj();var P=g.posts,i=0,trust=40,verd=0,fFound=0,fTot=0,clu
   function pub(){if(busy)return;busy=true;var good=0,li="";D.forEach(function(s,k){var j=pick[k];[].forEach.call(root.querySelectorAll(".fko[data-s='"+k+"']"),function(x){var jj=+x.dataset.j;x.classList.remove("s");if(jj==0)x.classList.add("ok");else if(jj==j)x.classList.add("bad")});if(j==0)good++;else li+="<li>"+esc(s.o[j][1])+"</li>"});
    sc3=good>=D.length?1:0;tr(good*10-(D.length-good)*8);if(good==D.length)tr(100);
    var m=document.getElementById("fkm");m.className="fkm "+(good==D.length?"green":"red");m.style.display="";m.innerHTML=(good==D.length?"<b>Трибуни заспокоїлись.</b> Спокійний факт, перевірене джерело й корисна порада працюють краще за крик.":"<b>Пост можна покращити.</b><ul>"+li+"</ul>");
-   var s1=Math.round(3*(.5*verd/P.length+.5*(fTot?fFound/fTot:1)));nxt9("Результат",function(){fin9(Math.min(6,s1+sc2+sc3),6)})}}
+   var s1=(verd==P.length&&(!fTot||fFound/fTot>=.7))?3:Math.round(3*(.5*verd/P.length+.5*(fTot?fFound/fTot:1)));nxt9("Результат",function(){fin9(Math.min(6,s1+sc2+sc3),6)})}}
  intro()};
 var FK702={type:"fhunt",title:"Мисливці на фейки",
 posts:[
@@ -17114,7 +17114,7 @@ GM.al_ord=function(g){var rs=shuffle(AOd.slice()).slice(0,4),i=0,sc=0,N=rs.lengt
    if(!got.length)G.innerHTML="<div class='alp' style='min-height:0'><span style='background:none;color:#5a5a5a;border:0'>Порожньо</span></div>";
    pool.forEach(function(s){var b=document.createElement("button");b.className="blk alt2";b.textContent=s;b.onclick=function(){if(dn)return;pool.splice(pool.indexOf(s),1);got.push(s);rend()};P.appendChild(b)});
    if(!pool.length){var b=document.createElement("button");b.className="pri";b.textContent="Перевірити";b.onclick=check;C.appendChild(b)}}
-  function check(){dn=true;var ok=got.every(function(s,k){return s===t[1][k]});if(ok)sc++;try{GX.snd(ok?"ok":"bad")}catch(e){}
+  function check(){dn=true;var ALT={"Піти до школи":[["Прокинутися","Зібрати рюкзак","Умитися й поснідати","Вийти з дому"]],"Перейти дорогу":[["Підійти до переходу","Подивитися ліворуч і праворуч","Дочекатися зеленого сигналу","Перейти дорогу"]]};var ok=[t[1]].concat(ALT[t[0]]||[]).some(function(ord){return got.every(function(s,k){return s===ord[k]})});if(ok)sc++;try{GX.snd(ok?"ok":"bad")}catch(e){}
    var G=document.getElementById("algt");G.innerHTML="";t[1].forEach(function(s,k){var b=document.createElement("button");b.className="blk "+(got[k]===s?"ok":"bad");b.textContent=(k+1)+". "+s;G.appendChild(b)});
    document.getElementById("alck").innerHTML="<div class='alm2'>"+(ok?"Алгоритм правильний: кожен крок на своєму місці.":"Є помилка в порядку. Зелені кроки стоять правильно, червоні – ні; вище показано правильний алгоритм.")+"</div>";gs9("Завдання "+(i+1)+" / "+N+" · ✅ "+sc);
    nxt9(i<N-1?"Далі →":"Результат",function(){i++;if(i<N)show();else done(sc,N)})}
