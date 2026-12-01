@@ -17352,6 +17352,9 @@ var s=document.createElement("style");s.textContent=c;(document.head||document.d
  apply();setTimeout(apply,0);
  if(typeof lessonPct==="function"){var _lp=lessonPct;lessonPct=function(k){try{if(PR[k]){var L=LES[k],o=((window.B||{}).sc||{})[k]||{},i=(L.g||[]).findIndex(function(g){return g.type==="term"});if(i>=0)return o["g"+i]||0}}catch(e){}return _lp.apply(this,arguments)}}
 })();
+/* стара гра «введи вивід» – перейменування, щоб не плутати з Терміналом-кодом */
+(function(){function ren(){try{Object.keys(LES).forEach(function(k){var L=LES[k],T=(window.TERM10||{})[k];if(!L||!L.g)return;L.g.forEach(function(g){if(g.type!=="term"||g._rn)return;var t=String(g.title||"");if(T&&t.indexOf(String(T.title).replace(/^Термінал:\s*/,""))>=0)return;if(/^Термінал:\s*/.test(t)){g.title="Що виведе код? "+t.replace(/^Термінал:\s*/,"");g._rn=1}})})}catch(e){}}
+ ren();setTimeout(ren,0);try{if(window.GI&&GI.term)GI.term=["⌨️","Що виведе код?"]}catch(e){}})();
 
 /* Налаштування на стартовій: завантажити всі уроки в кеш (для спільних планшетів) */
 (function(){
