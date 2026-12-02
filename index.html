@@ -606,7 +606,7 @@ function who(){document.body.className="";var cs=Object.keys(CK);
  function er(m){document.getElementById("er").textContent=m}
  document.getElementById("go").onclick=function(){var n=document.getElementById("nm").value.trim(),c=document.getElementById("cl").value,k=document.getElementById("ky").value;
   if(n.length<3){er("Напиши прізвище та ім’я");return}
-  if(hh(k)!==CK[c]&&hh(k)!=="1x14id"){er("Невірний код класу. Запитай у вчителя");return}
+  if(hh(k)!==CK[c]&&hh(k)!=="1x14id"&&hh(k)!=="1lg9jrr"){er("Невірний код класу. Запитай у вчителя");return}
   var pn=document.getElementById("pn").value.trim(),tch=hh(k)!==CK[c];
   if(!tch&&!/^\d{4}$/.test(pn)){er("PIN – це 4 цифри");return}
   n=n.replace(/\s+/g," ");ME={n:n,c:c};if(tch)ME.t=1;else ME.p=hh(pn+"|"+c);
@@ -20035,6 +20035,7 @@ var CSS=""
 +".nyb .tx small{display:block;margin-top:6px;font:700 12.5px/1.3 system-ui,sans-serif;opacity:.95}"
 +".nyb .ct{position:absolute;right:12px;top:50%;margin-top:-41px;width:82px;height:82px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 32% 28%,#fff 0,#ff9aa8 9%,var(--nyb1,#e8213a) 32%,var(--nyb2,#7a0a1a) 100%);box-shadow:inset -6px -8px 14px rgba(0,0,0,.28),0 6px 14px rgba(0,0,0,.3);animation:nyball 3s ease-in-out infinite;transform-origin:50% -20px}"
 +".nyb .ct:before{content:'';position:absolute;top:-9px;left:50%;margin-left:-8px;width:16px;height:9px;border-radius:3px 3px 1px 1px;background:linear-gradient(#f3d77a,#b98d2a)}"
++".nyb .ct:after{content:'';position:absolute;left:50%;top:-26px;height:17px;width:2px;margin-left:-1px;background:rgba(255,255,255,.85)}.nyb.ny-cm .ct:after{background:#0d0d14;width:3px;margin-left:-1.5px}.nyb.ny-px .ct:after{background:#1e1e1e;width:4px;margin-left:-2px;top:-29px;height:20px}.nyb .ct{transform-origin:50% -26px!important}"
 +".nyb .ct b{font:900 30px/1 system-ui,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.25);font-variant-numeric:tabular-nums}"
 +".nyb .ct small{display:block;font:800 9.5px/1.15 system-ui,sans-serif;margin-top:3px;text-shadow:0 1px 0 rgba(0,0,0,.3)}"
 +".nyb.ny-px .ct{border-radius:0;background:var(--nyb1,#e8213a);box-shadow:inset 4px 4px 0 rgba(255,255,255,.35),inset -4px -4px 0 rgba(0,0,0,.3);border:3px solid #1e1e1e}.nyb.ny-px .ct b{font-family:'Press Start 2P',system-ui;font-size:20px}"
@@ -20112,7 +20113,7 @@ function card(c){var P=PAL[c],bg={px:["#1b3a8a","#0f1f4f"],cm:["#7a2cff","#ff3f8
  /* подарунки */
  s+="<g"+(c==="cm"?" stroke='#0d0d14' stroke-width='2.5'":"")+"><rect x='"+(tx-58)+"' y='88' width='22' height='18' fill='"+P[2]+"'/><rect x='"+(tx-49)+"' y='88' width='4' height='18' fill='#fff'/><rect x='"+(tx+36)+"' y='84' width='24' height='22' fill='"+P[0]+"'/><rect x='"+(tx+46)+"' y='84' width='4' height='22' fill='"+P[1]+"'/></g>";
  return s+"</svg>"}
-function banner(){if(off())return;var A=document.getElementById("app");if(!A||A.querySelector(".nyb"))return;
+function banner(){if(off()||!window.ME)return;var A=document.getElementById("app");if(!A||A.querySelector(".nyb"))return;
  var hub=A.querySelector(":scope>.s7hub"),ct=A.querySelector(":scope>.cs-top"),home=hub||ct||A.querySelector(":scope>.hero.home,:scope>.hbox,:scope>.term,:scope>.hero11,.hstat");if(!home)return;
  var c=cls(),jan=new Date().getMonth()===0,dl=days();
  var t=jan?"З Новим роком!":"Скоро Новий рік!",sub=c==="px"?"Скрафти собі свято – ще один урок ⛏":c==="cm"?"Хаос-боти в снігу ☃":c==="sp"?"Станція в гірляндах – полетіли до знань 🚀":c==="ne"?"Біп-буп! Гірлянди заряджено ✨":"Ще один урок – і святковий реліз готовий 🎄";
