@@ -15943,7 +15943,7 @@ try{var L=LES[19];if(L&&L.g){L.g.pop();L.g.push({type:"rc",title:"Космічн
 /* Розстановка складних ігор по всіх уроках 9 класу: ротація sab → qr → cl → wr → rc (без повторів поруч). Контент уроків без власного наповнення збирається з пулу питань уроку. */
 (function(){
 var X=window.SB9;if(!X)return;var esc=X.esc,shf=X.shf;
-var ROT=["sab","qr","cl","wr","rc","gb","geo8"],TT={geo8:"Геометрі-ритм",sab:"Саботажник",qr:"Втеча з модуля",cl:"Колонія",wr:"Проводка",rc:"Космічні перегони",gb:"Гравітаційний більярд"};
+var ROT=["sab","qr","cl","wr","rc","gb","geo8","sling9"],TT={geo8:"Геометрі-ритм",sling9:"Глюк-рогатка",sab:"Саботажник",qr:"Втеча з модуля",cl:"Колонія",wr:"Проводка",rc:"Космічні перегони",gb:"Гравітаційний більярд"};
 var HAND={14:1,15:1,16:1,17:1,18:1,19:1};
 function norm(k){var seen={},o=[];function add(x){if(!x||!x.q||!x.a||x.a.length<2)return;var q=String(x.q).replace(/^Правда чи хибно\?\s*/,""),tf=/^Правда чи хибно/.test(x.q);if(seen[q])return;seen[q]=1;o.push({q:q,a:x.a.slice(),e:x.e||"",tf:tf})}
  try{(GX.poolAll(k)||[]).forEach(add)}catch(e){}try{(LES[k].q||[]).forEach(add)}catch(e){}return o}
@@ -15977,7 +15977,8 @@ function mkWr(P){var pr=P.filter(function(x){return !x.tf&&x.q.length<=64&&x.a[0
  return {name:"Проводка станції",energy:5,panels:pn}}
 var MK={sab:mkSab,qr:mkQr,cl:mkCl,wr:mkWr,rc:mkRc,gb:mkRc};window.DIST9MK={norm:norm,sab:mkSab,qr:mkQr,cl:mkCl,wr:mkWr,rc:mkRc};
 var done=[];
-for(var k=1;k<=52;k++){if(HAND[k])continue;var L=LES[k];if(!L||!L.g)continue;var ty=ROT[(((k-15)%7)+7)%7],P=norm(k),it;
+for(var k=1;k<=52;k++){if(HAND[k])continue;var L=LES[k];if(!L||!L.g)continue;var ty=ROT[(((k-15)%8)+8)%8],P=norm(k),it;
+ if(ty=="sling9"){var ix1=-1;for(var i1=L.g.length-1;i1>=0;i1--){if(/^(s_|n_)/.test(L.g[i1].type)){ix1=i1;break}}if(ix1<0)ix1=L.g.length-1;L.g.splice(ix1,1);L.g.push({type:"sling9",title:"Глюк-рогатка"});done.push(k+":sling9");continue}
  if(ty=="geo8"){var R=P.filter(function(x){return !x.tf&&x.a.length>=2}).map(function(x){return {q:x.q,o:x.a.slice(),a:0,w:x.e||""}});if(R.length<3){ty="rc"}else{var ix0=-1;for(var i0=L.g.length-1;i0>=0;i0--){if(/^(s_|n_)/.test(L.g[i0].type)){ix0=i0;break}}if(ix0<0)ix0=L.g.length-1;L.g.splice(ix0,1);L.g.push({type:"geo8",title:"Геометрі-ритм",rounds:R,v:k});done.push(k+":geo8");continue}}
  try{it=(k==1&&ty=="qr"&&window.CP9&&CP9.qr)?CP9.qr:MK[ty](P,k)}catch(e){continue}
  var ix=-1;for(var i=L.g.length-1;i>=0;i--){if(/^(s_|n_)/.test(L.g[i].type)){ix=i;break}}if(ix<0)ix=L.g.length-1;
@@ -19546,6 +19547,171 @@ GM.meme8=function(g){css();var go=g&&g.__go;if(go)delete g.__go;
   window.scrollTo(0,0);$("m8fin").onclick=function(){this.disabled=true;fin9(st.sc,N)}}
  drawBase();round()};
 window.MEME8=M;try{if(typeof GI!="undefined")GI.meme8=["🧲","Вкради мемчика"]}catch(e){}
+})();
+
+/* ===== 9 клас · складна гра «Глюк-рогатка» (механіка «запусти й завали вежу») =====
+   Правильна відповідь заряджає катапульту роботом-екіпажником; натягни й запусти, щоб розвалити вежі
+   з глюк-ботами. Помилка – заряд згорає. Бал = правильні відповіді / питання (влучність дає лише зірки). */
+(function(){if(!window.GM)return;
+var K="#1b1533",P={p:"#ff5d8f",y:"#ffd75e",c:"#5ee7ff",v:"#9b8bff",g:"#5ef0b0"};
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var CSS=""
++".sl9{user-select:none;-webkit-user-select:none}"
++"html body #app .sl9 .zbIn{background:linear-gradient(160deg,#3b2a8f,#241a63)!important;color:#fff!important;border:4px solid "+K+"!important;border-radius:22px!important;box-shadow:0 6px 0 "+K+"!important;padding:16px!important}"
++"html body #app .sl9 .zbIn h3{margin:0 0 8px!important;font:900 italic 23px system-ui!important;color:#fff!important;text-transform:uppercase;background:none!important;border:0!important}"
++"html body #app .sl9 .zbIn p{font:600 15px/1.45 system-ui!important;color:#fff!important;margin:0 0 10px!important}"
++"html body #app .sl9 .zbRu{display:flex!important;gap:10px;align-items:flex-start;background:rgba(10,6,30,.35)!important;border:0!important;border-radius:16px!important;padding:10px 12px!important;margin:8px 0!important;color:#fff!important;font:600 14px/1.4 system-ui!important}"
++"html body #app .sl9 .zbRu i{flex:0 0 34px;height:34px;border-radius:11px;background:#5b46d6;border:3px solid "+K+";display:grid;place-items:center;font:900 17px system-ui;font-style:normal;color:#fff;box-shadow:0 3px 0 "+K+"}"
++"html body #app .sl9 .zbRu span,html body #app .sl9 .zbRu span *{color:#fff!important}html body #app .sl9 .zbRu b{color:#ffd75e!important}"
++"html body #app .sl9 .zbGo{display:block;width:100%!important;margin:12px 0 0!important;padding:15px!important;border:4px solid "+K+"!important;border-radius:18px!important;box-shadow:0 6px 0 "+K+"!important;background:#ffd75e!important;color:"+K+"!important;font:900 italic 19px system-ui!important;cursor:pointer;text-transform:uppercase}"
++".sl9 .slSt{position:relative;border:4px solid "+K+";border-radius:18px;overflow:hidden;box-shadow:0 6px 0 "+K+";background:#120c3a;touch-action:none}"
++".sl9 canvas{display:block;width:100%;height:auto}"
++".sl9 .slHud{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}"
++".sl9 .slHud span{background:#fff;color:"+K+";border:3px solid "+K+";border-radius:999px;padding:2px 10px;font:900 12.5px system-ui,sans-serif;box-shadow:0 3px 0 "+K+"}"
++".sl9 .slHud .am{background:"+P.y+"}"
++".sl9 .slTip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;background:"+K+";color:#fff;border-radius:999px;padding:5px 12px;font:800 12px system-ui;opacity:0;transition:opacity .25s;pointer-events:none}.sl9 .slTip.on{opacity:.92}"
++"html body #app .sl9 .slQ{margin:12px 0 0;background:#fff;color:"+K+";border:4px solid "+K+";border-radius:18px;box-shadow:0 6px 0 "+K+";padding:12px}"
++"html body #app .sl9 .slQ .hd{display:inline-block;background:"+P.v+";color:#fff;border-radius:999px;padding:2px 10px;font:900 11px system-ui;margin-bottom:6px}"
++"html body #app .sl9 .slQ h4{margin:2px 0 10px;font:800 16px/1.35 system-ui,sans-serif;color:"+K+"}"
++"html body #app .sl9 .slO{display:grid;grid-template-columns:1fr 1fr;gap:9px}html body #app .sl9 .slO.one{grid-template-columns:1fr}"
++"html body #app .sl9 .slO button{margin:0!important;padding:11px 10px!important;min-height:50px!important;border:3px solid "+K+"!important;border-radius:14px!important;box-shadow:0 4px 0 "+K+"!important;font:800 14.5px/1.25 system-ui,sans-serif!important;color:"+K+"!important;text-align:left!important;cursor:pointer;overflow-wrap:anywhere}"
++"html body #app .sl9 .slO button:nth-child(1){background:#fff1b8!important}html body #app .sl9 .slO button:nth-child(2){background:#d4f7ff!important}html body #app .sl9 .slO button:nth-child(3){background:#ffd9e4!important}html body #app .sl9 .slO button:nth-child(4){background:#d6fbe9!important}"
++"html body #app .sl9 .slO button:active{transform:translateY(3px);box-shadow:0 1px 0 "+K+"!important}"
++"html body #app .sl9 .slO button.ok{background:"+P.g+"!important}html body #app .sl9 .slO button.no{background:"+P.p+"!important;color:#fff!important}"
++"html body #app .sl9 .slEx{margin:10px 0 0;background:#fff6cf;border:3px solid "+K+";border-radius:14px;padding:8px 10px;font:700 13.5px/1.4 system-ui;color:"+K+"}html body #app .sl9 .slEx b{display:block;font:900 11px system-ui;text-transform:uppercase;color:#d23a6c;margin-bottom:2px}"
++"html body #app .sl9 .slBt{display:block;width:100%!important;margin:10px 0 0!important;padding:13px!important;border:4px solid "+K+"!important;border-radius:16px!important;box-shadow:0 5px 0 "+K+"!important;background:"+P.y+"!important;color:"+K+"!important;font:900 17px system-ui!important;cursor:pointer}"
++"html body #app .sl9 .slBt.alt{background:#fff!important}"
++"html body #app .sl9 .slEnd{background:#fff;color:"+K+";border:4px solid "+K+";border-radius:20px;box-shadow:0 6px 0 "+K+";padding:16px;text-align:center}"
++"html body #app .sl9 .slEnd h3{margin:0 0 6px;font:900 22px system-ui;color:"+K+"}html body #app .sl9 .slEnd p{margin:4px 0;font:700 14px system-ui;color:"+K+"}"
++"html body #app .sl9 .slStars{font-size:34px;letter-spacing:4px;margin:6px 0}"
++"html body #app .sl9 .slRv{text-align:left;margin-top:10px}html body #app .sl9 .slRv div{border:3px solid "+K+";border-radius:12px;padding:7px 10px;margin-top:6px;font:700 13px/1.35 system-ui;color:"+K+";background:#f4f2fb}html body #app .sl9 .slRv b{color:#1f8a5c}";
+var inj=0;function css(){if(inj)return;inj=1;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
+/* ---------- рівні (без рандому): вежі з блоків і глюк-боти ---------- */
+/* блок: [x(лівий край від правої зони),висота над землею (низ), ширина, висота, матеріал 0=скло 1=метал 2=камінь] ; глюк: [x центр, низ] */
+var LV=[
+ {b:[[0,0,14,70,1],[50,0,14,70,1],[-6,70,76,14,0],[18,84,28,40,0]],g:[[32,0],[32,124]]},
+ {b:[[0,0,60,14,2],[4,14,14,56,0],[42,14,14,56,0],[0,70,60,14,1],[70,0,14,90,1],[96,0,14,90,1],[66,90,48,14,0]],g:[[30,14],[30,84],[90,104]]},
+ {b:[[0,0,14,46,0],[38,0,14,46,0],[-4,46,60,12,1],[8,58,14,46,0],[30,58,14,46,0],[2,104,48,12,1],[80,0,40,40,2],[86,40,28,28,0]],g:[[26,0],[26,116],[100,68]]}];
+var MAT=[{c:P.c,hp:60,m:.7,n:"скло"},{c:P.v,hp:130,m:1.2,n:"метал"},{c:P.y,hp:220,m:1.8,n:"камінь"}];
+GM.sling9=function(g){css();var go=g&&g.__go;if(go)delete g.__go;
+ if(!go){fr9(g.title||"Глюк-рогатка","","<div class='zb sl9'><div class='zbIn'><h3>Глюк-рогатка</h3><p>На астероїд біля станції висадились глюк-боти й звели собі вежі з уламків. Зарядимо катапульту роботами-екіпажниками й рознесемо їхні бази!</p>"
+  +"<div class='zbRu'><i>1</i><span><b>🧠 Відповідь = заряд.</b> Правильна відповідь заряджає катапульту, помилка – заряд згорає.</span></div>"
+  +"<div class='zbRu'><i>2</i><span><b>🎯 Натягни й відпусти.</b> Тягни назад від катапульти – пунктир покаже політ. Скло тріскає легко, камінь – найміцніший.</span></div>"
+  +"<div class='zbRu'><i>3</i><span><b>⭐ Бал – за відповіді.</b> Влучність і зруйновані вежі дають лише зірки, тож хибити не страшно.</span></div>"
+  +"<button class='zbGo' id='slGo'>До катапульти ▶</button></div></div>");try{gs9("Складна гра")}catch(e){}
+  document.getElementById("slGo").onclick=function(){g.__go=1;GM.sling9(g)};return}
+ var L=LES[CUR9]||{},seen={},Q=[];(L.q||[]).concat(L.big||[]).forEach(function(q){if(q&&q.q&&q.a&&q.a.length>=2&&!seen[q.q]){seen[q.q]=1;Q.push(q)}});
+ if(Q.length<4){try{GX.poolAll(CUR9).forEach(function(q){if(q&&q.q&&q.a&&q.a.length>=2&&!seen[q.q]){seen[q.q]=1;Q.push(q)}})}catch(e){}}
+ Q=sh(Q);var N=Math.min(8,Q.length);if(!N){fin9(0,1);return}Q=Q.slice(0,N);
+ fr9(g.title||"Глюк-рогатка","","<div class='sl9'><div class='slSt' id='slSt'><canvas id='slC'></canvas><div class='slHud'><span id='slH1'>Хвиля 1</span><span class='am' id='slH2'>Заряди: 0</span></div><div class='slTip' id='slTip'>Тягни назад і відпускай ↙</div></div><div id='slQ'></div></div>");
+ var $=function(i){return document.getElementById(i)},cv=$("slC"),cx=cv.getContext("2d"),W=360,H=270,GY=232,DPR=Math.min(2,window.devicePixelRatio||1);
+ cv.width=W*DPR;cv.height=H*DPR;
+ var st={i:0,sc:0,ammo:0,wave:0,kills:0,shots:0,log:[]},B=[],G=[],PR=null,FX=[],aim=null,state="q",settleT=0,raf=0,last=0,LX=62,LY=GY-46,stars=[];
+ for(var s=0;s<60;s++)stars.push([Math.random()*W,Math.random()*(GY-40),Math.random()*1.6+.6,Math.random()*6]);
+ function build(n){var lv=LV[n%LV.length],SC=1.3,ox=W-172;B=lv.b.map(function(b){var m=MAT[b[4]];b=[b[0]*SC,b[1]*SC,b[2]*SC,b[3]*SC,b[4]];return {x:ox+b[0],y:GY-b[1]-b[3],w:b[2],h:b[3],vx:0,vy:0,a:0,va:0,mat:b[4],hp:m.hp,m:m.m*b[2]*b[3]/400}});
+  G=lv.g.map(function(q){return {x:ox+q[0]*SC,y:GY-q[1]*SC-14,r:14,vx:0,vy:0,alive:true,bl:Math.random()*3}});$("slH1").textContent="Хвиля "+(n+1)}
+ function hud(){$("slH2").textContent="Заряди: "+st.ammo}
+ function tip(t){var e=$("slTip");if(!e)return;e.textContent=t||"";e.classList.toggle("on",!!t)}
+ /* ---------- фізика ---------- */
+ function step(dt){var gr=900;
+  if(PR){PR.vy+=gr*dt;PR.x+=PR.vx*dt;PR.y+=PR.vy*dt;PR.rot+=PR.vx*dt*.05;
+   if(PR.y+PR.r>GY){PR.y=GY-PR.r;PR.vy*=-.35;PR.vx*=.7}
+   B.forEach(function(b){if(b.dead)return;var nx=Math.max(b.x,Math.min(PR.x,b.x+b.w)),ny=Math.max(b.y,Math.min(PR.y,b.y+b.h)),dx=PR.x-nx,dy=PR.y-ny,d=Math.hypot(dx,dy);
+    if(d<PR.r){var sp=Math.hypot(PR.vx,PR.vy),k=1.6/(b.m+.6);b.vx+=PR.vx*k*.55;b.vy+=PR.vy*k*.25-40;b.va+=(PR.vy>0?1:-1)*sp*.004+(Math.random()-.5)*.08;
+     b.hp-=sp*.45/(MAT[b.mat].m);hitFx(nx,ny,MAT[b.mat].c,sp>420?6:3);
+     if(d>0){PR.x=nx+dx/d*PR.r;PR.y=ny+dy/d*PR.r;var nnx=dx/d,nny=dy/d,dot=PR.vx*nnx+PR.vy*nny;PR.vx=(PR.vx-2*dot*nnx)*.45;PR.vy=(PR.vy-2*dot*nny)*.45}else{PR.vx*=-.3}
+     if(b.hp<=0)breakB(b)}});
+   G.forEach(function(q){if(!q.alive)return;if(Math.hypot(PR.x-q.x,PR.y-q.y)<PR.r+q.r){kill(q)}});
+   if(PR.x>W+40||PR.x<-40||(Math.hypot(PR.vx,PR.vy)<25&&PR.y>GY-PR.r-2)){PR.life=(PR.life||0)+dt;if(PR.life>.6||PR.x>W+40||PR.x<-40)PR=null}}
+  B.forEach(function(b){if(b.dead)return;b.vy+=gr*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;b.va*=.96;
+   if(b.y+b.h>GY){var imp=b.vy;b.y=GY-b.h;b.vy*=-.15;b.vx*=.8;b.va*=.6;if(imp>380){b.hp-=imp*.12;if(b.hp<=0)breakB(b)}if(Math.abs(b.a)>.9){b.va+=(b.a>0?1:-1)*.5}}
+   if(Math.abs(b.a)<.6&&Math.abs(b.va)<.3)b.a*=.92});
+  for(var i=0;i<B.length;i++)for(var j=0;j<B.length;j++){if(i==j)continue;var a=B[i],c=B[j];if(a.dead||c.dead)continue;
+   var ox=Math.min(a.x+a.w,c.x+c.w)-Math.max(a.x,c.x),oy=Math.min(a.y+a.h,c.y+c.h)-Math.max(a.y,c.y);if(ox<=0||oy<=0)continue;
+   if(oy<ox){if(a.y<c.y){a.y-=oy;if(a.vy>0){var rv=a.vy-c.vy;if(rv>420){c.hp-=rv*.08;if(c.hp<=0)breakB(c)}a.vy=c.vy*.5}a.vx=a.vx*.9+c.vx*.1}}
+   else{var sg=a.x<c.x?-1:1;a.x+=sg*ox/2;var avg=(a.vx*a.m+c.vx*c.m)/(a.m+c.m);a.vx=avg+sg*20;c.vx=avg-sg*20;a.va+=sg*.2}}
+  G.forEach(function(q){if(!q.alive)return;q.vy+=gr*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.98;
+   if(q.y+q.r>GY){if(q.vy>320){kill(q);return}q.y=GY-q.r;q.vy=0;q.vx*=.8}
+   B.forEach(function(b){if(b.dead||!q.alive)return;var nx=Math.max(b.x,Math.min(q.x,b.x+b.w)),ny=Math.max(b.y,Math.min(q.y,b.y+b.h)),dx=q.x-nx,dy=q.y-ny,d=Math.hypot(dx,dy);
+    if(d<q.r){var rel=Math.hypot(b.vx-q.vx,b.vy-q.vy);if(rel>150||(dy>=0&&b.vy>140)){kill(q);return}
+     if(d>0){q.x=nx+dx/d*q.r;q.y=ny+dy/d*q.r;if(dy<0){q.vy=Math.min(q.vy,b.vy);q.vx=q.vx*.7+b.vx*.3}}}});
+   if(q.x<-30||q.x>W+30)kill(q)});
+  FX.forEach(function(f){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.g==null?600:f.g)*dt;f.t-=dt});FX=FX.filter(function(f){return f.t>0})}
+ function hitFx(x,y,c,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,s=60+Math.random()*160;FX.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,t:.5+Math.random()*.4,c:c,s:3+Math.random()*4})}}
+ function breakB(b){if(b.dead)return;b.dead=true;for(var i=0;i<10;i++){var a=Math.random()*6.28,s=80+Math.random()*200;FX.push({x:b.x+b.w/2,y:b.y+b.h/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s-120,t:.7+Math.random()*.5,c:MAT[b.mat].c,s:4+Math.random()*6,box:1})}}
+ function kill(q){if(!q.alive)return;q.alive=false;st.kills++;FX.push({x:q.x,y:q.y-10,vx:0,vy:-40,t:1,txt:["БАХ!","ПУФ!","ЗБІЙ!"][st.kills%3],g:0});hitFx(q.x,q.y,P.g,12)}
+ /* ---------- малювання ---------- */
+ function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+ function bot(x,y,r,rot,c){cx.save();cx.translate(x,y);cx.rotate(rot||0);cx.fillStyle=c||P.y;cx.strokeStyle=K;cx.lineWidth=3;cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.stroke();
+  cx.fillStyle="#fff";cx.beginPath();cx.arc(-r*.35,-r*.15,r*.28,0,7);cx.arc(r*.35,-r*.15,r*.28,0,7);cx.fill();cx.fillStyle=K;cx.beginPath();cx.arc(-r*.3,-r*.12,r*.13,0,7);cx.arc(r*.4,-r*.12,r*.13,0,7);cx.fill();
+  cx.beginPath();cx.moveTo(-r*.3,r*.35);cx.quadraticCurveTo(0,r*.6,r*.3,r*.35);cx.stroke();cx.restore()}
+ function glitch(q,t){cx.save();cx.translate(q.x,q.y);var bl=Math.sin(t*3+q.bl)>.96;
+  cx.strokeStyle=K;cx.lineWidth=3;cx.beginPath();cx.moveTo(0,-q.r);cx.lineTo(0,-q.r-9);cx.stroke();cx.fillStyle=P.p;cx.beginPath();cx.arc(0,-q.r-11,4,0,7);cx.fill();cx.stroke();
+  cx.fillStyle=P.g;cx.beginPath();cx.moveTo(-q.r,q.r);cx.quadraticCurveTo(-q.r-3,-q.r,0,-q.r);cx.quadraticCurveTo(q.r+3,-q.r,q.r,q.r);cx.closePath();cx.fill();cx.stroke();
+  cx.fillStyle="rgba(255,255,255,.35)";cx.fillRect(-q.r*.6,-q.r*.5,4,8);
+  cx.fillStyle="#fff";if(bl){cx.fillRect(-7,-3,6,2);cx.fillRect(2,-3,6,2)}else{cx.beginPath();cx.arc(-4.5,-2,3.6,0,7);cx.arc(4.5,-2,3.6,0,7);cx.fill();cx.fillStyle=K;cx.beginPath();cx.arc(-4,-1.5,1.7,0,7);cx.arc(5,-1.5,1.7,0,7);cx.fill()}
+  cx.fillStyle=K;cx.fillRect(-4,5,8,2.5);if(Math.sin(t*7+q.bl)>.8){cx.fillStyle=P.c;cx.fillRect(q.r-2,-4,6,2)}cx.restore()}
+ function draw(t){cx.setTransform(DPR,0,0,DPR,0,0);var bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#120c3a");bg.addColorStop(1,"#3b2a8f");cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+  stars.forEach(function(s){cx.globalAlpha=.35+.65*Math.abs(Math.sin(t*.8+s[3]));cx.fillStyle="#fff";cx.fillRect(s[0],s[1],s[2],s[2])});cx.globalAlpha=1;
+  /* планета */
+  cx.save();cx.translate(150,62);cx.fillStyle=P.p;cx.strokeStyle=K;cx.lineWidth=4;cx.beginPath();cx.arc(0,0,30,0,7);cx.fill();cx.stroke();cx.fillStyle="rgba(255,255,255,.3)";cx.beginPath();cx.arc(-9,-9,9,0,7);cx.fill();
+  cx.rotate(-.35);cx.lineWidth=8;cx.beginPath();cx.ellipse(0,0,56,13,0,Math.PI*1.05,Math.PI*1.95,true);cx.stroke();cx.strokeStyle=P.y;cx.lineWidth=4;cx.stroke();cx.restore();
+  /* станція вдалині */
+  cx.fillStyle="rgba(155,139,255,.35)";cx.fillRect(40,40,60,10);cx.fillRect(66,30,8,30);cx.fillRect(30,36,10,18);cx.fillRect(100,36,10,18);
+  /* земля-астероїд */
+  cx.fillStyle="#2a2366";cx.strokeStyle=K;cx.lineWidth=4;cx.beginPath();cx.moveTo(-5,GY);for(var x=0;x<=W+10;x+=30)cx.lineTo(x,GY+((x*7)%5));cx.lineTo(W+5,H+5);cx.lineTo(-5,H+5);cx.closePath();cx.fill();cx.stroke();
+  cx.fillStyle="#1b1546";[[30,250,8],[120,256,6],[210,248,10],[300,258,7]].forEach(function(c){cx.beginPath();cx.arc(c[0],c[1],c[2],0,7);cx.fill()});
+  /* катапульта */
+  cx.strokeStyle=K;cx.lineWidth=4;cx.fillStyle="#5b46d6";cx.beginPath();cx.moveTo(LX-24,GY+2);cx.lineTo(LX-14,GY-16);cx.lineTo(LX+14,GY-16);cx.lineTo(LX+24,GY+2);cx.closePath();cx.fill();cx.stroke();
+  cx.fillStyle=P.v;rr(LX-6,LY+6,12,GY-16-LY-6,4);cx.fill();cx.stroke();
+  cx.save();cx.translate(LX,LY+8);cx.rotate(-.42);rr(-5,-30,10,32,4);cx.fill();cx.stroke();cx.restore();cx.save();cx.translate(LX,LY+8);cx.rotate(.42);rr(-5,-30,10,32,4);cx.fill();cx.stroke();cx.restore();
+  cx.fillStyle=P.c;cx.beginPath();cx.arc(LX-18,LY-16,5,0,7);cx.arc(LX+18,LY-16,5,0,7);cx.fill();cx.stroke();
+  cx.fillStyle=P.y;cx.beginPath();cx.arc(LX,GY-6,4,0,7);cx.fill();cx.stroke();
+  /* вежі */
+  B.forEach(function(b){if(b.dead)return;cx.save();cx.translate(b.x+b.w/2,b.y+b.h/2);cx.rotate(b.a);var m=MAT[b.mat];cx.fillStyle=m.c;cx.strokeStyle=K;cx.lineWidth=3;rr(-b.w/2,-b.h/2,b.w,b.h,3);cx.fill();cx.stroke();
+   cx.globalAlpha=.35;cx.fillStyle="#fff";if(b.mat==0){cx.fillRect(-b.w/2+3,-b.h/2+3,3,b.h-6)}else if(b.mat==1){cx.fillRect(-b.w/2+3,-b.h/2+3,b.w-6,3)}else{cx.beginPath();cx.arc(-b.w/4,-b.h/4,3,0,7);cx.arc(b.w/5,b.h/5,2,0,7);cx.fill()}cx.globalAlpha=1;
+   if(b.hp<MAT[b.mat].hp*.55){cx.strokeStyle=K;cx.lineWidth=2;cx.beginPath();cx.moveTo(-b.w/4,-b.h/3);cx.lineTo(0,0);cx.lineTo(-b.w/6,b.h/3);cx.stroke()}cx.restore()});
+  G.forEach(function(q){if(q.alive)glitch(q,t)});
+  /* приціл і снаряд */
+  if(aim){var vx=(LX-aim.x)*7.8,vy=(LY-aim.y)*7.8,px=LX,py=LY;cx.fillStyle="#fff";for(var k=0;k<14;k++){px+=vx*.05;py+=vy*.05;vy+=900*.05;cx.globalAlpha=1-k/15;cx.beginPath();cx.arc(px,py,3,0,7);cx.fill()}cx.globalAlpha=1;
+   cx.strokeStyle=P.p;cx.lineWidth=4;cx.beginPath();cx.moveTo(LX-18,LY-16);cx.lineTo(aim.x,aim.y);cx.lineTo(LX+18,LY-16);cx.stroke();bot(aim.x,aim.y,11,0)}
+  else if(st.ammo>0&&!PR&&state=="aim"){cx.strokeStyle=P.p;cx.lineWidth=4;cx.beginPath();cx.moveTo(LX-18,LY-16);cx.lineTo(LX,LY-6);cx.lineTo(LX+18,LY-16);cx.stroke();bot(LX,LY-14,11,0)}
+  if(PR)bot(PR.x,PR.y,PR.r,PR.rot);
+  FX.forEach(function(f){if(f.txt){cx.save();cx.globalAlpha=Math.min(1,f.t*1.5);cx.font="900 italic 20px system-ui";cx.lineWidth=5;cx.strokeStyle=K;cx.fillStyle=P.y;cx.textAlign="center";cx.strokeText(f.txt,f.x,f.y);cx.fillText(f.txt,f.x,f.y);cx.restore();return}
+   cx.globalAlpha=Math.max(0,Math.min(1,f.t*2));cx.fillStyle=f.c;if(f.box){cx.strokeStyle=K;cx.lineWidth=2;cx.fillRect(f.x,f.y,f.s,f.s);cx.strokeRect(f.x,f.y,f.s,f.s)}else{cx.beginPath();cx.arc(f.x,f.y,f.s/2,0,7);cx.fill()}});cx.globalAlpha=1}
+ function loop(ts){if(!$("slC")){cancelAnimationFrame(raf);return}raf=requestAnimationFrame(loop);var dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;
+  for(var s=0;s<2;s++)step(dt/2);draw(ts/1000);
+  if(state=="fly"){settleT+=dt;var mov=B.some(function(b){return !b.dead&&(Math.abs(b.vx)>12||Math.abs(b.vy)>25)});if((!PR&&!mov&&settleT>1)||settleT>6)afterShot()}}
+ /* ---------- керування ---------- */
+ function pos(e){var r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return {x:(p.clientX-r.left)/r.width*W,y:(p.clientY-r.top)/r.height*H}}
+ function clamp(p){var dx=p.x-LX,dy=p.y-LY,d=Math.hypot(dx,dy),mx=80;if(d>mx){dx=dx/d*mx;dy=dy/d*mx}return {x:LX+dx,y:LY+dy}}
+ function down(e){if(state!="aim"||st.ammo<1)return;e.preventDefault();aim=clamp(pos(e));tip("")}
+ function move(e){if(!aim)return;e.preventDefault();aim=clamp(pos(e))}
+ function up(e){if(!aim)return;var vx=(LX-aim.x)*7.8,vy=(LY-aim.y)*7.8;if(Math.hypot(vx,vy)<60){aim=null;tip("Тягни сильніше ↙");return}
+  PR={x:aim.x,y:aim.y,vx:vx,vy:vy,r:11,rot:0};aim=null;st.ammo--;st.shots++;hud();state="fly";settleT=0}
+ cv.addEventListener("pointerdown",down);addEventListener("pointermove",move);addEventListener("pointerup",up);
+ function afterShot(){state="q";var al=G.filter(function(q){return q.alive}).length;
+  if(!al){st.wave++;FX.push({x:W/2,y:110,vx:0,vy:-10,t:1.4,txt:"ХВИЛЮ ЗАЧИЩЕНО!",g:0});setTimeout(function(){if($("slC")){build(st.wave);nextQ()}},900)}else nextQ()}
+ /* ---------- питання ---------- */
+ function nextQ(){if(st.i>=N){end();return}state="q";var q=Q[st.i],ok=String(q.a[0]),opts=sh(q.a.map(String)),one=opts.some(function(o){return o.length>32});
+  try{gs9("Питання "+(st.i+1)+" з "+N)}catch(e){}tip("");
+  $("slQ").innerHTML="<div class='slQ'><span class='hd'>ЗАРЯД "+(st.i+1)+"/"+N+" · відповідай правильно</span><h4>"+E(q.q)+"</h4><div class='slO"+(one?" one":"")+"' id='slO'>"+opts.map(function(o){return "<button>"+E(o)+"</button>"}).join("")+"</div><div id='slF'></div></div>";
+  [].forEach.call($("slO").children,function(b){b.onclick=function(){if(state!="q")return;state="ans";var right=b.textContent===ok;
+   [].forEach.call($("slO").children,function(x){x.disabled=true;if(x.textContent===ok)x.classList.add("ok")});if(!right)b.classList.add("no");
+   var ex=q.e?String(q.e).replace(/<[^>]*>/g,""):"";st.i++;
+   if(right){st.sc++;st.ammo++;hud();$("slF").innerHTML=(ex?"<div class='slEx'><b>✔ Заряджено!</b>"+E(ex)+"</div>":"")+"<button class='slBt' id='slFire'>🎯 До катапульти</button>";
+    $("slFire").onclick=function(){$("slQ").innerHTML="";state="aim";tip("Тягни назад і відпускай ↙");try{$("slSt").scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}}
+   else{st.log.push(q);$("slF").innerHTML="<div class='slEx'><b>Заряд згорів · правильно: "+E(ok)+"</b>"+E(ex)+"</div><button class='slBt alt' id='slNx'>Наступне питання ▶</button>";$("slNx").onclick=nextQ}}})}
+ function end(){state="end";cancelAnimationFrame(raf);var pc=st.sc/N,sr=st.kills>=6?3:st.kills>=3?2:st.kills>=1?1:0;
+  try{gs9("Рейд завершено")}catch(e){}window.scrollTo(0,0);
+  document.querySelector(".sl9").innerHTML="<div class='slEnd'><h3>"+(pc==1?"Бази глюків рознесено!":pc>=.6?"Добрий рейд!":"Глюки ще тримаються")+"</h3><div class='slStars'>"+"★★★".slice(0,sr)+"<span style='opacity:.25'>"+"★★★".slice(sr)+"</span></div>"
+   +"<p>Правильних відповідей: <b>"+st.sc+" з "+N+"</b></p><p>Збито глюк-ботів: <b>"+st.kills+"</b> · пострілів: "+st.shots+" · хвиль: "+(st.wave+1)+"</p>"
+   +(st.log.length?"<div class='slRv'>"+st.log.map(function(q){return "<div>"+E(q.q)+"<br>✅ <b>"+E(q.a[0])+"</b></div>"}).join("")+"</div>":"")
+   +"<button class='slBt' id='slFin'>Забрати результат ▶</button></div>";
+  $("slFin").onclick=function(){this.disabled=true;removeEventListener("pointermove",move);removeEventListener("pointerup",up);fin9(st.sc,N)}}
+ build(0);hud();raf=requestAnimationFrame(loop);nextQ()};
+try{if(typeof GI!="undefined")GI.sling9=["🎯","Глюк-рогатка"]}catch(e){}
 })();
 
 /* ===== 8 клас · комікс-шапки для нових складних ігор (сцена теми + герой гри + назва) ===== */
