@@ -15943,7 +15943,7 @@ try{var L=LES[19];if(L&&L.g){L.g.pop();L.g.push({type:"rc",title:"Космічн
 /* Розстановка складних ігор по всіх уроках 9 класу: ротація sab → qr → cl → wr → rc (без повторів поруч). Контент уроків без власного наповнення збирається з пулу питань уроку. */
 (function(){
 var X=window.SB9;if(!X)return;var esc=X.esc,shf=X.shf;
-var ROT=["sab","qr","cl","wr","beat9","rc","gb","geo8","sling9","td9"],TT={beat9:"Біт-майстер",geo8:"Геометрі-ритм",sling9:"Глюк-рогатка",td9:"Оборона станції",sab:"Саботажник",qr:"Втеча з модуля",cl:"Колонія",wr:"Проводка",rc:"Космічні перегони",gb:"Гравітаційний більярд"};
+var ROT=["sab","qr","cl","wr","beat9","rope9","rc","gb","geo8","sling9","td9"],TT={rope9:"Ядро для Байта",beat9:"Біт-майстер",geo8:"Геометрі-ритм",sling9:"Глюк-рогатка",td9:"Оборона станції",sab:"Саботажник",qr:"Втеча з модуля",cl:"Колонія",wr:"Проводка",rc:"Космічні перегони",gb:"Гравітаційний більярд"};
 var HAND={14:1,15:1,16:1,17:1,18:1,19:1};
 function norm(k){var seen={},o=[];function add(x){if(!x||!x.q||!x.a||x.a.length<2)return;var q=String(x.q).replace(/^Правда чи хибно\?\s*/,""),tf=/^Правда чи хибно/.test(x.q);if(seen[q])return;seen[q]=1;o.push({q:q,a:x.a.slice(),e:x.e||"",tf:tf})}
  try{(GX.poolAll(k)||[]).forEach(add)}catch(e){}try{(LES[k].q||[]).forEach(add)}catch(e){}return o}
@@ -15977,9 +15977,9 @@ function mkWr(P){var pr=P.filter(function(x){return !x.tf&&x.q.length<=64&&x.a[0
  return {name:"Проводка станції",energy:5,panels:pn}}
 var MK={sab:mkSab,qr:mkQr,cl:mkCl,wr:mkWr,rc:mkRc,gb:mkRc};window.DIST9MK={norm:norm,sab:mkSab,qr:mkQr,cl:mkCl,wr:mkWr,rc:mkRc};
 var done=[];
-for(var k=1;k<=52;k++){if(HAND[k])continue;var L=LES[k];if(!L||!L.g)continue;var ty=ROT[(((k-15)%10)+10)%10],P=norm(k),it;
- if(ty=="sling9"||ty=="td9"){var ix1=-1;for(var i1=L.g.length-1;i1>=0;i1--){if(/^(s_|n_)/.test(L.g[i1].type)){ix1=i1;break}}if(ix1<0)ix1=L.g.length-1;L.g.splice(ix1,1);L.g.push({type:ty,title:TT[ty]});done.push(k+":"+ty);continue}
- if(ty=="geo8"||ty=="beat9"){var R=P.filter(function(x){return !x.tf&&x.a.length>=2}).map(function(x){return {q:x.q,o:x.a.slice(),a:0,w:x.e||""}});if(R.length<3){ty=ty=="beat9"?"cl":"rc"}else{var ix0=-1;for(var i0=L.g.length-1;i0>=0;i0--){if(/^(s_|n_)/.test(L.g[i0].type)){ix0=i0;break}}if(ix0<0)ix0=L.g.length-1;L.g.splice(ix0,1);L.g.push({type:ty,title:TT[ty],rounds:R,v:k});done.push(k+":"+ty);continue}}
+for(var k=1;k<=52;k++){if(HAND[k])continue;var L=LES[k];if(!L||!L.g)continue;var ty=ROT[(((k-15)%11)+11)%11],P=norm(k),it;
+ if(ty=="sling9"||ty=="td9"||ty=="rope9"){var ix1=-1;for(var i1=L.g.length-1;i1>=0;i1--){if(/^(s_|n_)/.test(L.g[i1].type)){ix1=i1;break}}if(ix1<0)ix1=L.g.length-1;L.g.splice(ix1,1);L.g.push({type:ty,title:TT[ty]});done.push(k+":"+ty);continue}
+ if(ty=="geo8"||ty=="beat9"){var R=P.filter(function(x){return !x.tf&&x.a.length>=2}).map(function(x){return {q:x.q,o:x.a.slice(),a:0,w:x.e||""}});if(R.length<3&&ty=="beat9"){var ixb=-1;for(var ib=L.g.length-1;ib>=0;ib--){if(/^(s_|n_)/.test(L.g[ib].type)){ixb=ib;break}}if(ixb<0)ixb=L.g.length-1;L.g.splice(ixb,1);L.g.push({type:"td9",title:TT.td9});done.push(k+":td9");continue}if(R.length<3){ty="rc"}else{var ix0=-1;for(var i0=L.g.length-1;i0>=0;i0--){if(/^(s_|n_)/.test(L.g[i0].type)){ix0=i0;break}}if(ix0<0)ix0=L.g.length-1;L.g.splice(ix0,1);L.g.push({type:ty,title:TT[ty],rounds:R,v:k});done.push(k+":"+ty);continue}}
  try{it=(k==1&&ty=="qr"&&window.CP9&&CP9.qr)?CP9.qr:MK[ty](P,k)}catch(e){continue}
  var ix=-1;for(var i=L.g.length-1;i>=0;i--){if(/^(s_|n_)/.test(L.g[i].type)){ix=i;break}}if(ix<0)ix=L.g.length-1;
  L.g.splice(ix,1);L.g.push({type:ty,title:TT[ty],items:it});done.push(k+":"+ty)}
@@ -20008,6 +20008,200 @@ GM.td9=function(g){css();var go=g&&g.__go;if(go)delete g.__go;
   $("tdFin").onclick=function(){this.disabled=true;fin9(st.sc,N)}}
  hud();raf=requestAnimationFrame(loop);nextQ()};
 try{if(typeof GI!="undefined")GI.td9=["🛰","Оборона станції"]}catch(e){}
+})();
+
+/* ===== 9 клас · складна гра «Ядро для Байта» (механіка «переріж трос») =====
+   Ядро висить на кольорових тросах; кожен трос веде до шлюзу з варіантом відповіді. Один свайп = один розріз,
+   ядро падає в шлюз останнього перерізаного троса. Бал = правильні шлюзи / питання (зірки лише бонус). */
+(function(){if(!window.GM)return;
+var K="#1b1533",P={p:"#ff5d8f",y:"#ffd75e",c:"#5ee7ff",v:"#9b8bff",g:"#5ef0b0"};
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var CSS=""
++".rp9{user-select:none;-webkit-user-select:none}"
++"html body #app .rp9 .zbIn{background:linear-gradient(160deg,#3b2a8f,#241a63)!important;color:#fff!important;border:4px solid "+K+"!important;border-radius:22px!important;box-shadow:0 6px 0 "+K+"!important;padding:16px!important}"
++"html body #app .rp9 .zbIn h3{margin:0 0 8px!important;font:900 italic 23px system-ui!important;color:#fff!important;text-transform:uppercase;background:none!important;border:0!important}"
++"html body #app .rp9 .zbIn p{font:600 15px/1.45 system-ui!important;color:#fff!important;margin:0 0 10px!important}"
++"html body #app .rp9 .zbRu{display:flex!important;gap:10px;align-items:flex-start;background:rgba(10,6,30,.35)!important;border:0!important;border-radius:16px!important;padding:10px 12px!important;margin:8px 0!important;color:#fff!important;font:600 14px/1.4 system-ui!important}"
++"html body #app .rp9 .zbRu i{flex:0 0 34px;height:34px;border-radius:11px;background:#5b46d6;border:3px solid "+K+";display:grid;place-items:center;font:900 17px system-ui;font-style:normal;color:#fff;box-shadow:0 3px 0 "+K+"}"
++"html body #app .rp9 .zbRu span,html body #app .rp9 .zbRu span *{color:#fff!important}html body #app .rp9 .zbRu b{color:#ffd75e!important}"
++"html body #app .rp9 .zbGo{display:block;width:100%!important;margin:12px 0 0!important;padding:15px!important;border:4px solid "+K+"!important;border-radius:18px!important;box-shadow:0 6px 0 "+K+"!important;background:#ffd75e!important;color:"+K+"!important;font:900 italic 19px system-ui!important;cursor:pointer;text-transform:uppercase}"
++".rp9 .rpSt{position:relative;border:4px solid "+K+";border-radius:18px;overflow:hidden;box-shadow:0 6px 0 "+K+";background:#120c3a;touch-action:none}"
++".rp9 canvas{display:block;width:100%;height:auto}"
++".rp9 .rpHud{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}"
++".rp9 .rpHud span{background:#fff;color:"+K+";border:3px solid "+K+";border-radius:999px;padding:2px 10px;font:900 12.5px system-ui,sans-serif;box-shadow:0 3px 0 "+K+"}"
++".rp9 .rpHud .am{background:"+P.y+"}"
++".rp9 .rpTip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;background:"+K+";color:#fff;border-radius:999px;padding:5px 12px;font:800 12px system-ui;opacity:0;transition:opacity .25s;pointer-events:none}.rp9 .rpTip.on{opacity:.92}"
++"html body #app .rp9 .rpQ{margin:12px 0 0;background:#fff;color:"+K+";border:4px solid "+K+";border-radius:18px;box-shadow:0 6px 0 "+K+";padding:12px}"
++"html body #app .rp9 .rpQ .hd{display:inline-block;background:"+P.v+";color:#fff;border-radius:999px;padding:2px 10px;font:900 11px system-ui;margin-bottom:6px}"
++"html body #app .rp9 .rpQ h4{margin:2px 0 10px;font:800 16px/1.35 system-ui,sans-serif;color:"+K+"}"
++"html body #app .rp9 .rpO{display:grid;grid-template-columns:1fr 1fr;gap:9px}html body #app .rp9 .rpO.one{grid-template-columns:1fr}"
++"html body #app .rp9 .rpO button{margin:0!important;padding:11px 10px!important;min-height:50px!important;border:3px solid "+K+"!important;border-radius:14px!important;box-shadow:0 4px 0 "+K+"!important;font:800 14.5px/1.25 system-ui,sans-serif!important;color:"+K+"!important;text-align:left!important;cursor:pointer;overflow-wrap:anywhere}"
++"html body #app .rp9 .rpO button:nth-child(1){background:#fff1b8!important}html body #app .rp9 .rpO button:nth-child(2){background:#d4f7ff!important}html body #app .rp9 .rpO button:nth-child(3){background:#ffd9e4!important}html body #app .rp9 .rpO button:nth-child(4){background:#d6fbe9!important}"
++"html body #app .rp9 .rpO button:active{transform:translateY(3px);box-shadow:0 1px 0 "+K+"!important}"
++"html body #app .rp9 .rpO button.ok{background:"+P.g+"!important}html body #app .rp9 .rpO button.no{background:"+P.p+"!important;color:#fff!important}"
++"html body #app .rp9 .rpEx{margin:10px 0 0;background:#fff6cf;border:3px solid "+K+";border-radius:14px;padding:8px 10px;font:700 13.5px/1.4 system-ui;color:"+K+"}html body #app .rp9 .rpEx b{display:block;font:900 11px system-ui;text-transform:uppercase;color:#d23a6c;margin-bottom:2px}"
++"html body #app .rp9 .rpBt{display:block;width:100%!important;margin:10px 0 0!important;padding:13px!important;border:4px solid "+K+"!important;border-radius:16px!important;box-shadow:0 5px 0 "+K+"!important;background:"+P.y+"!important;color:"+K+"!important;font:900 17px system-ui!important;cursor:pointer}"
++"html body #app .rp9 .rpBt.alt{background:#fff!important}"
++"html body #app .rp9 .rpEnd{background:#fff;color:"+K+";border:4px solid "+K+";border-radius:20px;box-shadow:0 6px 0 "+K+";padding:16px;text-align:center}"
++"html body #app .rp9 .rpEnd h3{margin:0 0 6px;font:900 22px system-ui;color:"+K+"}html body #app .rp9 .rpEnd p{margin:4px 0;font:700 14px system-ui;color:"+K+"}"
++"html body #app .rp9 .rpStars{font-size:34px;letter-spacing:4px;margin:6px 0}"
++"html body #app .rp9 .rpRv{text-align:left;margin-top:10px}html body #app .rp9 .rpRv div{border:3px solid "+K+";border-radius:12px;padding:7px 10px;margin-top:6px;font:700 13px/1.35 system-ui;color:"+K+";background:#f4f2fb}html body #app .rp9 .rpRv b{color:#1f8a5c}";
+CSS+="html body #app .rp9 .rpL{display:grid;gap:7px}html body #app .rp9 .rpOp{display:flex;gap:9px;align-items:center;border:3px solid "+K+";border-radius:13px;padding:7px 10px;background:#f6f4ff;font:800 14.5px/1.3 system-ui,sans-serif;color:"+K+";overflow-wrap:anywhere}"
++"html body #app .rp9 .rpOp i{flex:0 0 28px;height:28px;border-radius:9px;border:3px solid "+K+";display:grid;place-items:center;font:900 15px system-ui;font-style:normal;color:"+K+"}"
++"html body #app .rp9 .rpOp.ok{background:#d6fbe9}html body #app .rp9 .rpOp.no{background:#ffd9e4}html body #app .rp9 .rpOp.dim{opacity:.55}"
++"html body #app .rp9 .rpTip{top:auto;bottom:24%!important;color:#fff!important;font:800 12.5px system-ui!important;border:2px solid #5ee7ff}"+"html body #app .rp9 .rpHow{margin:9px 0 0;font:700 12.5px/1.35 system-ui;color:#5a4f8a}";
+var inj=0;function css(){if(inj)return;inj=1;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+var GC=[P.p,P.y,P.c,P.g],GL=["A","B","C","D"],W=360,H=330,FY=278;
+function fr(i,k){var x=Math.sin(i*91.7+k*13.37)*43758.5453;return x-Math.floor(x)}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function starP(c,x,y,r1,r2){c.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,r=i%2?r2:r1;c[i?"lineTo":"moveTo"](x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath()}
+/* ---------- фон (кешований) ---------- */
+var BG=null;function bg(){if(BG)return BG;var D=2,o=document.createElement("canvas");o.width=W*D;o.height=H*D;var c=o.getContext("2d");c.scale(D,D);
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#140d3d");g.addColorStop(1,"#2a1760");c.fillStyle=g;c.fillRect(0,0,W,H);
+ for(var x=0;x<W;x+=60){c.fillStyle=x%120?"rgba(255,255,255,.025)":"rgba(0,0,0,.12)";c.fillRect(x,22,60,FY-22)}
+ for(var x=0;x<=W;x+=60){c.strokeStyle="rgba(0,0,0,.35)";c.lineWidth=2;c.beginPath();c.moveTo(x,22);c.lineTo(x,FY);c.stroke();c.strokeStyle="rgba(155,139,255,.15)";c.lineWidth=1;c.beginPath();c.moveTo(x+1.5,22);c.lineTo(x+1.5,FY);c.stroke()}
+ /* ілюмінатор */
+ var wx=34,wy=62,ww=292,wh=150;c.save();rr(c,wx,wy,ww,wh,30);c.clip();var sg=c.createLinearGradient(0,wy,0,wy+wh);sg.addColorStop(0,"#05021a");sg.addColorStop(1,"#1d0b45");c.fillStyle=sg;c.fillRect(wx,wy,ww,wh);
+ var nb=c.createRadialGradient(110,110,4,110,110,120);nb.addColorStop(0,"rgba(255,93,143,.35)");nb.addColorStop(1,"rgba(255,93,143,0)");c.fillStyle=nb;c.fillRect(wx,wy,ww,wh);
+ nb=c.createRadialGradient(250,170,4,250,170,110);nb.addColorStop(0,"rgba(94,231,255,.28)");nb.addColorStop(1,"rgba(94,231,255,0)");c.fillStyle=nb;c.fillRect(wx,wy,ww,wh);
+ for(var i=0;i<90;i++){c.globalAlpha=.3+fr(i,1)*.7;c.fillStyle="#fff";c.beginPath();c.arc(wx+fr(i,2)*ww,wy+fr(i,3)*wh,fr(i,4)<.85?.7:1.4,0,7);c.fill()}c.globalAlpha=1;
+ var pg=c.createRadialGradient(262,96,3,270,104,34);pg.addColorStop(0,"#ffe08a");pg.addColorStop(.55,"#ff9a5e");pg.addColorStop(1,"#7a2a6e");
+ c.save();c.translate(272,106);c.rotate(-.25);c.strokeStyle="rgba(255,215,94,.55)";c.lineWidth=4;c.beginPath();c.ellipse(0,0,52,10,0,Math.PI,2*Math.PI);c.stroke();c.restore();
+ c.fillStyle=pg;c.beginPath();c.arc(272,106,30,0,7);c.fill();c.save();c.beginPath();c.arc(272,106,30,0,7);c.clip();c.globalAlpha=.25;c.fillStyle="#fff";for(var b=0;b<4;b++){c.fillRect(240,86+b*11,70,3)}c.restore();c.globalAlpha=1;
+ c.save();c.translate(272,106);c.rotate(-.25);c.strokeStyle="#ffd75e";c.lineWidth=4;c.beginPath();c.ellipse(0,0,52,10,0,0,Math.PI);c.stroke();c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=1.2;c.beginPath();c.ellipse(0,0,50,9,0,0,Math.PI);c.stroke();c.restore();
+ c.fillStyle="#bdb5ea";c.beginPath();c.arc(88,176,12,0,7);c.fill();c.fillStyle="rgba(110,100,168,.6)";c.beginPath();c.arc(84,173,3,0,7);c.arc(92,180,2,0,7);c.fill();
+ c.fillStyle="rgba(255,255,255,.06)";c.beginPath();c.moveTo(wx,wy+20);c.lineTo(wx+70,wy);c.lineTo(wx+110,wy);c.lineTo(wx,wy+70);c.fill();c.restore();
+ rr(c,wx,wy,ww,wh,30);c.lineWidth=9;c.strokeStyle=K;c.stroke();rr(c,wx,wy,ww,wh,30);c.lineWidth=4;c.strokeStyle="#5a4aa0";c.stroke();
+ for(var i=0;i<10;i++){var t=i/9;c.fillStyle="#9b8bff";c.beginPath();c.arc(wx+30+t*(ww-60),wy-1,1.8,0,7);c.arc(wx+30+t*(ww-60),wy+wh+1,1.8,0,7);c.fill()}
+ /* труби з боків */
+ [[10,30],[350,30]].forEach(function(p){c.fillStyle=K;c.fillRect(p[0]-6,26,12,FY-26);var pg2=c.createLinearGradient(p[0]-5,0,p[0]+5,0);pg2.addColorStop(0,"#3d2f7a");pg2.addColorStop(.5,"#7c6cd0");pg2.addColorStop(1,"#3d2f7a");c.fillStyle=pg2;c.fillRect(p[0]-4.5,26,9,FY-26);
+  for(var y=50;y<FY;y+=46){c.fillStyle=K;c.fillRect(p[0]-7,y,14,7);c.fillStyle="#5ef0b0";c.fillRect(p[0]-2,y+2,4,3)}});
+ /* балка зверху */
+ var bm=c.createLinearGradient(0,0,0,24);bm.addColorStop(0,"#5a4aa0");bm.addColorStop(1,"#2b2160");c.fillStyle=bm;c.fillRect(0,0,W,22);c.fillStyle=K;c.fillRect(0,22,W,3);
+ c.strokeStyle="rgba(27,21,51,.6)";c.lineWidth=2;for(var x=0;x<W;x+=24){c.beginPath();c.moveTo(x,3);c.lineTo(x+12,19);c.lineTo(x+24,3);c.stroke()}
+ c.fillStyle="rgba(255,255,255,.18)";c.fillRect(0,2,W,1.5);
+ /* підлога */
+ var fl=c.createLinearGradient(0,FY,0,H);fl.addColorStop(0,"#3a2d73");fl.addColorStop(1,"#120b2e");c.fillStyle=fl;c.fillRect(0,FY,W,H-FY);
+ c.save();c.beginPath();c.rect(0,FY-8,W,8);c.clip();c.fillStyle="#ffd75e";c.fillRect(0,FY-8,W,8);c.fillStyle=K;for(var x=-10;x<W+10;x+=16){c.beginPath();c.moveTo(x,FY);c.lineTo(x+8,FY-8);c.lineTo(x+14,FY-8);c.lineTo(x+6,FY);c.fill()}c.restore();
+ c.fillStyle=K;c.fillRect(0,FY-10,W,2.5);c.fillRect(0,FY,W,3);
+ BG=o;return o}
+GM.rope9=function(g){css();var go=g&&g.__go;if(go)delete g.__go;
+ if(!go){fr9(g.title||"Ядро для Байта","","<div class='zb rp9'><div class='zbIn'><h3>Ядро для Байта</h3><p>Бортовий робот Байт зголоднів – йому потрібне енергоядро. Ядро висить на тросах під стелею станції, а внизу – шлюзи з варіантами відповідей. Скинь ядро в правильний!</p>"
+  +"<div class='zbRu'><i>1</i><span><b>🎨 Трос = відповідь.</b> Кожен трос має колір і літеру свого шлюзу. Прочитай питання і знайди правильний варіант.</span></div>"
+  +"<div class='zbRu'><i>2</i><span><b>✂️ Свайп – розріз.</b> Один свайп ріже один трос. Переріж усі «чужі» троси – ядро повисне над правильним шлюзом.</span></div>"
+  +"<div class='zbRu'><i>3</i><span><b>🎯 Останній розріз – твоя відповідь.</b> Ядро впаде в шлюз останнього перерізаного троса. Зірки на гойдалці – лише бонус.</span></div>"
+  +"<button class='zbGo' id='rpGo'>До шлюзів ▶</button></div></div>");try{gs9("Складна гра")}catch(e){}
+  document.getElementById("rpGo").onclick=function(){g.__go=1;GM.rope9(g)};return}
+ var L=LES[CUR9]||{},seen={},Q=[];(L.q||[]).concat(L.big||[]).forEach(function(q){if(q&&q.q&&q.a&&q.a.length>=2&&!seen[q.q]){seen[q.q]=1;Q.push(q)}});
+ if(Q.length<4){try{GX.poolAll(CUR9).forEach(function(q){if(q&&q.q&&q.a&&q.a.length>=2&&!seen[q.q]){seen[q.q]=1;Q.push(q)}})}catch(e){}}
+ Q=sh(Q);var N=Math.min(8,Q.length);if(!N){fin9(0,1);return}Q=Q.slice(0,N);
+ fr9(g.title||"Ядро для Байта","","<div class='rp9'><div class='rpSt' id='rpSt'><canvas id='rpC'></canvas><div class='rpHud'><span id='rpH1'>Шлюз 1/"+N+"</span><span class='am' id='rpH2'>⭐ 0</span></div><div class='rpTip' id='rpTip'></div></div><div id='rpQ'></div></div>");
+ var $=function(i){return document.getElementById(i)},cv=$("rpC"),cx=cv.getContext("2d"),DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
+ var st={i:0,sc:0,stars:0,log:[]},PT=[],LK=[],RP=[],SR=[],FX=[],TR=[],core=null,lv=null,state="play",tg=-1,stroke=null,raf=0,last=0,acc=0,T=0,res=null;
+ function build(i,keep){var q=Q[i],ok=String(q.a[0]),oth=sh(q.a.slice(1).map(String).filter(function(x){return x!==ok})).slice(0,3),opts=keep||sh([ok].concat(oth)),n=opts.length,gw=W/n;
+  lv={q:q,ok:ok,opts:opts,n:n,ci:opts.indexOf(ok),gw:gw};PT=[];LK=[];RP=[];SR=[];FX=[];TR=[];tg=-1;res=null;state="play";
+  var c0x=180+(fr(i,1)-.5)*(n==2?40:64),c0y=116+fr(i,2)*26;core={x:c0x,y:c0y,ox:c0x,oy:c0y,im:.08,r:13};PT.push(core);
+  for(var j=0;j<n;j++){var px=gw*(j+.5)+(fr(i,3+j)-.5)*16,py=34+fr(i,8+j)*30,len=Math.hypot(c0x-px,c0y-py)*1.025,sg=12,prev={x:px,y:py,ox:px,oy:py,im:0},r={j:j,px:px,py:py,len:len,cut:false,lk:[]};PT.push(prev);
+   for(var s=1;s<=sg;s++){var t=s/sg,p=s==sg?core:{x:px+(c0x-px)*t,y:py+(c0y-py)*t,ox:0,oy:0,im:1};if(s<sg){p.ox=p.x;p.oy=p.y;PT.push(p)}var l={a:prev,b:p,len:len/sg,r:j,dead:false};LK.push(l);r.lk.push(l);prev=p}
+   RP.push(r);var sx=px+(fr(i,20+j)-.5)*10,sy=Math.min(FY-34,py+len-6);SR.push({x:sx,y:sy,got:false,b:fr(i,30+j)*6})}
+  $("rpH1").textContent="Шлюз "+(i+1)+"/"+N;window.__rp9={rp:RP,lv:lv};tip("Свайпни по тросу, щоб перерізати ✂️")}
+ function tip(t){var e=$("rpTip");if(!e)return;e.textContent=t||"";e.classList.toggle("on",!!t)}
+ function hud(){$("rpH2").textContent="⭐ "+st.stars}
+ function attached(){return RP.filter(function(r){return !r.cut}).length}
+ /* ---------- фізика ---------- */
+ function step(dt){var one=attached()==1&&state=="play",dmp=one?.978:.992,gy=900*dt*dt;
+  PT.forEach(function(p){if(!p.im)return;var vx=(p.x-p.ox)*dmp,vy=(p.y-p.oy)*dmp;
+   if(p===core&&state=="fall"&&tg>=0){var tx=lv.gw*(tg+.5),want=(tx-p.x)*.09;vx+=(want-vx)*.18}
+   p.ox=p.x;p.oy=p.y;p.x+=vx;p.y+=vy+gy});
+  for(var it=0;it<14;it++)LK.forEach(function(l){if(l.dead)return;var a=l.a,b=l.b,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-4,df=(d-l.len)/d,s=a.im+b.im;if(!s)return;var ka=a.im/s,kb=b.im/s;a.x+=dx*df*ka;a.y+=dy*df*ka;b.x-=dx*df*kb;b.y-=dy*df*kb});
+  
+  [20,W-20].forEach(function(wx,k){if(k?core.x>wx:core.x<wx){var v=core.x-core.ox;core.x=wx;core.ox=wx+v*.5}});
+  SR.forEach(function(s){if(!s.got&&Math.hypot(core.x-s.x,core.y-s.y)<core.r+11){s.got=true;st.stars++;hud();burst(s.x,s.y,P.y,14);vib(12)}});
+  FX=FX.filter(function(f){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=260*dt;f.t-=dt;return f.t>0});
+  if(state=="fall"&&core.y>FY+14)land();
+  if(res){res.t+=dt}}
+ function burst(x,y,c,n){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=60+Math.random()*140;FX.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,t:.5+Math.random()*.4,c:c,r:1.5+Math.random()*2})}}
+ /* ---------- розріз ---------- */
+ function X(ax,ay,bx,by,cx_,cy,dx,dy){var d=(bx-ax)*(dy-cy)-(by-ay)*(dx-cx_);if(!d)return false;var t=((cx_-ax)*(dy-cy)-(cy-ay)*(dx-cx_))/d,u=((cx_-ax)*(by-ay)-(cy-ay)*(bx-ax))/d;return t>=0&&t<=1&&u>=0&&u<=1?t:false}
+ function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+ function down(e){if(state!="play")return;var p=pos(e);stroke={x:p.x,y:p.y,done:false};TR.push({x:p.x,y:p.y,t:.25});try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()}
+ function move(e){if(!stroke)return;var p=pos(e);TR.push({x:p.x,y:p.y,t:.25});
+  if(!stroke.done&&state=="play"){var bt=2,bl=null;for(var k=0;k<LK.length;k++){var l=LK[k];if(l.dead||RP[l.r].cut)continue;var t=X(stroke.x,stroke.y,p.x,p.y,l.a.x,l.a.y,l.b.x,l.b.y);if(t!==false&&t<bt){bt=t;bl=l}}if(bl){cut(bl,(bl.a.x+bl.b.x)/2,(bl.a.y+bl.b.y)/2);stroke.done=true}}
+  stroke.x=p.x;stroke.y=p.y}
+ function up(){stroke=null}
+ function cut(l,x,y){l.dead=true;var r=RP[l.r];r.cut=true;burst(x,y,GC[r.j],10);burst(x,y,"#fff",5);vib(15);
+  var n=attached(),rb=$("rpRe");if(rb)rb.style.display=n?"":"none";if(n==0){tg=r.j;state="fall";tip("")}else if(n==1){var rj=RP.filter(function(q){return !q.cut})[0].j;tip("Ядро на тросі «"+GL[rj]+"» – ріж, щоб скинути")}else tip("Залишилось тросів: "+n)}
+ cv.addEventListener("pointerdown",down);cv.addEventListener("pointermove",move);cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+ /* ---------- результат ---------- */
+ function land(){state="res";var right=tg==lv.ci,q=lv.q,ex=q.e?String(q.e).replace(/<[^>]*>/g,""):"";res={g:tg,ok:right,t:0};
+  burst(lv.gw*(tg+.5),FY,right?P.g:P.p,26);burst(lv.gw*(tg+.5),FY,"#fff",10);vib(right?25:[30,40,30]);
+  if(right)st.sc++;else st.log.push(q);st.i++;tip("");var rb=$("rpRe");if(rb)rb.remove();
+  [].forEach.call(document.querySelectorAll("#rpQ .rpOp"),function(d,k){d.classList.add(k==lv.ci?"ok":k==tg?"no":"dim")});
+  var f=$("rpF");if(f){f.innerHTML="<div class='rpEx'><b>"+(right?"✔ Байт смакує ядро!":"✖ Не той шлюз · правильно: "+E(lv.ok))+"</b>"+E(ex)+"</div><button class='rpBt' id='rpNx'>"+(st.i>=N?"Підсумок ▶":"Наступне ядро ▶")+"</button>";$("rpNx").onclick=function(){if(st.i>=N)end();else{build(st.i);card()}}}}
+ function card(){var o=lv.opts,one=true;try{gs9("Ядро "+(st.i+1)+" з "+N)}catch(e){}
+  $("rpQ").innerHTML="<div class='rpQ'><span class='hd'>ЯДРО "+(st.i+1)+"/"+N+" · обери шлюз</span><h4>"+E(lv.q.q)+"</h4><div class='rpL'>"+o.map(function(t,k){return "<div class='rpOp'><i style='background:"+GC[k]+"'>"+GL[k]+"</i><span>"+E(t)+"</span></div>"}).join("")+"</div><div class='rpHow'>✂️ Переріж усі троси, крім правильного, а потім – і його.</div><button class='rpBt alt' id='rpRe' style='display:none'>↻ Почепити ядро заново</button><div id='rpF'></div></div>";$("rpRe").onclick=function(){if(state!="play")return;SR.forEach(function(x){if(x.got)st.stars--});build(st.i,lv.opts);hud();this.style.display="none"}}
+ /* ---------- малювання ---------- */
+ function drawRope(r,dead){var pts=[];}
+ function draw(){var c=cx;c.setTransform(DPR,0,0,DPR,0,0);c.drawImage(bg(),0,0,W,H);
+  /* шлюзи */
+  for(var j=0;j<lv.n;j++){var x0=j*lv.gw,gx=x0+lv.gw/2,col=GC[j],hot=res&&res.g==j,pw=lv.gw-22;
+   c.fillStyle=K;rr(c,gx-pw/2-4,FY+4,pw+8,H-FY,8);c.fill();
+   var pit=c.createLinearGradient(0,FY,0,H);pit.addColorStop(0,"#05021a");pit.addColorStop(1,"#1b1240");c.fillStyle=pit;rr(c,gx-pw/2,FY+8,pw,H-FY,6);c.fill();
+   c.globalAlpha=.35+.25*Math.sin(T*4+j);c.fillStyle=col;for(var a=0;a<3;a++){var ay=FY+16+a*12+((T*20)%12);if(ay>H-4)continue;c.beginPath();c.moveTo(gx-7,ay);c.lineTo(gx+7,ay);c.lineTo(gx,ay+6);c.fill()}c.globalAlpha=1;
+   c.strokeStyle=col;c.lineWidth=3;rr(c,gx-pw/2,FY+8,pw,H-FY,6);c.stroke();
+   c.fillStyle=K;rr(c,gx-15,FY-29,30,22,7);c.fill();c.fillStyle=col;rr(c,gx-13,FY-31,30-4,20,6);c.fill();
+   c.fillStyle=K;c.font="900 15px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(GL[j],gx,FY-20.5);
+   if(hot){var a2=Math.min(1,res.t*3);c.globalAlpha=a2*.5;c.fillStyle=res.ok?P.g:P.p;rr(c,gx-pw/2,FY+8,pw,H-FY,6);c.fill();c.globalAlpha=1}
+   if(j<lv.n-1){var dx=x0+lv.gw;c.fillStyle=K;c.fillRect(dx-5,FY-12,10,H-FY+12);c.fillStyle="#5a4aa0";c.fillRect(dx-3,FY-10,6,H-FY+10)}}
+  if(res&&res.ok)byte(lv.gw*(res.g+.5),res.t);
+  if(res&&!res.ok){var gx2=lv.gw*(res.g+.5),a3=Math.min(1,res.t*3);c.globalAlpha=a3;c.strokeStyle="#fff";c.lineWidth=5;c.lineCap="round";c.beginPath();c.moveTo(gx2-9,FY+22);c.lineTo(gx2+9,FY+40);c.moveTo(gx2+9,FY+22);c.lineTo(gx2-9,FY+40);c.stroke();c.globalAlpha=1;
+   var gc=lv.gw*(lv.ci+.5);c.globalAlpha=.5+.4*Math.sin(res.t*8);c.strokeStyle=P.g;c.lineWidth=4;rr(c,gc-lv.gw/2+9,FY+6,lv.gw-18,H-FY,8);c.stroke();c.globalAlpha=1}
+  /* зірки */
+  SR.forEach(function(s){if(s.got)return;var y=s.y+Math.sin(T*2.4+s.b)*3,gl=c.createRadialGradient(s.x,y,1,s.x,y,16);gl.addColorStop(0,"rgba(255,215,94,.55)");gl.addColorStop(1,"rgba(255,215,94,0)");c.fillStyle=gl;c.fillRect(s.x-16,y-16,32,32);
+   c.save();c.translate(s.x,y);c.rotate(Math.sin(T*1.5+s.b)*.25);starP(c,0,0,10,4.4);c.fillStyle=P.y;c.fill();c.lineWidth=2.5;c.strokeStyle=K;c.stroke();starP(c,-1.5,-1.5,4,1.8);c.fillStyle="#fff7d1";c.fill();c.restore()});
+  /* троси */
+  RP.forEach(function(r){var segs=[],cur=[];r.lk.forEach(function(l){if(l.dead){if(cur.length)segs.push(cur);cur=[];return}if(!cur.length)cur.push(l.a);cur.push(l.b)});if(cur.length)segs.push(cur);
+   segs.forEach(function(s){if(s.length<2)return;c.lineCap="round";c.lineJoin="round";c.beginPath();s.forEach(function(p,k){c[k?"lineTo":"moveTo"](p.x,p.y)});
+    c.strokeStyle=K;c.lineWidth=6;c.stroke();c.strokeStyle=GC[r.j];c.lineWidth=3.2;c.stroke();c.setLineDash([3,4]);c.lineDashOffset=-r.j*2;c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=1.3;c.stroke();c.setLineDash([])});
+   /* кріплення */
+   var px=r.px,py=r.py;c.fillStyle=K;c.fillRect(px-4,22,8,py-22);c.fillStyle="#7c6cd0";c.fillRect(px-2,22,4,py-22);
+   c.fillStyle=K;rr(c,px-12,20,24,9,3);c.fill();c.fillStyle="#9b8bff";rr(c,px-10,21,20,5,2);c.fill();
+   c.fillStyle=K;c.beginPath();c.arc(px,py,9,0,7);c.fill();c.fillStyle=r.cut?"#6b6390":GC[r.j];c.beginPath();c.arc(px,py,6.5,0,7);c.fill();
+   c.fillStyle=K;c.font="900 9px system-ui,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(GL[r.j],px,py+.5)});
+  /* ядро */
+  if(!(res&&res.t>.15)){var x=core.x,y=core.y,R=core.r,pu=1+.08*Math.sin(T*6);
+   var gl=c.createRadialGradient(x,y,2,x,y,R*2.6*pu);gl.addColorStop(0,"rgba(94,231,255,.55)");gl.addColorStop(1,"rgba(94,231,255,0)");c.fillStyle=gl;c.beginPath();c.arc(x,y,R*2.6*pu,0,7);c.fill();
+   c.fillStyle=K;c.beginPath();c.arc(x,y,R+3,0,7);c.fill();var og=c.createRadialGradient(x-4,y-5,1,x,y,R);og.addColorStop(0,"#ffffff");og.addColorStop(.35,"#bff6ff");og.addColorStop(.75,"#5ee7ff");og.addColorStop(1,"#2a7fb0");c.fillStyle=og;c.beginPath();c.arc(x,y,R,0,7);c.fill();
+   c.strokeStyle="rgba(27,21,51,.35)";c.lineWidth=1.2;c.beginPath();for(var k=0;k<6;k++){var a=T*1.2+k*Math.PI/3;c.moveTo(x+Math.cos(a)*4,y+Math.sin(a)*4);c.lineTo(x+Math.cos(a)*R*.9,y+Math.sin(a)*R*.9)}c.stroke();
+   c.fillStyle="#fff";c.beginPath();c.arc(x,y,3.4,0,7);c.fill();
+   c.save();c.translate(x,y);c.rotate(T*2);c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=1.5;c.beginPath();c.ellipse(0,0,R+7,4.5,0,0,7);c.stroke();c.fillStyle=P.y;c.beginPath();c.arc(R+7,0,2.4,0,7);c.fill();c.fillStyle=P.p;c.beginPath();c.arc(-R-7,0,2.4,0,7);c.fill();c.restore()}
+  /* сліди та іскри */
+  if(TR.length>1){c.lineCap="round";for(var k=1;k<TR.length;k++){var a=TR[k-1],b=TR[k];c.globalAlpha=Math.max(0,b.t/.25);c.strokeStyle="#fff";c.lineWidth=5*b.t/.25+1;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.strokeStyle=P.c;c.lineWidth=2;c.stroke()}c.globalAlpha=1}
+  FX.forEach(function(f){c.globalAlpha=Math.min(1,f.t*2);c.fillStyle=f.c;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()});c.globalAlpha=1}
+ function byte(x,t){var c=cx,u=Math.min(1,t*2.2),y=FY+30-u*46,ch=Math.sin(t*14)>0;c.save();c.beginPath();c.rect(x-lv.gw/2,0,lv.gw,FY+8);c.rect(x-lv.gw/2,FY+8,lv.gw,H);c.clip();
+  c.translate(x,y);c.lineWidth=2.5;c.strokeStyle=K;
+  c.fillStyle="#efeaff";c.beginPath();c.moveTo(0,-36);c.lineTo(0,-44);c.stroke();c.fillStyle=P.p;c.beginPath();c.arc(0,-46,4,0,7);c.fill();c.stroke();
+  c.fillStyle="#ff5d8f";rr(c,-27,-22,8,16,3);c.fill();c.stroke();rr(c,19,-22,8,16,3);c.fill();c.stroke();
+  var hg=c.createLinearGradient(-20,-36,20,20);hg.addColorStop(0,"#ffffff");hg.addColorStop(1,"#b9b0e6");c.fillStyle=hg;rr(c,-21,-36,42,46,16);c.fill();c.stroke();
+  c.fillStyle="#241a4d";rr(c,-15,-29,30,16,8);c.fill();c.fillStyle=P.c;
+  if(u>=1){c.strokeStyle=P.c;c.lineWidth=2.2;c.lineCap="round";c.beginPath();c.moveTo(-10,-19);c.lineTo(-6,-23);c.lineTo(-2,-19);c.moveTo(2,-19);c.lineTo(6,-23);c.lineTo(10,-19);c.stroke()}else{c.beginPath();c.arc(-6,-21,2.6,0,7);c.arc(6,-21,2.6,0,7);c.fill()}
+  c.strokeStyle=K;c.lineWidth=2.5;c.fillStyle="#2b1233";rr(c,-9,-8,18,ch?11:4,4);c.fill();c.stroke();
+  if(ch){c.fillStyle="#fff";c.fillRect(-6,-8,4,3);c.fillRect(2,-8,4,3)}
+  c.restore();
+  if(u>=1&&Math.random()<.25)burst(x+(Math.random()-.5)*30,FY-20,[P.y,P.c,P.g][Math.floor(Math.random()*3)],1)}
+ function loop(t){if(!cv.isConnected){cancelAnimationFrame(raf);return}raf=requestAnimationFrame(loop);var dt=Math.min(.05,(t-(last||t))/1000);last=t;T+=dt;acc+=dt;var n=0;while(acc>=1/60&&n<4){step(1/60);acc-=1/60;n++}
+  TR.forEach(function(p){p.t-=dt});TR=TR.filter(function(p){return p.t>0});draw()}
+ function end(){state="end";cancelAnimationFrame(raf);var sr=st.stars>=N?3:st.stars>=Math.ceil(N*.6)?2:st.stars>0?1:0,pc=st.sc/N;
+  try{gs9("Байт нагодований")}catch(e){}window.scrollTo(0,0);
+  document.querySelector(".rp9").innerHTML="<div class='rpEnd'><h3>"+(pc==1?"Байт ситий і щасливий!":pc>=.6?"Майже нагодували!":"Байт ще голодний")+"</h3><div class='rpStars'>"+"★★★".slice(0,sr)+"<span style='opacity:.25'>"+"★★★".slice(sr)+"</span></div>"
+   +"<p>Правильних шлюзів: <b>"+st.sc+" з "+N+"</b></p><p>Зібрано зірок: <b>"+st.stars+"</b></p>"
+   +(st.log.length?"<div class='rpRv'>"+st.log.map(function(q){return "<div>"+E(q.q)+"<br>✅ <b>"+E(q.a[0])+"</b></div>"}).join("")+"</div>":"")
+   +"<button class='rpBt' id='rpFin'>Забрати результат ▶</button></div>";
+  $("rpFin").onclick=function(){this.disabled=true;fin9(st.sc,N)}}
+ build(0);card();hud();raf=requestAnimationFrame(loop)};
+try{if(typeof GI!="undefined")GI.rope9=["✂️","Ядро для Байта"]}catch(e){}
 })();
 
 /* ===== 8 клас · комікс-шапки для нових складних ігор (сцена теми + герой гри + назва) ===== */
