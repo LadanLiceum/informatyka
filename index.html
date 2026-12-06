@@ -15943,7 +15943,7 @@ try{var L=LES[19];if(L&&L.g){L.g.pop();L.g.push({type:"rc",title:"Космічн
 /* Розстановка складних ігор по всіх уроках 9 класу: ротація sab → qr → cl → wr → rc (без повторів поруч). Контент уроків без власного наповнення збирається з пулу питань уроку. */
 (function(){
 var X=window.SB9;if(!X)return;var esc=X.esc,shf=X.shf;
-var ROT=["sab","qr","cl","wr","rc","gb","geo8","sling9"],TT={geo8:"Геометрі-ритм",sling9:"Глюк-рогатка",sab:"Саботажник",qr:"Втеча з модуля",cl:"Колонія",wr:"Проводка",rc:"Космічні перегони",gb:"Гравітаційний більярд"};
+var ROT=["sab","qr","cl","wr","rc","gb","geo8","sling9","td9"],TT={geo8:"Геометрі-ритм",sling9:"Глюк-рогатка",td9:"Оборона станції",sab:"Саботажник",qr:"Втеча з модуля",cl:"Колонія",wr:"Проводка",rc:"Космічні перегони",gb:"Гравітаційний більярд"};
 var HAND={14:1,15:1,16:1,17:1,18:1,19:1};
 function norm(k){var seen={},o=[];function add(x){if(!x||!x.q||!x.a||x.a.length<2)return;var q=String(x.q).replace(/^Правда чи хибно\?\s*/,""),tf=/^Правда чи хибно/.test(x.q);if(seen[q])return;seen[q]=1;o.push({q:q,a:x.a.slice(),e:x.e||"",tf:tf})}
  try{(GX.poolAll(k)||[]).forEach(add)}catch(e){}try{(LES[k].q||[]).forEach(add)}catch(e){}return o}
@@ -15977,8 +15977,8 @@ function mkWr(P){var pr=P.filter(function(x){return !x.tf&&x.q.length<=64&&x.a[0
  return {name:"Проводка станції",energy:5,panels:pn}}
 var MK={sab:mkSab,qr:mkQr,cl:mkCl,wr:mkWr,rc:mkRc,gb:mkRc};window.DIST9MK={norm:norm,sab:mkSab,qr:mkQr,cl:mkCl,wr:mkWr,rc:mkRc};
 var done=[];
-for(var k=1;k<=52;k++){if(HAND[k])continue;var L=LES[k];if(!L||!L.g)continue;var ty=ROT[(((k-15)%8)+8)%8],P=norm(k),it;
- if(ty=="sling9"){var ix1=-1;for(var i1=L.g.length-1;i1>=0;i1--){if(/^(s_|n_)/.test(L.g[i1].type)){ix1=i1;break}}if(ix1<0)ix1=L.g.length-1;L.g.splice(ix1,1);L.g.push({type:"sling9",title:"Глюк-рогатка"});done.push(k+":sling9");continue}
+for(var k=1;k<=52;k++){if(HAND[k])continue;var L=LES[k];if(!L||!L.g)continue;var ty=ROT[(((k-15)%9)+9)%9],P=norm(k),it;
+ if(ty=="sling9"||ty=="td9"){var ix1=-1;for(var i1=L.g.length-1;i1>=0;i1--){if(/^(s_|n_)/.test(L.g[i1].type)){ix1=i1;break}}if(ix1<0)ix1=L.g.length-1;L.g.splice(ix1,1);L.g.push({type:ty,title:TT[ty]});done.push(k+":"+ty);continue}
  if(ty=="geo8"){var R=P.filter(function(x){return !x.tf&&x.a.length>=2}).map(function(x){return {q:x.q,o:x.a.slice(),a:0,w:x.e||""}});if(R.length<3){ty="rc"}else{var ix0=-1;for(var i0=L.g.length-1;i0>=0;i0--){if(/^(s_|n_)/.test(L.g[i0].type)){ix0=i0;break}}if(ix0<0)ix0=L.g.length-1;L.g.splice(ix0,1);L.g.push({type:"geo8",title:"Геометрі-ритм",rounds:R,v:k});done.push(k+":geo8");continue}}
  try{it=(k==1&&ty=="qr"&&window.CP9&&CP9.qr)?CP9.qr:MK[ty](P,k)}catch(e){continue}
  var ix=-1;for(var i=L.g.length-1;i>=0;i--){if(/^(s_|n_)/.test(L.g[i].type)){ix=i;break}}if(ix<0)ix=L.g.length-1;
