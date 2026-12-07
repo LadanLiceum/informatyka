@@ -1,4 +1,4 @@
-const C="inf-v217",F="inf-fonts-v1",SHELL=["./","index.html","manifest.json","icon.svg","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const C="inf-v218",F="inf-fonts-v1",SHELL=["./","index.html","manifest.json","icon.svg","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>0)))));self.skipWaiting()});
 /* при оновленні переносимо вже завантажені уроки (packs) зі старого кешу, щоб «Завантажити всі уроки» не злітало після кожної версії */
 function carry(nc,o){return caches.open(o).then(oc=>oc.keys().then(rs=>Promise.all(rs.filter(q=>q.url.indexOf("/packs/")>=0).map(q=>nc.match(q,{ignoreSearch:true}).then(m=>{if(m)return 0;return oc.match(q).then(res=>res?nc.put(q,res):0)})))))}
