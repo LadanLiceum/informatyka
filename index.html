@@ -15821,7 +15821,7 @@ html body .card:has(.rq),html body #app .card:has(.rq){background:transparent!im
 .card:has(.rq)>h2,.card:has(.rq)>p.mut{display:none!important}\
 html body #app #gb>.rq,html body #app .rq.sb{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}\
 .rq{max-width:560px;margin:0 auto;color:#fff}.rq *{box-sizing:border-box}\
-.rq .rcHud{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0}\
+.rq .rcHud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}\
 .rq .rcHud div{border:3px solid "+K+";border-radius:12px;background:#241a6b;padding:6px 4px 5px;text-align:center;box-shadow:0 3px 0 "+K+"}\
 .rq .rcHud small{display:block;font:800 9px inherit;letter-spacing:.08em;color:#e3defc!important;text-transform:uppercase}\
 .rq .rcHud b{display:block;font:900 17px monospace;color:#fff!important;margin-top:1px}\
@@ -15841,6 +15841,7 @@ html body #app #gb>.rq,html body #app .rq.sb{background:transparent!important;bo
 .rq .rcMs b{color:"+YE+"!important}\
 .rq .sbBtn{width:100%!important;margin:0!important;display:flex;align-items:center;justify-content:center;text-align:center!important}";
 function inj(){X.inj();if(document.getElementById("rccss"))return;var s=document.createElement("style");s.id="rccss";s.textContent=CSS;document.head.appendChild(s)}
+var TS=.6;/* уповільнення гонки: більше часу на відповідь */
 var NG=8,GAP=720,TOT=NG*GAP+420,VB=54;
 /* спільна фізика для гри й симуляції */
 function mkRace(acc){var r={t:0,z:0,v:VB,tb:0,tc:0,pl:1,done:null,gi:0,fin:[],
@@ -15889,11 +15890,11 @@ GM.rc=function(g){inj();var D=g.items,Q=D.q,S=null,raf=0,QP=[],qi=0;
  function qshow(){var gi=curG(),G=S.gs[gi],h='<h4>'+esc(G.q.q)+'</h4>';
   for(var i=0;i<3;i++)h+='<button class="rcOp" data-l="'+i+'"><b style="background:'+LC[i]+'">'+LT[i]+'</b><span>'+esc(G.q.o[G.ord[i]])+'</span></button>';
   var q=document.getElementById("rcQ");q.innerHTML=h;q.onclick=function(e){var b=e.target.closest(".rcOp");if(b)lane(+b.dataset.l)};lane(S.pl)}
- function hud(){var R=S.R,rk=rank(R);document.getElementById("rcHud").innerHTML='<div><small>Місце</small><b>'+rk+'/5</b></div><div><small>Швидкість</small><b>'+Math.round(R.v*3)+'</b></div><div><small>Відповідей</small><b>'+S.ok+'/'+S.tot+'</b></div>';
+ function hud(){var R=S.R,rk=rank(R);document.getElementById("rcHud").innerHTML='<div><small>Місце</small><b>'+rk+'/5</b></div><div><small>Швидкість</small><b>'+Math.round(R.v*3)+'</b></div><div><small>Відповідей</small><b>'+S.ok+'/'+S.tot+'</b></div>'+(R.gi<NG?'<div><small>Час</small><b>'+Math.max(0,Math.ceil(((R.gi+1)*GAP-R.z)/Math.max(20,R.v)/TS))+' с</b></div>':'<div><small>Час</small><b>—</b></div>');
   var t='<em>ФІНІШ</em>';var cols=[RD,"#7af3c4",YE,"#c9b8ff"];R.riv.forEach(function(o,i){t+='<i style="left:'+Math.max(3,Math.min(96,100*o.z/TOT))+'%;background:'+cols[i]+'"></i>'});t+='<i style="left:'+Math.max(3,Math.min(96,100*R.z/TOT))+'%;background:'+OR+';width:18px;height:18px;margin:-9px 0 0 -9px;z-index:2"></i>';document.getElementById("rcTk").innerHTML=t;var e=document.getElementById("rcG");if(e)e.textContent=Math.min(R.gi+1,NG)}
  function gate(gi){var G=S.gs[gi],ok=S.pl==G.cl;S.tot++;if(ok){S.ok++;S.pop={t:"ТУРБО",c:MI,a:1.2};S.flash=.5;msg("<b>Правильно.</b> "+esc(G.q.e))}else{S.pop={t:"ЗІТКНЕННЯ",c:RD,a:1.2};S.shake=.6;msg("<b>Хибно.</b> "+esc(G.q.e))}
   return ok}
- function loop(){if(!root()||S.over)return;var now=performance.now(),dt=Math.min(.05,(now-S.last)/1000);S.last=now;var R=S.R,gi0=R.gi;
+ function loop(){if(!root()||S.over)return;var now=performance.now(),dt=Math.min(.05,(now-S.last)/1000)*TS;S.last=now;var R=S.R,gi0=R.gi;
   S.px+=(S.pl-S.px)*Math.min(1,dt*8);var pl=Math.round(S.px);
   var z0=R.z;step(R,dt,function(i){return gate(i)});
   S.obj.forEach(function(o){if(!o.hit&&o.z>z0&&o.z<=R.z&&o.l==pl&&Math.abs(S.px-o.l)<.6){o.hit=true;if(o.t=="a"){R.tc=Math.max(R.tc,.9);R.tb=0;S.shake=.35;S.pop={t:"АСТЕРОЇД",c:RD,a:1}}else{R.tb=Math.max(R.tb,1.1);S.pop={t:"ПРИСКОРЮВАЧ",c:YE,a:1}}}});
