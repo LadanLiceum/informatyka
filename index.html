@@ -7433,6 +7433,118 @@ GM.mc_dungeon=function(g){var N=8,qs=Q(N);if(qs.length<3)return fin9(0,1);N=qs.l
  gen();requestAnimationFrame(lp)};
 })();
 
+/* ===== 6 клас · складна гра «Розкопки археолога» (замість «Вагонеток») =====
+   Ділянка 6×6, під піском 4 артефакти. Правильна відповідь = 1 удар кайлом.
+   Розкопана клітинка або відкриває артефакт, або стає підказкою: колір = відстань, стрілка = напрям до найближчого артефакту.
+   Біля кожного артефакту з самого початку відкрита «гаряча» клітинка зі стрілкою, тож 8 правильних відповідей завжди вистачає на всі 4 знахідки.
+   Бал = правильні відповіді / N (знахідки впливають лише на зірки й колекцію). */
+(function(){
+if(!window.GM||!window.MC)return;
+var M=window.MC;
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var P={k:"#1e1e1e",K:"#3a2a1a",o:"#c8643c",O:"#f0a070",q:"#8e3f22",y:"#ffd84d",Y:"#e0a820",u:"#a8740c",w:"#fff8ec",s:"#f5e1d0",S:"#e0b8a0",T:"#b98a6e",g:"#6a6a6a",G:"#9a9a9a",n:"#7a5230",N:"#a87848",c:"#cfc6b0",C:"#9e927a",e:"#5c8fd6",E:"#9cc4ff",r:"#c43c3c",R:"#ff7a7a",h:"#c9a46a",H:"#8a6a3a",b:"#3a7a2a",B:"#6a4a2a",d:"#2d2d2d",f:"#e8c49a",F:"#b07a50",x:"#5a8f3c",X:"#2e5a22"};
+function spr(cx,rows,x,y,u){for(var j=0;j<rows.length;j++){var r=rows[j];for(var i=0;i<r.length;i++){var ch=r.charAt(i);if(ch=="."||!P[ch])continue;cx.fillStyle=P[ch];cx.fillRect(Math.round(x+i*u),Math.round(y+j*u),Math.ceil(u),Math.ceil(u))}}}
+/* артефакти 12×12 */
+var ART=[
+ {n:"Амфора",d:"Глиняна посудина для олії й вина",r:["....kkkk....","....kOok....","..kk.kk.kk..",".koqk..kqok.",".kok.kk.kok.","..kkooookk..","..koOooook..",".koOoooooqk.",".kooooooqqk.","..koooooqk..","...kooooqk..","....kkkkk..."]},
+ {n:"Монета",d:"Давня срібно-золота монета",r:["....kkkk....","..kkyyyykk..",".kyYyyyyYyk.",".kyyuuuuyyk.","kyyuyyyyuyyk","kyyuyYYyuyyk","kyyuyYYyuyyk","kyyuyyyyuyyk",".kyyuuuuyyk.",".kyYyyyyYyk.","..kkyyyykk..","....kkkk...."]},
+ {n:"Аммоніт",d:"Скам’яніла мушля – їй мільйони років",r:["....kkkk....","..kksssskk..",".ksSSSSSSsk.","ksSkkkkkSSsk","ksSkSSSSkSsk","ksSkSkkSkSsk","ksSkSkSSkSsk","ksSkSSSkkSsk","ksSkkkkkSSsk",".ksSSSSSSsk.","..kksssskk..","....kkkk...."]},
+ {n:"Наконечник",d:"Кам’яний наконечник стріли",r:[".....kk.....","....kGGk....","...kGggGk...","..kGgGggGk..","..kgGggGgk..","...kgggGk...","....kggk....","....knnk....","....kNnk....","....knnk....","....kNnk....",".....kk....."]},
+ {n:"Перстень",d:"Перстень із синім камінцем",r:["....kkkk....","...keEEek...","...kEeeEk...","....kkkk....","..kkyyyykk..",".kyYk..kyYk.",".kyk....kyk.",".kyk....kyk.",".kYyk..kyYk.","..kkyyyykk..","....kkkk....","............"]},
+ {n:"Глиняна табличка",d:"Табличка з давніми знаками",r:["kkkkkkkkkkkk","kfffffffffFk","kfFfFFfFfFFk","kffffffffffk","kfFFfFfFFfFk","kffffffffffk","kfFfFFFfFfFk","kffffffffffk","kfFFfFfFFFfk","kffffffffffk","kFFFFFFFFFFk","kkkkkkkkkkkk"]}];
+/* археолог (власний персонаж): капелюх, окуляри, сорочка хакі */
+var ARCH=["...hhhhh....","..hhhhhhh...",".HHHHHHHHH..","...ffffff...","...fdfdff...","...ffffff...","....fFFf....","..hhhhhhh...",".fhhNhhhhf..",".fhhhhhhhf..",".fhhhhhhhf..","..BBBBBBB...","..BB...BB...","..BB...BB...","..KK...KK..."];
+var PICK0=["..GGGGG.","..G....G","....n...","...n....","..n.....",".n......"],PICK1=["........","...n....","...n....","...n....","GGGnGGG.","G.....G."];
+var CSS="<style>html body #app .mc .dgH{display:flex;gap:6px;margin:6px 0}html body #app .mc .dgH div{flex:1;background:#8b8b8b;border:3px solid #1e1e1e;box-shadow:inset 2px 2px 0 #c6c6c6,inset -2px -2px 0 #555;text-align:center;padding:4px 2px;font:900 11px monospace;color:#fff;text-shadow:2px 2px 0 #3a3a3a}html body #app .mc .dgH b{display:block;font-size:17px;color:#ffe066}"
++"html body #app .mc .dgM{min-height:40px;text-align:center;font-weight:900;margin:6px 0;color:#fff;text-shadow:2px 2px 0 #000;line-height:1.3}html body #app .mc .dgL{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font:900 11px monospace;color:#fff;text-shadow:1px 1px 0 #000;margin:4px 0}html body #app .mc .dgL i{display:inline-block;width:11px;height:11px;border:2px solid #000;margin-right:3px;vertical-align:-2px}"
++"html body #app .mc .dgE{background:#c6c6c6;border:4px solid #000;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555;color:#222;padding:10px;margin:8px 0;font-weight:800}html body #app .mc .dgE h3{margin:0 0 6px;color:#222}html body #app .mc .dgE .st{font-size:28px;color:#e0a820;text-shadow:2px 2px 0 #000;letter-spacing:4px}html body #app .mc .dgE .rv div{margin:6px 0;font-size:13px}"
++"html body #app .mc .dgB{display:block;width:100%;margin:8px 0;padding:11px;background:#5aa02c!important;border:3px solid #1e1e1e!important;border-radius:0!important;box-shadow:inset 3px 3px 0 #8fd25a,inset -3px -3px 0 #2f6a14!important;color:#fff!important;font-weight:900;font-size:15px;text-shadow:2px 2px 0 #2f6a14;text-align:center}</style>";
+var HC=["#ff3b2e","#ff9a2e","#ffd84d","#5ea8ff"],HN=["гаряче","тепло","прохолодно","холодно"];
+GM.mc_dig=function(g){
+ var qs=sh(GQ(CUR9,8)||[]).filter(function(q){return q&&q.q&&q.a&&q.a.length>=2});var N=Math.min(8,qs.length);if(!N){fin9(0,1);return}qs=qs.slice(0,N);
+ var A=Math.min(4,N),GN=6,CS=56,OX=12,OY=104,W=360,H=OY+GN*CS+14;
+ /* розкладка: артефакти далеко один від одного (Чебишев ≥3) */
+ var arts=[],kinds=sh([0,1,2,3,4,5]).slice(0,A);
+ for(var tries=0;tries<500&&arts.length<A;tries++){var r=Math.floor(Math.random()*GN),c=Math.floor(Math.random()*GN);if(arts.every(function(a){return Math.max(Math.abs(a.r-r),Math.abs(a.c-c))>=3}))arts.push({r:r,c:c,k:kinds[arts.length],got:false})}
+ while(arts.length<A){var r2=Math.floor(Math.random()*GN),c2=Math.floor(Math.random()*GN);if(!arts.some(function(a){return a.r==r2&&a.c==c2}))arts.push({r:r2,c:c2,k:kinds[arts.length],got:false})}
+ var cell=[];for(var r=0;r<GN;r++){cell.push([]);for(var c=0;c<GN;c++)cell[r].push({dug:false,crack:0,t:0})}
+ function artAt(r,c){for(var i=0;i<arts.length;i++)if(arts[i].r==r&&arts[i].c==c)return arts[i];return null}
+ function inb(r,c){return r>=0&&c>=0&&r<GN&&c<GN}
+ /* стартові підказки: по одній «гарячій» клітинці біля кожного артефакту */
+ arts.forEach(function(a){var nb=[];for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;var r=a.r+dr,c=a.c+dc;if(inb(r,c)&&!artAt(r,c))nb.push([r,c])}var p=nb[Math.floor(Math.random()*nb.length)];if(p)cell[p[0]][p[1]].dug=true});
+ for(var ex=0,tr=0;ex<2&&tr<200;tr++){var r3=Math.floor(Math.random()*GN),c3=Math.floor(Math.random()*GN);if(!cell[r3][c3].dug&&!artAt(r3,c3)){cell[r3][c3].dug=true;ex++}}
+ function near(r,c){var best=null,bd=99;arts.forEach(function(a){if(a.got)return;var d=Math.max(Math.abs(a.r-r),Math.abs(a.c-c));if(d<bd){bd=d;best=a}});return best?{a:best,d:bd}:null}
+ var st={qi:0,ok:0,picks:0,mode:"ask",found:0,log:[],swing:0,shake:0,fx:[],sel:null,pulse:0,arch:{x:0,tx:0}},raf=0,T=0,last=0;
+ var el=M.frame(g.title||"Розкопки археолога","",CSS+"<div class='dgH'><div>КАЙЛО<b id='dgP'>×0</b></div><div>ЗНАХІДКИ<b id='dgF'>0/"+A+"</b></div><div>ПИТАННЯ<b id='dgQ'>1/"+N+"</b></div></div><canvas id='dgC'></canvas><div class='dgL'><span><i style='background:"+HC[0]+"'></i>поруч</span><span><i style='background:"+HC[1]+"'></i>тепло</span><span><i style='background:"+HC[2]+"'></i>прохолодно</span><span><i style='background:"+HC[3]+"'></i>далеко</span><span>➜ напрям</span></div><div class='dgM' id='dgM'></div><div id='dgA'></div>");
+ if(!el)return;
+ var cv=document.getElementById("dgC"),cx=M.setup(cv,W*2,H*2);cx.scale(2,2);
+ /* фон кешуємо */
+ var BG=document.createElement("canvas");BG.width=W*2;BG.height=H*2;(function(){var b=BG.getContext("2d");b.scale(2,2);b.imageSmoothingEnabled=false;
+  var g1=b.createLinearGradient(0,0,0,OY);g1.addColorStop(0,"#5aa9ff");g1.addColorStop(1,"#cde9ff");b.fillStyle=g1;b.fillRect(0,0,W,OY);
+  b.fillStyle="#fff";[[40,18],[150,28],[270,14]].forEach(function(p){b.fillRect(p[0],p[1],34,8);b.fillRect(p[0]+8,p[1]-6,20,6);b.fillRect(p[0]+4,p[1]+8,26,4)});
+  b.fillStyle="#9fc27a";for(var x=0;x<W;x+=8){var hh=10+Math.round(8*Math.sin(x*.03)+5*Math.sin(x*.11));b.fillRect(x,OY-34-hh,8,hh+10)}
+  b.fillStyle="#d9bf7a";b.fillRect(0,OY-28,W,28);for(var i=0;i<60;i++){b.fillStyle=i%2?"#cdb06a":"#e8d091";b.fillRect((i*37)%W,OY-28+(i*13)%26,4,2)}
+  /* намет */
+  b.fillStyle="#1e1e1e";b.beginPath();b.moveTo(250,OY-26);b.lineTo(292,OY-74);b.lineTo(334,OY-26);b.closePath();b.fill();
+  for(var s=0;s<6;s++){b.fillStyle=s%2?"#f2efe6":"#d8633a";b.beginPath();b.moveTo(254+s*12.7,OY-28);b.lineTo(292,OY-70);b.lineTo(254+(s+1)*12.7,OY-28);b.closePath();b.fill()}
+  b.fillStyle="#3a2a1a";b.beginPath();b.moveTo(284,OY-28);b.lineTo(292,OY-46);b.lineTo(300,OY-28);b.closePath();b.fill();
+  b.fillStyle="#7a5230";b.fillRect(291,OY-84,2,12);b.fillStyle="#ffd84d";b.fillRect(293,OY-84,10,6);
+  /* відро й сито */
+  b.fillStyle="#1e1e1e";b.fillRect(214,OY-26,18,16);b.fillStyle="#9a9a9a";b.fillRect(216,OY-24,14,12);b.fillStyle="#d9bf7a";b.fillRect(216,OY-24,14,4);
+  b.fillStyle="#1e1e1e";b.fillRect(186,OY-18,24,8);b.fillStyle="#a87848";b.fillRect(188,OY-16,20,4);for(var q=0;q<5;q++){b.fillStyle="#5a3a1a";b.fillRect(189+q*4,OY-15,1,2)}
+  /* мотузка-огорожа */
+  b.fillStyle="#7a5230";[[6,OY-22],[W-10,OY-22]].forEach(function(p){b.fillRect(p[0],p[1],4,22)});b.fillStyle="#ff5d3a";for(var x2=10;x2<W-10;x2+=10)b.fillRect(x2,OY-18+((x2/10)%2),6,2);
+  /* рамка ділянки */
+  b.fillStyle="#1e1e1e";b.fillRect(OX-6,OY-6,GN*CS+12,GN*CS+12);b.fillStyle="#6b4a2a";b.fillRect(OX-4,OY-4,GN*CS+8,GN*CS+8);
+  b.fillStyle="#3a2a1a";b.fillRect(0,OY+GN*CS+6,W,H);
+  /* пісок під клітинками */
+  for(var r=0;r<GN;r++)for(var c=0;c<GN;c++){var x=OX+c*CS,y=OY+r*CS;M.blk(b,"sand",x,y,CS);b.fillStyle="rgba(0,0,0,"+(((r+c)%2)*.05)+")";b.fillRect(x,y,CS,CS)}
+ })();
+ function pit(x,y){/* яма: темний ґрунт із тінню */M.blk(cx,"dirt",x+2,y+2,CS-4);cx.fillStyle="rgba(0,0,0,.35)";cx.fillRect(x+2,y+2,CS-4,8);cx.fillRect(x+2,y+2,6,CS-4);cx.fillStyle="rgba(255,255,255,.12)";cx.fillRect(x+2,y+CS-6,CS-4,4)}
+ function arrow(x,y,dr,dc,col){var ang=Math.atan2(dr,dc);cx.save();cx.translate(x,y);cx.rotate(ang);cx.fillStyle="#1e1e1e";cx.fillRect(-11,-4,16,8);cx.beginPath();cx.moveTo(4,-10);cx.lineTo(15,0);cx.lineTo(4,10);cx.closePath();cx.fill();cx.fillStyle=col;cx.fillRect(-9,-2,14,4);cx.beginPath();cx.moveTo(6,-6);cx.lineTo(12,0);cx.lineTo(6,6);cx.closePath();cx.fill();cx.restore()}
+ function draw(){cx.setTransform(2,0,0,2,0,0);var sk=st.shake>0?(Math.random()-.5)*5*st.shake:0;cx.translate(sk,0);cx.drawImage(BG,0,0,W,H);
+  for(var r=0;r<GN;r++)for(var c=0;c<GN;c++){var x=OX+c*CS,y=OY+r*CS,ce=cell[r][c],a=artAt(r,c);
+   if(ce.dug){pit(x,y);if(a){var u=3.4,bob=Math.sin(T*3+r)*1.2;cx.fillStyle="rgba(255,240,170,"+(.25+.15*Math.sin(T*4))+")";cx.fillRect(x+4,y+4,CS-8,CS-8);spr(cx,ART[a.k].r,x+CS/2-6*u,y+CS/2-6*u+bob,u);
+     if(Math.sin(T*5+c)>.6){cx.fillStyle="#fff";cx.fillRect(x+CS-14,y+8,3,9);cx.fillRect(x+CS-17,y+11,9,3)}}
+    else{var nr=near(r,c);if(nr){var d=nr.d,ci=d<=1?0:d==2?1:d==3?2:3;cx.fillStyle="#1e1e1e";cx.fillRect(x+CS/2-14,y+CS/2-14,28,28);cx.fillStyle=HC[ci];cx.fillRect(x+CS/2-12,y+CS/2-12,24,24);cx.fillStyle="rgba(255,255,255,.35)";cx.fillRect(x+CS/2-12,y+CS/2-12,24,4);
+      arrow(x+CS/2,y+CS/2,Math.sign(nr.a.r-r),Math.sign(nr.a.c-c),"#fff")}else{cx.fillStyle="rgba(0,0,0,.25)";cx.fillRect(x+CS/2-6,y+CS/2-6,12,12)}}}
+   else if(ce.crack>0){var k=Math.min(3,Math.floor(ce.crack*4));cx.strokeStyle="#5a3a1a";cx.lineWidth=2;cx.beginPath();for(var q=0;q<=k;q++){cx.moveTo(x+10+q*9,y+8);cx.lineTo(x+20+q*7,y+CS/2);cx.lineTo(x+12+q*10,y+CS-8)}cx.stroke()}
+   if(st.mode=="dig"&&!ce.dug){var pp=.5+.5*Math.sin(T*6+(r+c)*.7);cx.strokeStyle="rgba(255,255,255,"+(.35+.5*pp)+")";cx.lineWidth=3;cx.strokeRect(x+3,y+3,CS-6,CS-6)}
+   if(st.sel&&st.sel[0]==r&&st.sel[1]==c){cx.strokeStyle="#ffe066";cx.lineWidth=4;cx.strokeRect(x+2,y+2,CS-4,CS-4)}}
+  /* археолог над ділянкою */
+  st.arch.x+=(st.arch.tx-st.arch.x)*.12;var ax=st.arch.x,ay=OY-62;spr(cx,ARCH,ax,ay,4);
+  var sw=st.swing>0;spr(cx,sw?PICK1:PICK0,ax+(sw?24:30),ay+(sw?26:20),4);
+  FX();cx.setTransform(1,0,0,1,0,0)}
+ function FX(){st.fx=st.fx.filter(function(f){f.x+=f.vx;f.y+=f.vy;f.vy+=.35;f.t-=1;cx.fillStyle=f.c;cx.fillRect(f.x,f.y,f.s,f.s);return f.t>0})}
+ function dust(x,y,cols,n){for(var i=0;i<n;i++)st.fx.push({x:x,y:y,vx:(Math.random()-.5)*6,vy:-Math.random()*6-1,t:20+Math.random()*16,c:cols[i%cols.length],s:2+Math.floor(Math.random()*3)})}
+ function hud(){var e;if(e=document.getElementById("dgP"))e.textContent="×"+st.picks;if(e=document.getElementById("dgF"))e.textContent=st.found+"/"+A;if(e=document.getElementById("dgQ"))e.textContent=Math.min(st.qi+1,N)+"/"+N}
+ function msg(t){var e=document.getElementById("dgM");if(e)e.innerHTML=t}
+ function loop(t){if(!M.alive(cv)){cancelAnimationFrame(raf);return}raf=requestAnimationFrame(loop);var dt=Math.min(.05,(t-(last||t))/1000);last=t;T+=dt;st.swing=Math.max(0,st.swing-dt);st.shake=Math.max(0,st.shake-dt*2);
+  for(var r=0;r<GN;r++)for(var c=0;c<GN;c++){var ce=cell[r][c];if(ce.t>0){ce.t-=dt;ce.crack=1-ce.t/.45;if(ce.t<=0){ce.t=0;ce.crack=0;reveal(r,c)}}}
+  draw()}
+ function ask(){hud();var box=document.getElementById("dgA");if(!box)return;if(st.qi>=N){return end()}st.mode="ask";
+  msg("Відповідай правильно – отримаєш удар кайлом ⛏");M.ask(box,qs[st.qi],function(ok){if(ok){st.ok++;st.picks++;st.mode="dig";box.innerHTML="";msg("✅ Правильно! Обери клітинку з піском і копай.<br><small>Стрілки на відкритих клітинках показують напрям до знахідки.</small>")}else{st.log.push(qs[st.qi]);st.qi++;msg("❌ Неправильно – кайло не отримано.");setTimeout(ask,900)}hud()})}
+ function reveal(r,c){var ce=cell[r][c];ce.dug=true;var a=artAt(r,c),x=OX+c*CS+CS/2,y=OY+r*CS+CS/2;dust(x,y,["#e3c77a","#c9a957","#7a5230"],18);
+  if(a&&!a.got){a.got=true;st.found++;dust(x,y,["#ffe066","#fff"],16);M.snd("ok");msg("🏺 Знахідка: <b>"+ART[a.k].n+"</b>! "+ART[a.k].d+".")}
+  else{var nr=near(r,c);msg(nr?"Порожньо. Підказка: "+HN[nr.d<=1?0:nr.d==2?1:nr.d==3?2:3]+" – іди за стрілкою.":"Порожньо.")}
+  st.qi++;hud();setTimeout(function(){if(M.alive(cv))ask()},st.found>=A&&a?1300:900)}
+ cv.addEventListener("pointerdown",function(e){if(st.mode!="dig"||st.picks<=0)return;var b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H,c=Math.floor((x-OX)/CS),r=Math.floor((y-OY)/CS);
+  if(!inb(r,c)||cell[r][c].dug||cell[r][c].t>0)return;st.picks--;st.mode="wait";st.sel=[r,c];st.arch.tx=Math.max(0,Math.min(W-52,OX+c*CS-10));st.swing=.45;st.shake=.4;cell[r][c].t=.45;M.snd("hit");hud();setTimeout(function(){st.sel=null},500)});
+ function end(){st.mode="end";var sr=st.found>=A?3:st.found>=A-1?2:st.found>0?1:0;arts.forEach(function(a){if(!a.got)cell[a.r][a.c].dug=true});
+  var box=document.getElementById("dgA");msg("");if(!box)return;
+  var shelf="<canvas id='dgMu' style='margin-top:6px'></canvas>";
+  box.innerHTML="<div class='dgE'><h3>"+(st.found>=A?"Ділянку розкопано! Усі знахідки в музеї":"Розкопки завершено")+"</h3><div class='st'>"+"★★★".slice(0,sr)+"<span style='opacity:.25'>"+"★★★".slice(sr)+"</span></div>"
+   +"<div>Знайдено артефактів: <b>"+st.found+" з "+A+"</b> · Правильних відповідей: <b>"+st.ok+" з "+N+"</b></div>"+shelf
+   +(st.log.length?"<div class='rv'><b>Повтори:</b>"+st.log.map(function(q){return "<div>"+String(q.q).replace(/</g,"&lt;")+"<br>✅ <b>"+String(q.a[0]).replace(/</g,"&lt;")+"</b></div>"}).join("")+"</div>":"")+"</div><button class='dgB' id='dgFin'>Забрати результат ▶</button>";
+  var mc=document.getElementById("dgMu"),mw=330,mh=124,m=M.setup(mc,mw*2,mh*2);m.scale(2,2);m.fillStyle="#3b2a1a";m.fillRect(0,0,mw,mh);
+  arts.forEach(function(a,i){var x=8+i*(mw-16)/A,w=(mw-16)/A-8;m.fillStyle="#1e1e1e";m.fillRect(x,10,w,74);m.fillStyle=a.got?"#2a1d12":"#151010";m.fillRect(x+2,12,w-4,70);m.strokeStyle=a.got?"#ffe066":"#555";m.lineWidth=2;m.strokeRect(x+2,12,w-4,70);
+   if(a.got){var u=3.2;m.fillStyle="rgba(255,240,170,.18)";m.fillRect(x+4,14,w-8,66);spr(m,ART[a.k].r,x+w/2-6*u,22,u)}else{m.fillStyle="#555";m.font="900 30px monospace";m.textAlign="center";m.fillText("?",x+w/2,58)}
+   for(var tx=0;tx<w;tx+=16)M.blk(m,"plank",x+tx,86,Math.min(16,w-tx));m.fillStyle="#1e1e1e";m.fillRect(x,102,w,2);m.fillStyle="#ffe066";m.font="900 10px monospace";m.textAlign="center";m.fillText(a.got?ART[a.k].n:"не знайдено",x+w/2,118)});
+  document.getElementById("dgFin").onclick=function(){this.disabled=true;fin9(st.ok,N)}}
+ st.arch.x=st.arch.tx=20;raf=requestAnimationFrame(loop);ask()};
+try{if(window.GI)GI.mc_dig=["⛏️","Розкопки археолога"]}catch(e){}
+})();
+
 /* ===== Sci-Fi рушій для складних ігор 8 класу: пікселі, текстури, спрайти, неон ===== */
 (function(){
 function R(seed){var s=(seed>>>0)||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -8619,7 +8731,7 @@ Object.keys(CL).forEach(function(c){c=+c;var u=UNIQ[c]||{s:[],m:[]},LS=spread(SI
   var cx=L.g.filter(function(x){return !ALLSM[x.type]&&x.type!="mine"});
   if(cx.length>1){var bs=cx.filter(function(x){return x.type=="boss"});cx=[bs.length?bs[0]:cx[0]]}
   L.g=a[0].concat(b[0],cx)})});
-var CX6=[["mc_mine","Шахта у темряві","⛏️"],["mc_nether","Вогняний світ: біг над лавою","🔥"],["mc_farm","Нічна оборона ферми","🧟"],["mc_craft","Верстак: збери предмет","🔨"],["mc_dragon","Бос: Дракон Далекого краю","🐉"],["mc_redstone","Червона схема","🔴"],["mc_rails","Вагонетки: стрілочник","🚃"],["mc_build","Будівельник: за кресленням","🧱"],["mc_archer","Лучник: захист башти","🏹"],["mc_dungeon","Підземелля на трьох рівнях","🗝️"]];
+var CX6=[["mc_mine","Шахта у темряві","⛏️"],["mc_nether","Вогняний світ: біг над лавою","🔥"],["mc_farm","Нічна оборона ферми","🧟"],["mc_craft","Верстак: збери предмет","🔨"],["mc_dragon","Бос: Дракон Далекого краю","🐉"],["mc_redstone","Червона схема","🔴"],["mc_rails","Вагонетки: стрілочник","🚃"],["mc_dig","Розкопки археолога","⛏️"],["mc_build","Будівельник: за кресленням","🧱"],["mc_archer","Лучник: захист башти","🏹"],["mc_dungeon","Підземелля на трьох рівнях","🗝️"]];
 var CXOLD={dig:1,mcart:1,def:1,chick:1,adv:1,bow:1,bld:1,boss:1,whack:1};
 CX6.forEach(function(c){GI[c[0]]=GI5[c[0]]=[c[2],c[1]]});
 Object.keys(LES).forEach(function(k){k=+k;if(k<=600||k>=700)return;var L=LES[k];if(!L||!L.g||L.cx6)return;L.cx6=1;var c=CX6[(k-601)%10],last=L.g.length-1;if(last>=0&&CXOLD[L.g[last].type])L.g[last]={type:c[0],title:c[1]}});
@@ -17153,7 +17265,7 @@ for(var n=1;n<=52;n++){var L=LES[500+n];if(!L||!L.g)continue;var t=END[n]?"boss"
 /* 6 клас: рівно одна велика гра на урок. Бій з драконом – в останньому уроці кожної теми (3, 8, 14, 20, 31, 47, 52),
    решта складних ігор – рівномірно по колу без повторів поруч. У 3 уроках з кросвордом прибрано зайву просту гру. */
 (function(){if(!window.LES)return;
-var RO=["mc_nether","mc_redstone","mc_craft","mcart","mc_rails","mc_build","mc_farm","m_c4","mc_dungeon","mc_mine","mc_archer","m_c1","ender"];
+var RO=["mc_nether","mc_redstone","mc_craft","mcart","mc_dig","mc_build","mc_farm","m_c4","mc_dungeon","mc_mine","mc_archer","m_c1","ender"];
 var isC={mc_dragon:1};RO.forEach(function(t){isC[t]=1});
 var TITLE={};for(var k=601;k<=652;k++)(LES[k]&&LES[k].g||[]).forEach(function(g){if(isC[g.type]&&!TITLE[g.type])TITLE[g.type]=g.title});
 var END={3:1,8:1,14:1,20:1,31:1,47:1,52:1},ri=0;
@@ -20925,7 +21037,7 @@ mc_nether:["Біг над лавою","Вогняний світ: під ног�
 mc_redstone:["Червона схема","Механізм зламався: двері замку не відчиняються. Склади правильну червону схему!",["Відповідай на питання – отримаєш підказку до схеми.","Торкайся важелів, щоб увімкнути потрібні.","Лампа засвітилась – схему зібрано!"]],
 mc_dragon:["Бос: Дракон Далекого краю","Дракона лікують кристали на обсидіанових стовпах. Спершу знищ їх – потім сам дракон.",["Торкнись кристала – відповідай на питання, правильно – кристал розбито.","Коли кристалів нема – цілься в дракона.","Помилки дають дракону відновитись."]],
 mc_craft:["Верстак","Селяни роблять замовлення, а верстак дає підказку-схему тільки за правильні відповіді.",["Спершу відповідай на питання торговця.","Подивись на схему й розклади предмети в сітці 3×3.","Натисни «Скрафтити» – і віддай замовлення!"]],
-mc_rails:["Стрілочник","Вагонетки з варіантами відповідей їдуть до розвилок. Ти керуєш стрілками!",["Прочитай питання.","Торкайся розвилки, щоб змінити напрямок.","Направ вагонетку з правильною відповіддю на станцію, а хибні – у тупик."]],
+mc_dig:["Розкопки археолога","Під піском ділянки сховано давні артефакти. Кожна правильна відповідь – удар кайлом!",["Відповідай на питання – правильна відповідь дає кайло.","Торкнись клітинки з піском, щоб копати.","Колір відкритої клітинки підказує відстань до знахідки, а стрілка – напрям. Збери колекцію для музею!"]],mc_rails:["Стрілочник","Вагонетки з варіантами відповідей їдуть до розвилок. Ти керуєш стрілками!",["Прочитай питання.","Торкайся розвилки, щоб змінити напрямок.","Направ вагонетку з правильною відповіддю на станцію, а хибні – у тупик."]],
 u6_2:["Скелет-лучник","Скелети з літерами ховаються в темряві підземелля. Гармата Крафтера влучає туди, куди торкнешся.",["Натисни «▶ Старт» і прочитай питання.","Торкайся екрана – гармата стріляє туди. Влуч у ПРАВИЛЬНУ літеру.","Літери блимають – будь уважним!"]],
 mc_build:["Будівельник","Король замовив замок за кресленням. Блоки видають тільки за правильні відповіді.",["Відповідай на питання – отримаєш запас блоків.","Помилка – блоків менше.","Збудуй замок точно за кресленням!"]],
 mc_farm:["Нічна оборона ферми","Ніч! Зомбі й зелені підривники йдуть до будинку. Захисти ферму.",["Відповідай на питання – отримуєш ресурси для оборони.","Став захист туди, звідки йдуть вороги.","Дочекайся ранку – і ферма врятована!"]],
