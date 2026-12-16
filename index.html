@@ -21359,14 +21359,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function(){
 var LD={},V=window.PKV||"1";
 function need(){var c=(window.ME&&ME.c)||"";if(window.ME&&ME.t)return["i5","i8","i9","i11"];if(c.slice(0,2)=="11")return["i11"];var a=c.charAt(0);return a=="5"?["i5"]:a=="8"?["i8"]:a=="9"?["i9"]:[]}
-function load(k){if(LD[k])return LD[k];return LD[k]=new Promise(function(res,rej){var s=document.createElement("script");s.src="packs/"+k+".js?v="+V;s.onload=function(){res()};s.onerror=function(){delete LD[k];s.remove();rej()};document.head.appendChild(s)})}
+/* таймаут: на iOS після згортання застосунку onload/onerror іноді не приходять – завантаження «висіло» назавжди */
+function load(k,tryN){if(LD[k])return LD[k];var p=LD[k]=new Promise(function(res,rej){var done=false,s=document.createElement("script");
+ function fail(){if(done)return;done=true;if(LD[k]===p)delete LD[k];try{s.remove()}catch(e){}rej()}
+ var tm=setTimeout(fail,12000);s.src="packs/"+k+".js?v="+V+(tryN?"&r="+tryN:"");s.onload=function(){if(done)return;done=true;clearTimeout(tm);res()};s.onerror=function(){clearTimeout(tm);fail()};document.head.appendChild(s)});
+ return p.catch(function(){if(tryN)throw 0;return load(k,1)})}
 window.loadPacks=function(){return Promise.all(need().map(load))};
 var _t=topics,busy=false;
 topics=function(){var a=arguments,self=this,n=need().filter(function(k){return !LD[k]||LD[k].ok!==1});
  if(!n.length)return _t.apply(self,a);
  if(busy)return;busy=true;
  var $a=document.getElementById("app");if($a)$a.innerHTML="<div style='text-align:center;padding:60px 16px;font-weight:800'>Завантажую матеріали класу…</div>";
- Promise.all(n.map(function(k){return load(k).then(function(){LD[k].ok=1})})).then(function(){busy=false;_t.apply(self,a)}).catch(function(){busy=false;if($a)$a.innerHTML="<div style='text-align:center;padding:50px 16px'><p style='font-weight:800'>Не вдалося завантажити матеріали класу.</p><p>Перевір інтернет і спробуй ще раз. Після першого завантаження вони зберігаються на пристрої й працюють без мережі.</p><button class='pri' onclick='topics()'>Спробувати ще раз</button></div>"})};
+ Promise.all(n.map(function(k){return load(k).then(function(){if(LD[k])LD[k].ok=1;else LD[k]={ok:1,then:function(f){return Promise.resolve().then(f)}}})})).then(function(){busy=false;_t.apply(self,a)}).catch(function(){busy=false;if($a)$a.innerHTML="<div style='text-align:center;padding:50px 16px'><p style='font-weight:800'>Не вдалося завантажити матеріали класу.</p><p>Перевір інтернет і спробуй ще раз. Після першого завантаження вони зберігаються на пристрої й працюють без мережі.</p><button class='pri' onclick='topics()'>Спробувати ще раз</button></div>"})};
 })();
 
 /* Тексти уроків – пакети g*: підключаються під час завантаження сторінки для класу з ME. Якщо клас змінився (вхід) – перезавантажити один раз. */
